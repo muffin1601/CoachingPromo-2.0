@@ -17,6 +17,8 @@ export default async function Page({ params }) {
     description: editorialSeo.metaDescription,
     path: canonicalPath,
     products: initialData.products,
+    categorySlug: initialData.category?.slug || category,
+    subcategorySlug: initialData.subcategory.slug,
   });
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs) }} />

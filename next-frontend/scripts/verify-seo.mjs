@@ -12,9 +12,15 @@ const category = await read('/categories/apparel-accessories');
 const subcategory = await read('/apparel-accessories/polo-t-shirts');
 const product = await read('/promotional-items/umbrella/company-logo-umbrellas');
 const blogsApi = await (await fetch(`${base}/api/blogs`)).json();
-const blog = blogsApi.find(item => !item.slug && item._id && item.title);
-assert(blog, 'Need a published legacy article without a slug for this smoke test');
-const article = await read(`/blogs/${blog._id}`);
+const blog = blogsApi.find(item => item.slug && item._id && item.title);
+assert(blog, 'Need a published article with a slug for this smoke test');
+const article = await read(`/blogs/${blog.slug}`);
+// Legacy ObjectId URLs must permanently redirect to the slug URL.
+const legacyArticle = await fetch(`${base}/blogs/${blog._id}`, { redirect: 'manual' });
+assert.equal(legacyArticle.status, 308, 'legacy blog id URL must return HTTP 308');
+assert.equal(new URL(legacyArticle.headers.get('location'), base).pathname, `/blogs/${blog.slug}`, 'legacy blog id redirect destination');
+// The post's own title must be used (a string `category` field once hijacked it).
+assert(!article.html.includes('<title>CoachingPromo</title>'), 'article must use its own SEO title, not the site fallback');
 const home = await read('/');
 const sitemap = await read('/sitemap.xml');
 const robots = await read('/robots.txt');
@@ -24,7 +30,7 @@ for (const [label, path, result, visible, schemaType] of [
   ['category', '/categories/apparel-accessories', category, 'Custom Apparel', 'BreadcrumbList'],
   ['subcategory', '/apparel-accessories/polo-t-shirts', subcategory, 'Polo T-Shirts', 'BreadcrumbList'],
   ['product', '/promotional-items/umbrella/company-logo-umbrellas', product, 'Company Logo Umbrellas', 'Product'],
-  ['article', `/blogs/${blog._id}`, article, blog.title.trim(), 'BlogPosting'],
+  ['article', `/blogs/${blog.slug}`, article, blog.title.trim(), 'BlogPosting'],
 ]) {
   assert.equal(result.response.status, 200, `${label} HTTP status`);
   assert(result.html.includes(visible), `${label} text absent from server HTML`);
@@ -36,7 +42,8 @@ for (const [label, path, result, visible, schemaType] of [
 }
 
 assert.equal(sitemap.response.status, 200);
-assert(sitemap.html.includes(`${canonicalHost}/blogs/${blog._id}`), 'legacy blog missing from sitemap');
+assert(sitemap.html.includes(`${canonicalHost}/blogs/${blog.slug}`), 'article slug URL missing from sitemap');
+assert(!sitemap.html.includes(`${canonicalHost}/blogs/${blog._id}`), 'sitemap must not list the legacy id URL');
 assert(sitemap.html.includes(`${canonicalHost}/offers`), 'offers missing from sitemap');
 assert(!sitemap.html.includes('localhost'), 'local URLs in sitemap');
 const sitemapUrls = [...sitemap.html.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url.replaceAll('&amp;', '&'));
@@ -53,7 +60,7 @@ for (let index = 0; index < sitemapUrls.length; index += 5) {
   const nonIndexable = results.filter(({ status }) => status !== 200);
   assert.deepEqual(nonIndexable, [], `sitemap contains non-200 URLs: ${JSON.stringify(nonIndexable)}`);
 }
-console.log(`PASS sitemap: ${sitemapUrls.length} canonical, directly indexable URLs, including legacy articles`);
+console.log(`PASS sitemap: ${sitemapUrls.length} canonical, directly indexable URLs, including articles at slug URLs`);
 
 assert(product.html.includes('class="related-product-link"'), 'product must expose crawlable related-product links in server HTML');
 console.log('PASS product internal links are crawlable without client-side navigation');
@@ -63,12 +70,14 @@ assert(robots.html.includes(`${canonicalHost}/sitemap.xml`), 'robots sitemap URL
 console.log('PASS robots.txt');
 
 const wrongProduct = await read('/bags/umbrella/company-logo-umbrellas', { redirect: 'manual' });
-assert(wrongProduct.html.includes('NEXT_REDIRECT') || [307, 308].includes(wrongProduct.response.status), 'wrong-path product must redirect');
-assert(wrongProduct.html.includes(`rel="canonical" href="${canonicalHost}/promotional-items/umbrella/company-logo-umbrellas"`), 'wrong-path product canonical');
+// Must be a real HTTP redirect. A 200 page carrying NEXT_REDIRECT in its RSC
+// payload is what Search Console reported as soft redirects / duplicates.
+assert.equal(wrongProduct.response.status, 308, 'wrong-path product must return HTTP 308');
+assert.equal(new URL(wrongProduct.response.headers.get('location'), base).pathname, '/promotional-items/umbrella/company-logo-umbrellas', 'wrong-path product redirect destination');
 console.log('PASS product duplicate-path redirect and canonical');
 
 for (const [source, destination] of [
-  ['/tshirts', '/categories/apparel-accessories'],
+  ['/tshirts', '/apparel-accessories/polo-t-shirts'],
   ['/apparel/graduation-gown', '/apparel-accessories/graduation-gown'],
   ['/apparel/polo-t-shirts', '/apparel-accessories/polo-t-shirts'],
   ['/blog', '/blogs'],

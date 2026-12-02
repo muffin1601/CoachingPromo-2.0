@@ -1,0 +1,1453 @@
+[
+ {
+  "category": "apparel-accessories",
+  "subcategory": "hoodies-jackets",
+  "subcategoryName": "Hoodies-Jackets",
+  "products": [
+   {
+    "id": "693bcdcc885899735de6e4e7",
+    "slug": "premium-institute-hoodies",
+    "name": "Premium Institute Hoodies",
+    "url": "/apparel-accessories/hoodies-jackets/premium-institute-hoodies",
+    "attributes": {
+     "color": [
+      "Black",
+      "Maroon"
+     ],
+     "size": [
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "Ultra Soft Fleece"
+    },
+    "tags": [
+     "premium hoodie",
+     "Institute wear",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": null,
+    "existingMetaDescription": null,
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcb885899735de6e4e1",
+    "slug": "winter-custom-hoodies",
+    "name": "Winter Custom Hoodies",
+    "url": "/apparel-accessories/hoodies-jackets/winter-custom-hoodies",
+    "attributes": {
+     "color": [
+      "Navy Blue",
+      "Black"
+     ],
+     "size": [
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "material": "Warm Fleece"
+    },
+    "tags": [
+     "winter hoodie",
+     "custom hoodie",
+     "warm"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": null,
+    "existingMetaDescription": null,
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcb885899735de6e4db",
+    "slug": "warm-branding-hoodies",
+    "name": "Warm Branding Hoodies",
+    "url": "/apparel-accessories/hoodies-jackets/warm-branding-hoodies",
+    "attributes": {
+     "color": [
+      "Black",
+      "Grey"
+     ],
+     "size": [
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "Heavy Fleece"
+    },
+    "tags": [
+     "warm hoodie",
+     "branding",
+     "winter wear"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": null,
+    "existingMetaDescription": null,
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcb885899735de6e4d4",
+    "slug": "custom-logo-hoodies",
+    "name": "Custom Logo Hoodies",
+    "url": "/apparel-accessories/hoodies-jackets/custom-logo-hoodies",
+    "attributes": {
+     "color": [
+      "Black",
+      "Red",
+      "White"
+     ],
+     "size": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "material": "Cotton Fleece"
+    },
+    "tags": [
+     "custom logo",
+     "hoodie",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": null,
+    "existingMetaDescription": null,
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcb885899735de6e4cd",
+    "slug": "cotton-hoodies",
+    "name": "Cotton Hoodies",
+    "url": "/apparel-accessories/hoodies-jackets/cotton-hoodies",
+    "attributes": {
+     "color": [
+      "Grey",
+      "Blue",
+      "Black"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "material": "100% Cotton"
+    },
+    "tags": [
+     "cotton hoodie",
+     "daily wear",
+     "Institute"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": null,
+    "existingMetaDescription": null,
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcb885899735de6e4c6",
+    "slug": "promotional-men-hoodies",
+    "name": "Promotional Men Hoodies",
+    "url": "/apparel-accessories/hoodies-jackets/promotional-men-hoodies",
+    "attributes": {
+     "color": [
+      "Dark Blue",
+      "Black",
+      "White"
+     ],
+     "size": [
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "Soft Cotton"
+    },
+    "tags": [
+     "men hoodie",
+     "promotional hoodie",
+     "cotton"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": null,
+    "existingMetaDescription": null,
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcb885899735de6e4bf",
+    "slug": "logo-printed-hoodies",
+    "name": "Logo Printed Hoodies",
+    "url": "/apparel-accessories/hoodies-jackets/logo-printed-hoodies",
+    "attributes": {
+     "color": [
+      "Black",
+      "Yellow",
+      "White"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "Cotton Rich"
+    },
+    "tags": [
+     "printed hoodie",
+     "logo hoodie",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": null,
+    "existingMetaDescription": null,
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcb885899735de6e4b8",
+    "slug": "customized-hoodies",
+    "name": "Customized Hoodies",
+    "url": "/apparel-accessories/hoodies-jackets/customized-hoodies",
+    "attributes": {
+     "color": [
+      "Black",
+      "Grey",
+      "Blue"
+     ],
+     "size": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "material": "Premium Fleece"
+    },
+    "tags": [
+     "customized",
+     "hoodie",
+     "embroidery"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": null,
+    "existingMetaDescription": null,
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcb885899735de6e4b1",
+    "slug": "branding-hoodies",
+    "name": "Branding Hoodies",
+    "url": "/apparel-accessories/hoodies-jackets/branding-hoodies",
+    "attributes": {
+     "color": [
+      "Black",
+      "Red",
+      "White"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "Poly-Cotton Blend"
+    },
+    "tags": [
+     "branding hoodie",
+     "Institute wear",
+     "team"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": null,
+    "existingMetaDescription": null,
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcb885899735de6e4aa",
+    "slug": "promotional-hoodies-for-coaching",
+    "name": "Promotional Hoodies for Coaching",
+    "url": "/apparel-accessories/hoodies-jackets/promotional-hoodies-for-coaching",
+    "attributes": {
+     "color": [
+      "Black",
+      "Navy Blue",
+      "Grey"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "material": "Cotton Fleece"
+    },
+    "tags": [
+     "promotional",
+     "hoodie",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": null,
+    "existingMetaDescription": null,
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "apparel-accessories",
+  "subcategory": "uniform-jackets",
+  "subcategoryName": "Uniform Jackets",
+  "products": [
+   {
+    "id": "693bcdcc885899735de6e512",
+    "slug": "custom-logo-nehru-jackets",
+    "name": "Custom Logo Nehru Jackets",
+    "url": "/apparel-accessories/uniform-jackets/custom-logo-nehru-jackets",
+    "attributes": {
+     "color": [
+      "Black",
+      "Bottle Green",
+      "Brown"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "material": "Rayon Blend"
+    },
+    "tags": [
+     "logo",
+     "nehru jacket",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Logo Nehru Jackets",
+    "existingMetaDescription": "Nehru jackets with premium logo embroidery and printing for Institute branding.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcc885899735de6e50b",
+    "slug": "premium-cotton-nehru-jackets",
+    "name": "Premium Cotton Nehru Jackets",
+    "url": "/apparel-accessories/uniform-jackets/premium-cotton-nehru-jackets",
+    "attributes": {
+     "color": [
+      "Grey",
+      "Olive",
+      "Sky Blue"
+     ],
+     "size": [
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "100% Cotton"
+    },
+    "tags": [
+     "cotton",
+     "faculty wear",
+     "premium jacket"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Premium Cotton Nehru Jackets",
+    "existingMetaDescription": "Soft and breathable cotton Nehru jackets ideal for teachers and staff.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcc885899735de6e504",
+    "slug": "printed-nehru-jackets",
+    "name": "Printed Nehru Jackets",
+    "url": "/apparel-accessories/uniform-jackets/printed-nehru-jackets",
+    "attributes": {
+     "color": [
+      "White",
+      "Black",
+      "Printed"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "Cotton Blend with Print Panel"
+    },
+    "tags": [
+     "printed",
+     "logo jacket",
+     "Institute wear"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Nehru Jackets",
+    "existingMetaDescription": "Stylish printed Nehru jackets featuring custom Institute logos and patterns.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcc885899735de6e4fd",
+    "slug": "customized-nehru-jackets",
+    "name": "Customized Nehru Jackets",
+    "url": "/apparel-accessories/uniform-jackets/customized-nehru-jackets",
+    "attributes": {
+     "color": [
+      "Beige",
+      "Maroon",
+      "Navy"
+     ],
+     "size": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "material": "Premium Terry Rayon"
+    },
+    "tags": [
+     "customized",
+     "formal jacket",
+     "faculty wear"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Customized Nehru Jackets",
+    "existingMetaDescription": "High-quality customized Nehru jackets with embroidery and logo detailing.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcc885899735de6e4f6",
+    "slug": "branding-nehru-jackets",
+    "name": "Branding Nehru Jackets",
+    "url": "/apparel-accessories/uniform-jackets/branding-nehru-jackets",
+    "attributes": {
+     "color": [
+      "Grey",
+      "Black",
+      "Royal Blue"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "Cotton Linen Blend"
+    },
+    "tags": [
+     "branding",
+     "faculty jacket",
+     "nehru coat"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Nehru Jackets",
+    "existingMetaDescription": "Professional branding Nehru jackets perfect for faculty and Coaching staff.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcc885899735de6e4ef",
+    "slug": "custom-nehru-jackets",
+    "name": "Custom Nehru Jackets",
+    "url": "/apparel-accessories/uniform-jackets/custom-nehru-jackets",
+    "attributes": {
+     "color": [
+      "Navy Blue",
+      "Black",
+      "Maroon"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "material": "Premium Cotton Blend"
+    },
+    "tags": [
+     "custom",
+     "nehru jacket",
+     "teacher uniform"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Nehru Jackets",
+    "existingMetaDescription": "Custom Nehru jackets personalized with Institute logos, embroidery, and premium fabrics.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "promotional-items",
+  "subcategory": "diary-set",
+  "subcategoryName": "Diary Set",
+  "products": [
+   {
+    "id": "693bcdce885899735de6e69a",
+    "slug": "custom-logo-diary-sets",
+    "name": "Custom Logo Diary Sets",
+    "url": "/promotional-items/diary-set/custom-logo-diary-sets",
+    "attributes": {
+     "color": [
+      "Black",
+      "Brown",
+      "Custom Print"
+     ],
+     "size": [
+      "A5",
+      "A6"
+     ],
+     "material": "PU Leather + Hard Paper"
+    },
+    "tags": [
+     "logo diary",
+     "custom logo",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Logo Diary Sets",
+    "existingMetaDescription": "Custom logo diary sets with premium printing, embossing, and foil stamping.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdce885899735de6e694",
+    "slug": "designer-diary-sets",
+    "name": "Designer Diary Sets",
+    "url": "/promotional-items/diary-set/designer-diary-sets",
+    "attributes": {
+     "color": [
+      "Black",
+      "Gold",
+      "Maroon"
+     ],
+     "size": [
+      "A5"
+     ],
+     "material": "Premium PU Leather"
+    },
+    "tags": [
+     "designer",
+     "premium",
+     "elegant"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Designer Diary Sets",
+    "existingMetaDescription": "Premium designer diary sets with elegant finishes and high-end materials.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdce885899735de6e68e",
+    "slug": "printed-diary-sets",
+    "name": "Printed Diary Sets",
+    "url": "/promotional-items/diary-set/printed-diary-sets",
+    "attributes": {
+     "color": [
+      "Multicolor"
+     ],
+     "size": [
+      "A5"
+     ],
+     "material": "Hardcover + Paper"
+    },
+    "tags": [
+     "printed",
+     "diary",
+     "logo print"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Diary Sets",
+    "existingMetaDescription": "Printed diary sets with bright designs, slogans, and branding.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdce885899735de6e688",
+    "slug": "personalized-diary-sets",
+    "name": "Personalized Diary Sets",
+    "url": "/promotional-items/diary-set/personalized-diary-sets",
+    "attributes": {
+     "color": [
+      "Brown",
+      "Blue",
+      "Black"
+     ],
+     "size": [
+      "A5"
+     ],
+     "material": "Premium Leather"
+    },
+    "tags": [
+     "personalized",
+     "custom",
+     "diary"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Personalized Diary Sets",
+    "existingMetaDescription": "Personalized diary sets with names, logos, and motivational quotes.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdce885899735de6e682",
+    "slug": "branding-diary-sets",
+    "name": "Branding Diary Sets",
+    "url": "/promotional-items/diary-set/branding-diary-sets",
+    "attributes": {
+     "color": [
+      "Black",
+      "Red",
+      "Blue"
+     ],
+     "size": [
+      "A5",
+      "A6"
+     ],
+     "material": "Leatherette"
+    },
+    "tags": [
+     "branding",
+     "diary",
+     "events"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Diary Sets",
+    "existingMetaDescription": "Professional branding diary sets for events and Institute use.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdce885899735de6e67c",
+    "slug": "custom-diary-sets",
+    "name": "Custom Diary Sets",
+    "url": "/promotional-items/diary-set/custom-diary-sets",
+    "attributes": {
+     "color": [
+      "Black",
+      "Blue",
+      "Brown"
+     ],
+     "size": [
+      "A5",
+      "A6"
+     ],
+     "material": "PU Leather"
+    },
+    "tags": [
+     "custom",
+     "diary",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Diary Sets",
+    "existingMetaDescription": "Custom diary sets with Institute branding, personalization, and elegant designs.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "promotional-items",
+  "subcategory": "table-clock",
+  "subcategoryName": "Table Clock",
+  "products": [
+   {
+    "id": "693bcdd0885899735de6e741",
+    "slug": "custom-logo-table-clocks",
+    "name": "Custom Logo Table Clocks",
+    "url": "/promotional-items/table-clock/custom-logo-table-clocks",
+    "attributes": {
+     "color": [
+      "Black",
+      "Brown",
+      "Custom Print"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Metal + Plastic"
+    },
+    "tags": [
+     "logo clock",
+     "custom logo",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Logo Table Clocks",
+    "existingMetaDescription": "Custom logo table clocks with premium printing and personalized branding.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd0885899735de6e73c",
+    "slug": "designer-table-clocks",
+    "name": "Designer Table Clocks",
+    "url": "/promotional-items/table-clock/designer-table-clocks",
+    "attributes": {
+     "color": [
+      "Black",
+      "Gold",
+      "Silver"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Metal + Acrylic"
+    },
+    "tags": [
+     "designer",
+     "premium",
+     "elegant"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Designer Table Clocks",
+    "existingMetaDescription": "Designer table clocks with modern finishes and elegant designs.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd0885899735de6e736",
+    "slug": "printed-table-clocks",
+    "name": "Printed Table Clocks",
+    "url": "/promotional-items/table-clock/printed-table-clocks",
+    "attributes": {
+     "color": [
+      "Multicolor"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "PVC"
+    },
+    "tags": [
+     "printed",
+     "table clock",
+     "logo print"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Table Clocks",
+    "existingMetaDescription": "Printed table clocks with vibrant designs, logos, and promotional prints.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd0885899735de6e730",
+    "slug": "personalized-table-clocks",
+    "name": "Personalized Table Clocks",
+    "url": "/promotional-items/table-clock/personalized-table-clocks",
+    "attributes": {
+     "color": [
+      "Custom Print",
+      "Black",
+      "White"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Premium Plastic"
+    },
+    "tags": [
+     "personalized",
+     "custom",
+     "table clock"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Personalized Table Clocks",
+    "existingMetaDescription": "Personalized table clocks with names, quotes, and custom printed designs.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd0885899735de6e72a",
+    "slug": "branding-table-clocks",
+    "name": "Branding Table Clocks",
+    "url": "/promotional-items/table-clock/branding-table-clocks",
+    "attributes": {
+     "color": [
+      "Black",
+      "Blue",
+      "Silver"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "ABS Plastic"
+    },
+    "tags": [
+     "branding",
+     "table clock",
+     "events"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Table Clocks",
+    "existingMetaDescription": "Branding table clocks for Institutes, events, offices, and faculty desks.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcf885899735de6e724",
+    "slug": "custom-table-clocks",
+    "name": "Custom Table Clocks",
+    "url": "/promotional-items/table-clock/custom-table-clocks",
+    "attributes": {
+     "color": [
+      "Black",
+      "White",
+      "Custom Print"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Plastic"
+    },
+    "tags": [
+     "custom",
+     "table clock",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Table Clocks",
+    "existingMetaDescription": "Custom table clocks with Institute branding and professional designs.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "stationery",
+  "subcategory": "attendance-registers",
+  "subcategoryName": "Attendance Registers",
+  "products": [
+   {
+    "id": "693bcdd4885899735de6e983",
+    "slug": "custom-logo-attendance-registers",
+    "name": "Custom Logo Attendance Registers",
+    "url": "/stationery/attendance-registers/custom-logo-attendance-registers",
+    "attributes": {
+     "color": [
+      "Blue",
+      "Brown",
+      "Custom Print"
+     ],
+     "size": [
+      "A4"
+     ],
+     "material": "Embossed Board + Paper"
+    },
+    "tags": [
+     "logo",
+     "custom",
+     "attendance register"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Logo Attendance Registers",
+    "existingMetaDescription": "Custom logo attendance registers with emboss or print branding — durable, professional, and organized.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd4885899735de6e97e",
+    "slug": "designer-attendance-registers",
+    "name": "Designer Attendance Registers",
+    "url": "/stationery/attendance-registers/designer-attendance-registers",
+    "attributes": {
+     "color": [
+      "Black",
+      "Gold",
+      "Brown"
+     ],
+     "size": [
+      "A4"
+     ],
+     "material": "Premium PU + Paper Sheets"
+    },
+    "tags": [
+     "designer",
+     "premium",
+     "register"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Designer Attendance Registers",
+    "existingMetaDescription": "Elegant designer attendance registers made with premium covers and high-quality paper — ideal for academic and office use.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd4885899735de6e978",
+    "slug": "printed-attendance-registers",
+    "name": "Printed Attendance Registers",
+    "url": "/stationery/attendance-registers/printed-attendance-registers",
+    "attributes": {
+     "color": [
+      "Multicolor",
+      "White"
+     ],
+     "size": [
+      "A4"
+     ],
+     "material": "Printed Paper + Board Cover"
+    },
+    "tags": [
+     "printed",
+     "attendance",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Attendance Registers",
+    "existingMetaDescription": "Printed attendance registers with custom logos, layouts, and branding — great for schools and training Institutes.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd4885899735de6e972",
+    "slug": "personalized-attendance-registers",
+    "name": "Personalized Attendance Registers",
+    "url": "/stationery/attendance-registers/personalized-attendance-registers",
+    "attributes": {
+     "color": [
+      "Custom Print",
+      "Blue",
+      "Maroon"
+     ],
+     "size": [
+      "A4",
+      "A3"
+     ],
+     "material": "Premium Paper + Lamination"
+    },
+    "tags": [
+     "personalized",
+     "register",
+     "customized"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Personalized Attendance Registers",
+    "existingMetaDescription": "Personalized attendance registers with custom names, subjects, and Institute branding — perfect for teachers.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd4885899735de6e96c",
+    "slug": "branding-attendance-registers",
+    "name": "Branding Attendance Registers",
+    "url": "/stationery/attendance-registers/branding-attendance-registers",
+    "attributes": {
+     "color": [
+      "Black",
+      "Red",
+      "Green"
+     ],
+     "size": [
+      "A4"
+     ],
+     "material": "Hardcover Paper"
+    },
+    "tags": [
+     "branding",
+     "register",
+     "office stationery"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Attendance Registers",
+    "existingMetaDescription": "Branding attendance registers for schools, offices, and institutions with durable covers and custom designs.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd4885899735de6e966",
+    "slug": "custom-attendance-registers",
+    "name": "Custom Attendance Registers",
+    "url": "/stationery/attendance-registers/custom-attendance-registers",
+    "attributes": {
+     "color": [
+      "Blue",
+      "Black",
+      "Custom Print"
+     ],
+     "size": [
+      "A4",
+      "A3"
+     ],
+     "material": "Paper + Card Cover"
+    },
+    "tags": [
+     "custom",
+     "attendance",
+     "register"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Attendance Registers",
+    "existingMetaDescription": "Custom attendance registers with logo printing and personalized covers — ideal for Institutes and schools.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "stationery",
+  "subcategory": "notebook",
+  "subcategoryName": "Notebook",
+  "products": [
+   {
+    "id": "693bcdd3885899735de6e8bd",
+    "slug": "custom-logo-notebooks",
+    "name": "Custom Logo Notebooks",
+    "url": "/stationery/notebook/custom-logo-notebooks",
+    "attributes": {
+     "color": [
+      "Black",
+      "Brown",
+      "Custom Print"
+     ],
+     "size": [
+      "A5",
+      "A4"
+     ],
+     "material": "PU Leather + Foil Print"
+    },
+    "tags": [
+     "logo",
+     "notebook",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Logo Notebooks",
+    "existingMetaDescription": "Custom logo notebooks with foil stamping, embossing, and premium paper — ideal for corporate or Institute branding.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd3885899735de6e8b7",
+    "slug": "designer-notebooks",
+    "name": "Designer Notebooks",
+    "url": "/stationery/notebook/designer-notebooks",
+    "attributes": {
+     "color": [
+      "Black",
+      "Maroon",
+      "Gold"
+     ],
+     "size": [
+      "A5"
+     ],
+     "material": "PU Leather + Premium Paper"
+    },
+    "tags": [
+     "designer",
+     "premium",
+     "notebook"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Designer Notebooks",
+    "existingMetaDescription": "Premium designer notebooks with stylish layouts and high-quality materials for elegant branding.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd2885899735de6e8b1",
+    "slug": "printed-notebooks",
+    "name": "Printed Notebooks",
+    "url": "/stationery/notebook/printed-notebooks",
+    "attributes": {
+     "color": [
+      "Multicolor"
+     ],
+     "size": [
+      "A5"
+     ],
+     "material": "Printed Cover + Ruled Paper"
+    },
+    "tags": [
+     "printed",
+     "notebook",
+     "logo print"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Notebooks",
+    "existingMetaDescription": "Printed notebooks with logos and slogans — ideal for workshops, academic sessions, and promotions.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd2885899735de6e8ab",
+    "slug": "personalized-notebooks",
+    "name": "Personalized Notebooks",
+    "url": "/stationery/notebook/personalized-notebooks",
+    "attributes": {
+     "color": [
+      "Custom Print",
+      "Blue",
+      "Brown"
+     ],
+     "size": [
+      "A5",
+      "B5"
+     ],
+     "material": "Premium PU Leather + Paper"
+    },
+    "tags": [
+     "personalized",
+     "custom",
+     "notebook"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Personalized Notebooks",
+    "existingMetaDescription": "Personalized notebooks with names, motivational quotes, and Institute branding for events and staff.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd2885899735de6e8a5",
+    "slug": "branding-notebooks",
+    "name": "Branding Notebooks",
+    "url": "/stationery/notebook/branding-notebooks",
+    "attributes": {
+     "color": [
+      "Black",
+      "Red",
+      "White"
+     ],
+     "size": [
+      "A5"
+     ],
+     "material": "Soft Cover + Ruled Pages"
+    },
+    "tags": [
+     "branding",
+     "notebook",
+     "office stationery"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Notebooks",
+    "existingMetaDescription": "Professional branding notebooks for classrooms, offices, and events — practical and stylish.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd2885899735de6e89f",
+    "slug": "custom-notebooks",
+    "name": "Custom Notebooks",
+    "url": "/stationery/notebook/custom-notebooks",
+    "attributes": {
+     "color": [
+      "Blue",
+      "Black",
+      "Custom Print"
+     ],
+     "size": [
+      "A5",
+      "A4"
+     ],
+     "material": "Hardcover Paper"
+    },
+    "tags": [
+     "custom",
+     "notebook",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Notebooks",
+    "existingMetaDescription": "Custom notebooks with personalized logos, names, or taglines — ideal for Institutes and corporate branding.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "promotional-items",
+  "subcategory": "mug",
+  "subcategoryName": "Mug",
+  "products": [
+   {
+    "id": "693bcdce885899735de6e64e",
+    "slug": "ceramic-mugs",
+    "name": "Ceramic Mugs",
+    "url": "/promotional-items/mug/ceramic-mugs",
+    "attributes": {
+     "color": [
+      "White",
+      "Red",
+      "Blue"
+     ],
+     "size": [
+      "300 ml"
+     ],
+     "material": "Ceramic"
+    },
+    "tags": [
+     "ceramic mug",
+     "premium",
+     "office"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Premium Ceramic Mugs",
+    "existingMetaDescription": "Glossy ceramic mugs ideal for corporate gifting & Institute branding.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdce885899735de6e648",
+    "slug": "printed-mugs",
+    "name": "Printed Mugs",
+    "url": "/promotional-items/mug/printed-mugs",
+    "attributes": {
+     "color": [
+      "White",
+      "Blue"
+     ],
+     "size": [
+      "330 ml"
+     ],
+     "material": "Ceramic"
+    },
+    "tags": [
+     "printed mug",
+     "vibrant design",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Mugs",
+    "existingMetaDescription": "Promotional printed mugs with colorful branding & designs.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdce885899735de6e642",
+    "slug": "personalized-mugs",
+    "name": "Personalized Mugs",
+    "url": "/promotional-items/mug/personalized-mugs",
+    "attributes": {
+     "color": [
+      "White"
+     ],
+     "size": [
+      "300 ml"
+     ],
+     "material": "Ceramic"
+    },
+    "tags": [
+     "personalized mug",
+     "motivation",
+     "gift"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Personalized Mugs",
+    "existingMetaDescription": "Customized mugs with names, quotes & logos for gifting and events.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdce885899735de6e63c",
+    "slug": "branding-mugs",
+    "name": "Branding Mugs",
+    "url": "/promotional-items/mug/branding-mugs",
+    "attributes": {
+     "color": [
+      "White"
+     ],
+     "size": [
+      "330 ml"
+     ],
+     "material": "Ceramic"
+    },
+    "tags": [
+     "branding mug",
+     "gift",
+     "corporate"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Mugs",
+    "existingMetaDescription": "Premium branding mugs featuring high-quality print for promotion & gifting.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdce885899735de6e636",
+    "slug": "custom-mugs",
+    "name": "Custom Mugs",
+    "url": "/promotional-items/mug/custom-mugs",
+    "attributes": {
+     "color": [
+      "White",
+      "Black"
+     ],
+     "size": [
+      "300 ml"
+     ],
+     "material": "Ceramic"
+    },
+    "tags": [
+     "custom mugs",
+     "branding",
+     "personalized"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Mugs",
+    "existingMetaDescription": "Personalized mugs printed with your Coaching Institute logo and color theme.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "promotional-items",
+  "subcategory": "paper-stand",
+  "subcategoryName": "Paper Stand",
+  "products": [
+   {
+    "id": "693bcdcf885899735de6e6b1",
+    "slug": "printed-paper-stands",
+    "name": "Printed Paper Stands",
+    "url": "/promotional-items/paper-stand/printed-paper-stands",
+    "attributes": {
+     "color": [
+      "Multicolor"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "PVC"
+    },
+    "tags": [
+     "printed",
+     "paper stand",
+     "logo print"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Paper Stands",
+    "existingMetaDescription": "Printed paper stands with vibrant colors, logos, and promotional themes.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcf885899735de6e6ac",
+    "slug": "personalized-paper-stands",
+    "name": "Personalized Paper Stands",
+    "url": "/promotional-items/paper-stand/personalized-paper-stands",
+    "attributes": {
+     "color": [
+      "Custom Print",
+      "Black",
+      "White"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Premium Plastic"
+    },
+    "tags": [
+     "personalized",
+     "custom",
+     "paper stand"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Personalized Paper Stands",
+    "existingMetaDescription": "Personalized paper stands with names, quotes, and branding designs.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcf885899735de6e6a7",
+    "slug": "branding-paper-stands",
+    "name": "Branding Paper Stands",
+    "url": "/promotional-items/paper-stand/branding-paper-stands",
+    "attributes": {
+     "color": [
+      "Black",
+      "Blue",
+      "Red"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "ABS Plastic"
+    },
+    "tags": [
+     "branding",
+     "paper stand",
+     "events"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Paper Stands",
+    "existingMetaDescription": "Branding paper stands for offices, classrooms, seminars, and events.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcf885899735de6e6a2",
+    "slug": "custom-paper-stands",
+    "name": "Custom Paper Stands",
+    "url": "/promotional-items/paper-stand/custom-paper-stands",
+    "attributes": {
+     "color": [
+      "Black",
+      "White",
+      "Custom Print"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Plastic"
+    },
+    "tags": [
+     "custom",
+     "paper stand",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Paper Stands",
+    "existingMetaDescription": "Custom paper stands with personalized branding and elegant designs.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "apparel-accessories",
+  "subcategory": "sports-jersey",
+  "subcategoryName": "Sports Jersey",
+  "products": [
+   {
+    "id": "69550075739dc3cde21bffb8",
+    "slug": "cricket-jersey",
+    "name": "Cricket Jersey",
+    "url": "/apparel-accessories/sports-jersey/cricket-jersey",
+    "attributes": {
+     "color": [
+      "Red"
+     ],
+     "size": [
+      "Full"
+     ],
+     "material": "Cotton"
+    },
+    "tags": [
+     "cricket jersey printing",
+     "custom cricket jerseys",
+     "coaching institute cricket jersey"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Cricket Jerseys for Coaching Institutes | CoachingPromo",
+    "existingMetaDescription": "Coaching institutes, schools aur academies ke liye custom cricket jerseys. Logo printing, breathable fabric aur bulk pricing available.",
+    "existingDescription": {
+     "short": "",
+     "long": ""
+    }
+   }
+  ]
+ }
+]

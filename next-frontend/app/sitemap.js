@@ -2,6 +2,7 @@ import { siteUrl, api } from '@/lib/api';
 import { hoodieGuides } from '@/lib/hoodie-guides';
 import { seoPageEntries } from '@/lib/seo-pages';
 import { collections } from '@/lib/collections';
+import { legacyRedirectPath } from '@/lib/redirects.mjs';
 export const dynamic = 'force-dynamic';
 // The backend already includes every active product, without catalogue pagination.
 export default async function sitemap() {
@@ -22,5 +23,9 @@ export default async function sitemap() {
   const editorialUrls = ['/custom-hoodies-for-coaching-institutes', ...hoodieGuides.map(post => `/blogs/${post.slug}`), ...seoPageEntries.map(page => page.path)]
     .map(path => ({ url: `${siteUrl}${path}`, lastModified: '2026-09-30', changeFrequency: 'monthly', priority: path.startsWith('/blogs/') ? 0.7 : 0.9 }));
   const seen = new Set();
-  return [...collectionUrls, ...editorialUrls, ...backendUrls].filter(item => !seen.has(item.url) && seen.add(item.url));
+  // Never list a URL that itself redirects (e.g. /winter-collection now 308s
+  // to /new-year-collection); sitemaps must contain final canonical URLs only.
+  const isRedirectSource = item => Boolean(legacyRedirectPath(new URL(item.url).pathname));
+  return [...collectionUrls, ...editorialUrls, ...backendUrls]
+    .filter(item => !isRedirectSource(item) && !seen.has(item.url) && seen.add(item.url));
 }

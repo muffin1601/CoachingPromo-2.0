@@ -1,0 +1,1439 @@
+[
+ {
+  "category": "promotional-items",
+  "subcategory": "mobile-stand",
+  "subcategoryName": "Mobile Stand",
+  "products": [
+   {
+    "id": "693bcdcf885899735de6e6e1",
+    "slug": "premium-wooden-mobile-stands",
+    "name": "Premium Wooden Mobile Stands",
+    "url": "/promotional-items/mobile-stand/premium-wooden-mobile-stands",
+    "attributes": {
+     "color": [
+      "Brown",
+      "Dark Brown",
+      "Woodgrain"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Premium Wood"
+    },
+    "tags": [
+     "wooden",
+     "premium",
+     "mobile stand"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Premium Wooden Mobile Stands",
+    "existingMetaDescription": "Premium wooden mobile stands with elegant designs and durable build.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcf885899735de6e6dc",
+    "slug": "eco-friendly-mobile-stands",
+    "name": "Eco-Friendly Mobile Stands",
+    "url": "/promotional-items/mobile-stand/eco-friendly-mobile-stands",
+    "attributes": {
+     "color": [
+      "Brown",
+      "Beige",
+      "Green"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Recycled Wood + Eco Polymer"
+    },
+    "tags": [
+     "eco-friendly",
+     "sustainable",
+     "mobile stand"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Eco-Friendly Mobile Stands",
+    "existingMetaDescription": "Eco-friendly mobile stands made with recycled and biodegradable materials.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcf885899735de6e6d6",
+    "slug": "custom-logo-mobile-stands",
+    "name": "Custom Logo Mobile Stands",
+    "url": "/promotional-items/mobile-stand/custom-logo-mobile-stands",
+    "attributes": {
+     "color": [
+      "Black",
+      "Brown",
+      "Custom Print"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "ABS + Metal Plate"
+    },
+    "tags": [
+     "logo",
+     "custom logo",
+     "mobile stand"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Logo Mobile Stands",
+    "existingMetaDescription": "Custom logo mobile stands with engraving, print, and branding.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcf885899735de6e6d0",
+    "slug": "designer-mobile-stands",
+    "name": "Designer Mobile Stands",
+    "url": "/promotional-items/mobile-stand/designer-mobile-stands",
+    "attributes": {
+     "color": [
+      "Black",
+      "Metallic",
+      "White"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Premium Alloy + ABS"
+    },
+    "tags": [
+     "designer",
+     "premium",
+     "elegant"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Designer Mobile Stands",
+    "existingMetaDescription": "Premium designer mobile stands with elegant finishes and durable build.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcf885899735de6e6ca",
+    "slug": "printed-mobile-stands",
+    "name": "Printed Mobile Stands",
+    "url": "/promotional-items/mobile-stand/printed-mobile-stands",
+    "attributes": {
+     "color": [
+      "Multicolor"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "PVC"
+    },
+    "tags": [
+     "printed",
+     "mobile stand",
+     "custom print"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Mobile Stands",
+    "existingMetaDescription": "Printed mobile stands with vibrant full-color designs and promotional prints.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcf885899735de6e6c4",
+    "slug": "personalized-mobile-stands",
+    "name": "Personalized Mobile Stands",
+    "url": "/promotional-items/mobile-stand/personalized-mobile-stands",
+    "attributes": {
+     "color": [
+      "Custom Print",
+      "Black",
+      "White"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Premium Plastic"
+    },
+    "tags": [
+     "personalized",
+     "custom",
+     "mobile stand"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Personalized Mobile Stands",
+    "existingMetaDescription": "Personalized mobile stands with names, quotes, logos, and custom designs.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcf885899735de6e6be",
+    "slug": "branding-mobile-stands",
+    "name": "Branding Mobile Stands",
+    "url": "/promotional-items/mobile-stand/branding-mobile-stands",
+    "attributes": {
+     "color": [
+      "Black",
+      "Blue",
+      "Red"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "ABS Plastic"
+    },
+    "tags": [
+     "branding",
+     "mobile stand",
+     "events"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Mobile Stands",
+    "existingMetaDescription": "Branding mobile stands for classrooms, events, offices, and promotions.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcf885899735de6e6b8",
+    "slug": "custom-mobile-stands",
+    "name": "Custom Mobile Stands",
+    "url": "/promotional-items/mobile-stand/custom-mobile-stands",
+    "attributes": {
+     "color": [
+      "Black",
+      "White",
+      "Custom Print"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Plastic"
+    },
+    "tags": [
+     "custom",
+     "mobile stand",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Mobile Stands",
+    "existingMetaDescription": "Custom mobile stands with Institute branding and personalization options.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "stationery",
+  "subcategory": "table-calendar",
+  "subcategoryName": "Table Calendar",
+  "products": [
+   {
+    "id": "693bcdd2885899735de6e877",
+    "slug": "eco-table-calendars",
+    "name": "Eco Table Calendars",
+    "url": "/stationery/table-calendar/eco-table-calendars",
+    "attributes": {
+     "color": [
+      "Natural Brown",
+      "Green",
+      "Custom Print"
+     ],
+     "size": [
+      "6x8 inches"
+     ],
+     "material": "Recycled Kraft Paper + Board"
+    },
+    "tags": [
+     "eco",
+     "sustainable",
+     "calendar"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Eco Table Calendars",
+    "existingMetaDescription": "Eco-friendly table calendars made from recycled paper — sustainable, stylish, and customizable.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd2885899735de6e871",
+    "slug": "custom-logo-table-calendars",
+    "name": "Custom Logo Table Calendars",
+    "url": "/stationery/table-calendar/custom-logo-table-calendars",
+    "attributes": {
+     "color": [
+      "White",
+      "Brown",
+      "Custom Print"
+     ],
+     "size": [
+      "7x9 inches"
+     ],
+     "material": "Embossed Board + Laminated Sheets"
+    },
+    "tags": [
+     "custom logo",
+     "calendar",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Logo Table Calendars",
+    "existingMetaDescription": "Custom logo table calendars with foil stamping or emboss printing — perfect for branding and gifting.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd2885899735de6e86c",
+    "slug": "designer-table-calendars",
+    "name": "Designer Table Calendars",
+    "url": "/stationery/table-calendar/designer-table-calendars",
+    "attributes": {
+     "color": [
+      "Black",
+      "Gold",
+      "Custom Print"
+     ],
+     "size": [
+      "6x10 inches"
+     ],
+     "material": "Premium PU Stand + Gloss Paper"
+    },
+    "tags": [
+     "designer",
+     "premium",
+     "calendar"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Designer Table Calendars",
+    "existingMetaDescription": "Premium designer table calendars made from high-quality materials — stylish, functional, and professional.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd2885899735de6e867",
+    "slug": "printed-table-calendars",
+    "name": "Printed Table Calendars",
+    "url": "/stationery/table-calendar/printed-table-calendars",
+    "attributes": {
+     "color": [
+      "Multicolor",
+      "White"
+     ],
+     "size": [
+      "7x8 inches"
+     ],
+     "material": "Printed Cardboard + Wire Binding"
+    },
+    "tags": [
+     "printed",
+     "calendar",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Table Calendars",
+    "existingMetaDescription": "Printed table calendars with logos and slogans — perfect for branding, gifting, and daily use.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd2885899735de6e862",
+    "slug": "personalized-table-calendars",
+    "name": "Personalized Table Calendars",
+    "url": "/stationery/table-calendar/personalized-table-calendars",
+    "attributes": {
+     "color": [
+      "Multicolor",
+      "Custom Print"
+     ],
+     "size": [
+      "6x9 inches"
+     ],
+     "material": "Glossy Paper + Standee Cardboard"
+    },
+    "tags": [
+     "personalized",
+     "calendar",
+     "custom gift"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Personalized Table Calendars",
+    "existingMetaDescription": "Personalized table calendars with custom names and Institute branding — ideal for faculty and staff gifting.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd2885899735de6e85d",
+    "slug": "branding-table-calendars",
+    "name": "Branding Table Calendars",
+    "url": "/stationery/table-calendar/branding-table-calendars",
+    "attributes": {
+     "color": [
+      "White",
+      "Custom Print"
+     ],
+     "size": [
+      "7x9 inches"
+     ],
+     "material": "Art Paper + Wire Binding"
+    },
+    "tags": [
+     "branding",
+     "calendar",
+     "events"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Table Calendars",
+    "existingMetaDescription": "Branding table calendars for offices, classrooms, and events — perfect for year-round Institute branding.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd2885899735de6e858",
+    "slug": "custom-table-calendars",
+    "name": "Custom Table Calendars",
+    "url": "/stationery/table-calendar/custom-table-calendars",
+    "attributes": {
+     "color": [
+      "Black",
+      "White",
+      "Custom Print"
+     ],
+     "size": [
+      "6x8 inches"
+     ],
+     "material": "Cardboard + Gloss Paper"
+    },
+    "tags": [
+     "custom",
+     "calendar",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Table Calendars",
+    "existingMetaDescription": "Custom table calendars with personalized logos and names — perfect for office desks, events, and promotions.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "promotional-items",
+  "subcategory": "badges",
+  "subcategoryName": "Badges",
+  "products": [
+   {
+    "id": "693bcdd1885899735de6e82f",
+    "slug": "custom-logo-badges",
+    "name": "Custom Logo Badges",
+    "url": "/promotional-items/badges/custom-logo-badges",
+    "attributes": {
+     "color": [
+      "Silver",
+      "Gold",
+      "Black"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Metal"
+    },
+    "tags": [
+     "logo badge",
+     "embossed",
+     "engraved"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Logo Badges",
+    "existingMetaDescription": "Professional custom logo badges with embossing and engraving options.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd1885899735de6e82a",
+    "slug": "designer-badges",
+    "name": "Designer Badges",
+    "url": "/promotional-items/badges/designer-badges",
+    "attributes": {
+     "color": [
+      "Rose Gold",
+      "Platinum"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Premium Alloy"
+    },
+    "tags": [
+     "designer",
+     "premium",
+     "elegant"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Designer Badges",
+    "existingMetaDescription": "Premium designer badges with modern and elegant designs.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd1885899735de6e825",
+    "slug": "printed-badges",
+    "name": "Printed Badges",
+    "url": "/promotional-items/badges/printed-badges",
+    "attributes": {
+     "color": [
+      "Multicolor"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "PVC"
+    },
+    "tags": [
+     "printed",
+     "badge",
+     "logo print"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Badges",
+    "existingMetaDescription": "Vibrant printed badges with custom designs and logos.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd1885899735de6e820",
+    "slug": "personalized-badges",
+    "name": "Personalized Badges",
+    "url": "/promotional-items/badges/personalized-badges",
+    "attributes": {
+     "color": [
+      "Gold",
+      "Silver",
+      "Bronze"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Premium Metal"
+    },
+    "tags": [
+     "personalized",
+     "name badge",
+     "custom"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Personalized Badges",
+    "existingMetaDescription": "Custom personalized badges with names and motivational quotes.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd1885899735de6e81b",
+    "slug": "branding-badges",
+    "name": "Branding Badges",
+    "url": "/promotional-items/badges/branding-badges",
+    "attributes": {
+     "color": [
+      "Blue",
+      "Red",
+      "Black"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Plastic"
+    },
+    "tags": [
+     "branding",
+     "badge",
+     "events"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Badges",
+    "existingMetaDescription": "Professional branding badges for Institutes and events.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd1885899735de6e816",
+    "slug": "custom-badges",
+    "name": "Custom Badges",
+    "url": "/promotional-items/badges/custom-badges",
+    "attributes": {
+     "color": [
+      "Gold",
+      "Silver"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Metal"
+    },
+    "tags": [
+     "custom",
+     "badge",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Badges",
+    "existingMetaDescription": "Professional custom badges for Coaching Institutes with personalized branding.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "promotional-items",
+  "subcategory": "planner",
+  "subcategoryName": "Planner",
+  "products": [
+   {
+    "id": "693bcdd1885899735de6e7ce",
+    "slug": "custom-logo-planners",
+    "name": "Custom Logo Planners",
+    "url": "/promotional-items/planner/custom-logo-planners",
+    "attributes": {
+     "color": [
+      "Black",
+      "Brown",
+      "Custom Print"
+     ],
+     "size": [
+      "A5",
+      "A6"
+     ],
+     "material": "PU Leather + Hard Paper"
+    },
+    "tags": [
+     "logo planner",
+     "custom logo",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Logo Planners",
+    "existingMetaDescription": "Custom logo planners with premium printing, embossing, and engraving options.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd1885899735de6e7c8",
+    "slug": "designer-planners",
+    "name": "Designer Planners",
+    "url": "/promotional-items/planner/designer-planners",
+    "attributes": {
+     "color": [
+      "Black",
+      "Gold",
+      "Maroon"
+     ],
+     "size": [
+      "A5"
+     ],
+     "material": "Premium PU Leather"
+    },
+    "tags": [
+     "designer",
+     "premium",
+     "elegant"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Designer Planners",
+    "existingMetaDescription": "Designer planners with elegant finishes and high-quality materials.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd1885899735de6e7c2",
+    "slug": "printed-planners",
+    "name": "Printed Planners",
+    "url": "/promotional-items/planner/printed-planners",
+    "attributes": {
+     "color": [
+      "Multicolor"
+     ],
+     "size": [
+      "A5"
+     ],
+     "material": "Hardcover + Paper"
+    },
+    "tags": [
+     "printed",
+     "planner",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Planners",
+    "existingMetaDescription": "Printed planners with vibrant themes, slogans, and colorful covers.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd1885899735de6e7bc",
+    "slug": "personalized-planners",
+    "name": "Personalized Planners",
+    "url": "/promotional-items/planner/personalized-planners",
+    "attributes": {
+     "color": [
+      "Custom Print",
+      "Black",
+      "White"
+     ],
+     "size": [
+      "A5"
+     ],
+     "material": "Premium Leather"
+    },
+    "tags": [
+     "personalized",
+     "custom",
+     "planner"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Personalized Planners",
+    "existingMetaDescription": "Personalized planners with names, quotes, logos, and customized designs.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd1885899735de6e7b6",
+    "slug": "branding-planners",
+    "name": "Branding Planners",
+    "url": "/promotional-items/planner/branding-planners",
+    "attributes": {
+     "color": [
+      "Black",
+      "Red",
+      "Blue"
+     ],
+     "size": [
+      "A5"
+     ],
+     "material": "Leatherette"
+    },
+    "tags": [
+     "branding",
+     "planner",
+     "events"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Planners",
+    "existingMetaDescription": "Branding planners for offices, classrooms, seminars, and daily use.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd1885899735de6e7b0",
+    "slug": "custom-planners",
+    "name": "Custom Planners",
+    "url": "/promotional-items/planner/custom-planners",
+    "attributes": {
+     "color": [
+      "Black",
+      "Blue",
+      "Custom Print"
+     ],
+     "size": [
+      "A5",
+      "A6"
+     ],
+     "material": "PU Leather"
+    },
+    "tags": [
+     "custom",
+     "planner",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Planners",
+    "existingMetaDescription": "Custom planners with Institute branding, personalization, and elegant designs.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "promotional-items",
+  "subcategory": "wooden-trophy",
+  "subcategoryName": "Wooden Trophy",
+  "products": [
+   {
+    "id": "693bcdd1885899735de6e80f",
+    "slug": "custom-logo-wooden-trophies",
+    "name": "Custom Logo Wooden Trophies",
+    "url": "/promotional-items/wooden-trophy/custom-logo-wooden-trophies",
+    "attributes": {
+     "color": [
+      "Brown",
+      "Custom Print"
+     ],
+     "size": [
+      "Medium",
+      "Large"
+     ],
+     "material": "Wood + Metal Plate"
+    },
+    "tags": [
+     "logo trophy",
+     "custom logo",
+     "engraved"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Logo Wooden Trophies",
+    "existingMetaDescription": "Custom logo wooden trophies with engraving, embossing, and premium finishes.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd1885899735de6e80a",
+    "slug": "designer-wooden-trophies",
+    "name": "Designer Wooden Trophies",
+    "url": "/promotional-items/wooden-trophy/designer-wooden-trophies",
+    "attributes": {
+     "color": [
+      "Brown",
+      "Dark Brown"
+     ],
+     "size": [
+      "Large"
+     ],
+     "material": "Premium Wood + Metal"
+    },
+    "tags": [
+     "designer",
+     "premium",
+     "elegant"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Designer Wooden Trophies",
+    "existingMetaDescription": "Designer wooden trophies with premium craftsmanship and modern aesthetics.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd1885899735de6e805",
+    "slug": "printed-wooden-trophies",
+    "name": "Printed Wooden Trophies",
+    "url": "/promotional-items/wooden-trophy/printed-wooden-trophies",
+    "attributes": {
+     "color": [
+      "Brown",
+      "Custom Print"
+     ],
+     "size": [
+      "Medium"
+     ],
+     "material": "Wood + Printed Plate"
+    },
+    "tags": [
+     "printed",
+     "wooden trophy",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Wooden Trophies",
+    "existingMetaDescription": "Printed wooden trophies with vibrant logos, inscriptions, and promotional themes.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd1885899735de6e800",
+    "slug": "personalized-wooden-trophies",
+    "name": "Personalized Wooden Trophies",
+    "url": "/promotional-items/wooden-trophy/personalized-wooden-trophies",
+    "attributes": {
+     "color": [
+      "Brown",
+      "Dark Brown"
+     ],
+     "size": [
+      "Medium",
+      "Large"
+     ],
+     "material": "Premium Wood"
+    },
+    "tags": [
+     "personalized",
+     "custom",
+     "wooden trophy"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Personalized Wooden Trophies",
+    "existingMetaDescription": "Personalized wooden trophies with names, quotes, logos, and custom engraving.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd1885899735de6e7fb",
+    "slug": "branding-wooden-trophies",
+    "name": "Branding Wooden Trophies",
+    "url": "/promotional-items/wooden-trophy/branding-wooden-trophies",
+    "attributes": {
+     "color": [
+      "Brown",
+      "Dark Brown"
+     ],
+     "size": [
+      "Medium",
+      "Large"
+     ],
+     "material": "Solid Wood"
+    },
+    "tags": [
+     "branding",
+     "wooden trophy",
+     "events"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Wooden Trophies",
+    "existingMetaDescription": "Branding wooden trophies for ceremonies, award functions, and events.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd1885899735de6e7f6",
+    "slug": "custom-wooden-trophies",
+    "name": "Custom Wooden Trophies",
+    "url": "/promotional-items/wooden-trophy/custom-wooden-trophies",
+    "attributes": {
+     "color": [
+      "Brown",
+      "Dark Brown"
+     ],
+     "size": [
+      "Small",
+      "Medium",
+      "Large"
+     ],
+     "material": "Premium Wood"
+    },
+    "tags": [
+     "custom",
+     "wooden trophy",
+     "award"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Wooden Trophies",
+    "existingMetaDescription": "Custom wooden trophies with engraving, personalization, and elegant finishes.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "stationery",
+  "subcategory": "lanyard-and-id-card",
+  "subcategoryName": "Lanyard and ID Card",
+  "products": [
+   {
+    "id": "693bcdd4885899735de6e95e",
+    "slug": "custom-logo-lanyards",
+    "name": "Custom Logo Lanyards",
+    "url": "/stationery/lanyard-and-id-card/custom-logo-lanyards",
+    "attributes": {
+     "color": [
+      "Custom Print",
+      "Blue",
+      "White"
+     ],
+     "size": [
+      "Standard 36-inch"
+     ],
+     "material": "Satin with Metal Clip"
+    },
+    "tags": [
+     "logo",
+     "custom",
+     "lanyard",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Logo Lanyards",
+    "existingMetaDescription": "Custom logo lanyards with foil stamping and high-quality branding — ideal for Institutes, events, and daily use.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd4885899735de6e958",
+    "slug": "designer-lanyards",
+    "name": "Designer Lanyards",
+    "url": "/stationery/lanyard-and-id-card/designer-lanyards",
+    "attributes": {
+     "color": [
+      "Black",
+      "Gold",
+      "Silver"
+     ],
+     "size": [
+      "Standard 36-inch"
+     ],
+     "material": "Woven Fabric + Metal Hook"
+    },
+    "tags": [
+     "designer",
+     "premium",
+     "lanyard"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Designer Lanyards",
+    "existingMetaDescription": "Premium designer lanyards with elegant materials, perfect for professional and event use.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd4885899735de6e952",
+    "slug": "printed-lanyards-id-cards",
+    "name": "Printed Lanyards & ID Cards",
+    "url": "/stationery/lanyard-and-id-card/printed-lanyards-id-cards",
+    "attributes": {
+     "color": [
+      "Multicolor",
+      "Custom Design"
+     ],
+     "size": [
+      "Standard 36-inch"
+     ],
+     "material": "Satin with PVC Card Holder"
+    },
+    "tags": [
+     "printed",
+     "lanyard",
+     "id card",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Lanyards & ID Cards",
+    "existingMetaDescription": "Printed lanyards and ID cards with logos, slogans, and vibrant designs — ideal for Institute events and promotions.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd4885899735de6e94c",
+    "slug": "personalized-lanyards-id-cards",
+    "name": "Personalized Lanyards & ID Cards",
+    "url": "/stationery/lanyard-and-id-card/personalized-lanyards-id-cards",
+    "attributes": {
+     "color": [
+      "Custom Print",
+      "Red",
+      "Navy Blue"
+     ],
+     "size": [
+      "36-inch"
+     ],
+     "material": "Nylon with Laminated ID Card"
+    },
+    "tags": [
+     "personalized",
+     "custom",
+     "lanyard",
+     "id card"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Personalized Lanyards & ID Cards",
+    "existingMetaDescription": "Personalized lanyards and ID cards with names, motivational quotes, and Institute logos.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd4885899735de6e946",
+    "slug": "branding-lanyards-id-cards",
+    "name": "Branding Lanyards & ID Cards",
+    "url": "/stationery/lanyard-and-id-card/branding-lanyards-id-cards",
+    "attributes": {
+     "color": [
+      "Black",
+      "Blue",
+      "White"
+     ],
+     "size": [
+      "36-inch"
+     ],
+     "material": "Satin with PVC ID Holder"
+    },
+    "tags": [
+     "branding",
+     "lanyard",
+     "id card",
+     "events"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Lanyards & ID Cards",
+    "existingMetaDescription": "Branding lanyards and ID cards for offices, Institutes, and events — durable and professional.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd3885899735de6e940",
+    "slug": "custom-lanyards-id-cards",
+    "name": "Custom Lanyards & ID Cards",
+    "url": "/stationery/lanyard-and-id-card/custom-lanyards-id-cards",
+    "attributes": {
+     "color": [
+      "Blue",
+      "Red",
+      "Custom Print"
+     ],
+     "size": [
+      "Standard (36-inch)"
+     ],
+     "material": "Polyester with Plastic ID Holder"
+    },
+    "tags": [
+     "custom",
+     "lanyard",
+     "id card",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Lanyards & ID Cards",
+    "existingMetaDescription": "Custom printed lanyards and ID cards for Institutes — perfect for student and staff identification.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "promotional-items",
+  "subcategory": "mouse-pad",
+  "subcategoryName": "Mouse Pad",
+  "products": [
+   {
+    "id": "693bcdd0885899735de6e760",
+    "slug": "designer-mouse-pads",
+    "name": "Designer Mouse Pads",
+    "url": "/promotional-items/mouse-pad/designer-mouse-pads",
+    "attributes": {
+     "color": [
+      "Black",
+      "Gold",
+      "Brown"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Premium Fabric + Rubber"
+    },
+    "tags": [
+     "designer",
+     "premium",
+     "elegant"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Designer Mouse Pads",
+    "existingMetaDescription": "Designer mouse pads with premium materials and elegant modern styling.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd0885899735de6e75b",
+    "slug": "printed-mouse-pads",
+    "name": "Printed Mouse Pads",
+    "url": "/promotional-items/mouse-pad/printed-mouse-pads",
+    "attributes": {
+     "color": [
+      "Multicolor"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "PVC + Cloth"
+    },
+    "tags": [
+     "printed",
+     "mouse pad",
+     "logo print"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Mouse Pads",
+    "existingMetaDescription": "Printed mouse pads with vibrant designs, slogans, and promotional prints.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd0885899735de6e754",
+    "slug": "personalized-mouse-pads",
+    "name": "Personalized Mouse Pads",
+    "url": "/promotional-items/mouse-pad/personalized-mouse-pads",
+    "attributes": {
+     "color": [
+      "Custom Print",
+      "Black",
+      "White"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Premium Rubber + Microfiber"
+    },
+    "tags": [
+     "personalized",
+     "mouse pad",
+     "custom"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Personalized Mouse Pads",
+    "existingMetaDescription": "Personalized mouse pads with names, quotes, and Institute branding.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd0885899735de6e74e",
+    "slug": "branding-mouse-pads",
+    "name": "Branding Mouse Pads",
+    "url": "/promotional-items/mouse-pad/branding-mouse-pads",
+    "attributes": {
+     "color": [
+      "Black",
+      "Red",
+      "Blue"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Rubber + Cloth"
+    },
+    "tags": [
+     "branding",
+     "mouse pad",
+     "events"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Mouse Pads",
+    "existingMetaDescription": "Branding mouse pads for offices, classrooms, seminars, and daily work.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd0885899735de6e748",
+    "slug": "custom-mouse-pads",
+    "name": "Custom Mouse Pads",
+    "url": "/promotional-items/mouse-pad/custom-mouse-pads",
+    "attributes": {
+     "color": [
+      "Black",
+      "Blue",
+      "Custom Print"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Rubber + Fabric"
+    },
+    "tags": [
+     "custom",
+     "mouse pad",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Mouse Pads",
+    "existingMetaDescription": "Custom mouse pads with Institute branding, personalization, and elegant designs.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "bags",
+  "subcategory": "messenger-bags",
+  "subcategoryName": "Messenger Bags",
+  "products": [
+   {
+    "id": "693bcdcd885899735de6e604",
+    "slug": "custom-logo-messenger-bags",
+    "name": "Custom Logo Messenger Bags",
+    "url": "/bags/messenger-bags/custom-logo-messenger-bags",
+    "attributes": {
+     "color": [
+      "Black",
+      "Brown",
+      "Custom Print"
+     ],
+     "size": [
+      "Medium"
+     ],
+     "material": "Premium Polyester + Embroidery Patch"
+    },
+    "tags": [
+     "logo",
+     "messenger bag",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Logo Messenger Bags",
+    "existingMetaDescription": "Custom logo messenger bags with premium embroidery and printing — perfect for professional institutional branding.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcd885899735de6e5fe",
+    "slug": "customized-messenger-bags",
+    "name": "Customized Messenger Bags",
+    "url": "/bags/messenger-bags/customized-messenger-bags",
+    "attributes": {
+     "color": [
+      "Grey",
+      "Black",
+      "Custom Embroidery"
+     ],
+     "size": [
+      "Large"
+     ],
+     "material": "Canvas + Leatherette"
+    },
+    "tags": [
+     "customized",
+     "messenger bag",
+     "embroidery"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Customized Messenger Bags",
+    "existingMetaDescription": "Customized messenger bags with embroidery or logo print — perfect for Institute branding and gifting.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcd885899735de6e5f8",
+    "slug": "branding-messenger-bags",
+    "name": "Branding Messenger Bags",
+    "url": "/bags/messenger-bags/branding-messenger-bags",
+    "attributes": {
+     "color": [
+      "Blue",
+      "Black",
+      "Red"
+     ],
+     "size": [
+      "Medium"
+     ],
+     "material": "Nylon + PU Coating"
+    },
+    "tags": [
+     "branding",
+     "messenger bag",
+     "professional"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Messenger Bags",
+    "existingMetaDescription": "Stylish branding messenger bags designed for Institutes — durable, professional, and high-quality.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcd885899735de6e5f2",
+    "slug": "custom-messenger-bags",
+    "name": "Custom Messenger Bags",
+    "url": "/bags/messenger-bags/custom-messenger-bags",
+    "attributes": {
+     "color": [
+      "Black",
+      "Grey",
+      "Custom Print"
+     ],
+     "size": [
+      "Medium",
+      "Large"
+     ],
+     "material": "Polyester + Canvas"
+    },
+    "tags": [
+     "custom",
+     "messenger bag",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Messenger Bags",
+    "existingMetaDescription": "Premium custom messenger bags with Institute logo and colors — ideal for students, staff, and events.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "stationery",
+  "subcategory": "handbill",
+  "subcategoryName": "Handbill",
+  "products": [
+   {
+    "id": "693bcdd3885899735de6e939",
+    "slug": "custom-logo-handbills",
+    "name": "Custom Logo Handbills",
+    "url": "/stationery/handbill/custom-logo-handbills",
+    "attributes": {
+     "color": [
+      "Full Color",
+      "Gold Foil",
+      "Embossed"
+     ],
+     "size": [
+      "A5",
+      "A4"
+     ],
+     "material": "Premium Glossy Paper 170 GSM"
+    },
+    "tags": [
+     "logo",
+     "flyer",
+     "handbill",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Logo Handbills & Flyers",
+    "existingMetaDescription": "Custom logo handbills with foil stamping, embossing, or vibrant printing — ideal for Institutes and event promotions.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd3885899735de6e934",
+    "slug": "personalized-handbills",
+    "name": "Personalized Handbills",
+    "url": "/stationery/handbill/personalized-handbills",
+    "attributes": {
+     "color": [
+      "Custom Print",
+      "Multicolor"
+     ],
+     "size": [
+      "A5",
+      "A4"
+     ],
+     "material": "Matte Finish 150 GSM"
+    },
+    "tags": [
+     "personalized",
+     "custom",
+     "flyer",
+     "pamphlet"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Personalized Handbills & Pamphlets",
+    "existingMetaDescription": "Personalized handbills and pamphlets with names, messages, and motivational quotes — perfect for events and promotions.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd3885899735de6e92f",
+    "slug": "custom-handbills",
+    "name": "Custom Handbills",
+    "url": "/stationery/handbill/custom-handbills",
+    "attributes": {
+     "color": [
+      "Full Color",
+      "Monochrome"
+     ],
+     "size": [
+      "A5",
+      "A4"
+     ],
+     "material": "Glossy Paper 130 GSM"
+    },
+    "tags": [
+     "custom",
+     "handbill",
+     "flyer",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Handbills & Flyers",
+    "existingMetaDescription": "Custom handbills and flyers with Institute logos, taglines, and colors — perfect for promotions and announcements.",
+    "existingDescription": null
+   }
+  ]
+ }
+]

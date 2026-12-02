@@ -1,4 +1,4 @@
-import { siteUrl } from './api';
+import { encodePathSegment, siteUrl } from './api';
 
 export const canonicalUrl = (path = '/') => new URL(path, `${siteUrl}/`).toString();
 
@@ -41,7 +41,11 @@ export function faqSchema(faqs) {
   };
 }
 
-export function collectionPageSchema({ name, description, path, products = [] }) {
+// `categorySlug`/`subcategorySlug` describe the listing page itself. The
+// subcategory API returns products without populated category/subcategory,
+// and the former hard-coded fallback ('apparel-accessories/hoodies-jackets')
+// published a wrong URL for every product on every subcategory page.
+export function collectionPageSchema({ name, description, path, products = [], categorySlug, subcategorySlug }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -53,12 +57,14 @@ export function collectionPageSchema({ name, description, path, products = [] })
     ...(products.length ? {
       mainEntity: {
         '@type': 'ItemList',
-        itemListElement: products.slice(0, 24).map((product, index) => ({
-          '@type': 'ListItem',
-          position: index + 1,
-          name: product.name,
-          url: canonicalUrl(`/${product.category?.slug || 'apparel-accessories'}/${product.subcategory?.slug || 'hoodies-jackets'}/${product.slug}`),
-        })),
+        itemListElement: products
+          .filter(product => product?.slug && (product.category?.slug || categorySlug) && (product.subcategory?.slug || subcategorySlug))
+          .slice(0, 24).map((product, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: product.name,
+            url: canonicalUrl(`/${encodePathSegment(product.category?.slug || categorySlug)}/${encodePathSegment(product.subcategory?.slug || subcategorySlug)}/${encodePathSegment(product.slug)}`),
+          })),
       },
     } : {}),
   };

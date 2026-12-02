@@ -40,7 +40,8 @@ export default function SeoEditorialPage({ page, path }) {
         <p className="seo-editorial-kicker">{page.eyebrow}</p>
         <h1>{page.title}</h1>
         <p className="seo-editorial-lead">{page.intro}</p>
-        <div className="seo-editorial-actions"><Link href="/contact">Request a quote</Link><Link href="/categories/promotional-items">Browse products</Link></div>
+        <div className="seo-editorial-actions">{(page.actions || [['/contact', 'Request a quote'], ['/categories/promotional-items', 'Browse products']])
+          .map(([href, label]) => <Link href={href} key={href}>{label}</Link>)}</div>
       </header>
       <div className="seo-editorial-grid">
         <article className="seo-editorial-content">

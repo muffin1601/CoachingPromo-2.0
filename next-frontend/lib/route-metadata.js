@@ -1,5 +1,38 @@
-import { encodePathSegment, siteUrl } from './api';
+import { notFound, permanentRedirect } from 'next/navigation';
+import { decodeSegment, encodePathSegment, getBlog, getCategory, getSubcategory, productHref, resolveProduct, siteUrl } from './api';
 import { getSubcategorySeoContent } from './seo-content';
+
+// Returns undefined for routes without a catalogue entity. Throws notFound()
+// or permanentRedirect() for missing / non-canonical entities. Backend
+// failures propagate as errors (5xx) so Google retries rather than deindexes.
+async function loadEntity(route, params) {
+  if (route === 'categories/[slug]') {
+    const data = await getCategory(params.slug);
+    if (!data?.category) notFound();
+    return data;
+  }
+  if (route === '[category]/[subcategory]') {
+    const data = await getSubcategory(params.category, params.subcategory);
+    if (!data?.subcategory) notFound();
+    return data;
+  }
+  if (route.endsWith('[product]')) {
+    const data = await resolveProduct(params.product);
+    const product = data?.product;
+    if (!product || product.isActive === false || !product.category?.slug || !product.subcategory?.slug) notFound();
+    if (decodeSegment(params.category) !== product.category.slug
+      || decodeSegment(params.subcategory) !== product.subcategory.slug
+      || decodeSegment(params.product) !== product.slug) permanentRedirect(productHref(product));
+    return data;
+  }
+  if (route === 'blogs/[id]') {
+    const blog = await getBlog(params.id);
+    if (!blog || (blog.status && blog.status !== 'published')) notFound();
+    if (blog.slug && decodeSegment(params.id) !== blog.slug) permanentRedirect(`/blogs/${encodePathSegment(blog.slug)}`);
+    return blog;
+  }
+  return undefined;
+}
 const titles = {
   '': 'Promotional Products for Coaching Institutes | CoachingPromo',
   about: 'About Our Custom Merchandise Team | CoachingPromo',
@@ -39,38 +72,37 @@ export async function routeMetadata(route, params = {}) {
   let title = titles[route] || 'CoachingPromo';
   let description = descriptions[route] || descriptions[''];
   const privateRoute = /^(admin|customize|login|register|profile|cart|checkout|favorites|search|forgot-password|resetpassword|blogs\/post)/.test(route);
-  let endpoint;
-  if (route === 'categories/[slug]') endpoint = `/categories/${encodePathSegment(params.slug)}`;
-  if (route === '[category]/[subcategory]') endpoint = `/subcategories/${encodePathSegment(params.category)}/${encodePathSegment(params.subcategory)}`;
-  if (route.endsWith('[product]')) endpoint = `/products/${encodePathSegment(params.product)}`;
-  if (route === 'blogs/[id]') endpoint = `/blogs/${encodePathSegment(params.id)}`;
   let image = '/logo.webp';
   let publishedTime;
   let modifiedTime;
   let entityName = '';
-  if (endpoint) {
-    try {
-      const backend = (process.env.BACKEND_URL || 'http://127.0.0.1:5001').replace(/\/$/, '');
-      const response = await fetch(`${backend}/api${endpoint}`, { next: { revalidate: 120 }, signal: AbortSignal.timeout(5000) });
-      if (response.ok) {
-        const data = await response.json();
-        const entity = data.product || data.subcategory || data.category || data;
-        entityName = entity.title || entity.name || '';
-        const entityDescription = typeof entity.description === 'string' ? entity.description
-          : entity.description?.short || entity.description?.long;
-        const content = typeof entity.content === 'string' ? entity.content.replace(/<[^>]*>/g, ' ') : '';
-        title = entity.seo?.metaTitle || entity.seoTitle || entity.title || entity.name || title;
-        description = entity.seo?.metaDescription || entity.metaDescription || entity.excerpt || entityDescription || content || description;
-        image = entity.images?.[0]?.url || entity.featuredImage || entity.media || image;
-        if (route === 'blogs/[id]' && image && !/^https?:|^\//.test(image)) image = `/uploads/blogs/${image}`;
-        if (route.endsWith('[product]') && entity.category?.slug && entity.subcategory?.slug && entity.slug) {
-          canonicalPath = `/${encodePathSegment(entity.category.slug)}/${encodePathSegment(entity.subcategory.slug)}/${encodePathSegment(entity.slug)}`;
-        }
-        if (route === 'blogs/[id]' && entity.slug) canonicalPath = `/blogs/${encodePathSegment(entity.slug)}`;
-        publishedTime = entity.publishedAt || entity.date || entity.createdAt;
-        modifiedTime = entity.updatedAt;
-      }
-    } catch { /* The React page retains its existing API error UI. */ }
+  let hasOwnMetaDescription = false;
+  // generateMetadata runs before any HTML is flushed (see htmlLimitedBots in
+  // next.config.mjs), so missing entities and non-canonical product paths are
+  // resolved here to genuine 404 / 308 responses instead of soft 200 pages.
+  const data = await loadEntity(route, params);
+  if (data !== undefined) {
+    // Choose by route: blog posts have their own string `category` field, so a
+    // generic `data.category || data` fallback would pick that string instead.
+    const entity = route === 'blogs/[id]' ? data
+      : route.endsWith('[product]') ? data.product
+        : route === '[category]/[subcategory]' ? data.subcategory
+          : data.category;
+    entityName = entity.title || entity.name || '';
+    hasOwnMetaDescription = Boolean(String(entity.seo?.metaDescription || entity.metaDescription || '').trim());
+    const entityDescription = typeof entity.description === 'string' ? entity.description
+      : entity.description?.short || entity.description?.long;
+    const content = typeof entity.content === 'string' ? entity.content.replace(/<[^>]*>/g, ' ') : '';
+    title = entity.seo?.metaTitle || entity.seoTitle || entity.title || entity.name || title;
+    description = entity.seo?.metaDescription || entity.metaDescription || entity.excerpt || entityDescription || content || description;
+    image = entity.images?.[0]?.url || entity.featuredImage || entity.media || image;
+    if (route === 'blogs/[id]' && image && !/^https?:|^\//.test(image)) image = `/uploads/blogs/${image}`;
+    if (route.endsWith('[product]') && entity.category?.slug && entity.subcategory?.slug && entity.slug) {
+      canonicalPath = `/${encodePathSegment(entity.category.slug)}/${encodePathSegment(entity.subcategory.slug)}/${encodePathSegment(entity.slug)}`;
+    }
+    if (route === 'blogs/[id]' && entity.slug) canonicalPath = `/blogs/${encodePathSegment(entity.slug)}`;
+    publishedTime = entity.publishedAt || entity.date || entity.createdAt;
+    modifiedTime = entity.updatedAt;
   }
   const editorialSeo = route === '[category]/[subcategory]'
     ? getSubcategorySeoContent(params.category, params.subcategory)
@@ -87,11 +119,16 @@ export async function routeMetadata(route, params = {}) {
   // small number of older articles share an excerpt. Prefixing dynamic-page
   // descriptions with the actual entity name keeps metadata useful and
   // unique without inventing product specifications or business claims.
-  if ((route.endsWith('[product]') || route === 'blogs/[id]') && entityName) {
+  if ((route.endsWith('[product]') || route === 'blogs/[id]') && entityName && !hasOwnMetaDescription) {
     const cleanName = String(entityName).replace(/\s+/g, ' ').trim();
     if (!String(description).toLowerCase().startsWith(cleanName.toLowerCase())) {
       description = `${cleanName}. ${description}`;
     }
+  }
+  // Many catalogue meta titles are a bare product name ("Custom Water Bottles").
+  // A brand suffix keeps them distinguishable in results without changing data.
+  if ((route.endsWith('[product]') || route === 'blogs/[id]') && !/coachingpromo/i.test(title)) {
+    title = `${String(title).replace(/\s+/g, ' ').trim()} | CoachingPromo`;
   }
   description = String(description).replace(/\s+/g, ' ').trim().slice(0, 170);
   const url = `${siteUrl}${canonicalPath}`;

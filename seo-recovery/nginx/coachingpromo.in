@@ -1,0 +1,183 @@
+# /etc/nginx/sites-enabled/coachingpromo.in
+#
+# One redirect table shared by all three server blocks, so http://, the
+# non-www host and old paths all reach the final URL in a SINGLE 301 hop.
+# (Before: http/non-www -> www, then old path -> new path = 2 hops.)
+# Requests not listed here go to Next.js, which also handles uppercase URLs,
+# trailing slashes and wrong-category product URLs in one 308 hop.
+
+map $uri $cp_redirect {
+    default "";
+    # Existing nginx rules (destinations unchanged unless noted)
+    /home                                                          /;
+    /search-results                                                /search;
+    /blogs/new                                                     /blogs/post;
+    /apparel                                                       /categories/apparel-accessories;
+    /promotional-items                                             /categories/promotional-items;
+    /apparel/polo-t-shirts                                         /apparel-accessories/polo-t-shirts;
+    /products/polo-tshirts                                         /apparel-accessories/polo-t-shirts;
+    /tshirts                                                       /apparel-accessories/polo-t-shirts;
+    /apparel/t-shirts/polo-t-shirts                                /apparel-accessories/polo-t-shirts;
+    /apparel/round-neck-t-shirts                                   /apparel-accessories/round-neck-t-shirts;
+    /apparel/formal-shirts                                         /apparel-accessories/shirts;
+    /apparel/corporate-shirts                                      /apparel-accessories/shirts;
+    /apparel/shirts/formal-shirts                                  /apparel-accessories/shirts;
+    /apparel/shirts/formal-corporate-shirts                        /apparel-accessories/shirts;
+    /apparel/hoodies-jackets                                       /apparel-accessories/hoodies-jackets;
+    /hoodies                                                       /apparel-accessories/hoodies-jackets;
+    /apparel/nehru-jacket                                          /apparel-accessories/uniform-jackets;
+    /apparel/teacher-jacket                                        /apparel-accessories/uniform-jackets;
+    /apparel/jackets-hoodies/teacher-jacket                        /apparel-accessories/uniform-jackets;
+    /apparel/jackets-hoodies/nehru-jacket                          /apparel-accessories/uniform-jackets;
+    /apparel/jackets-hoodies/uniform-jackets                       /apparel-accessories/uniform-jackets;
+    /apparel/jackets-hoodies/hoodies-jackets                       /apparel-accessories/uniform-jackets;
+    /apparel/graduation-hat                                        /apparel-accessories/graduation-hat;
+    /apparel/graduation-gown                                       /apparel-accessories/graduation-gown;
+    /apparel/graduation-stole                                      /apparel-accessories/graduation-stole;
+    /apparel/graduation-wear/graduation-hat                        /apparel-accessories/graduation-hat;
+    /apparel/graduation-wear/graduation-gown                       /apparel-accessories/graduation-gown;
+    /apparel/graduation-wear/graduation-stole                      /apparel-accessories/graduation-stole;
+    /apparel/graduation-wear/convocation-sash                      /apparel-accessories/graduation-stole;
+    /apparel/convocation-sash                                      /apparel-accessories/graduation-stole;
+    /apparel-accessories/stoles-and-sashes                         /apparel-accessories/graduation-stole;
+    /apparel/graduation-hood                                       /apparel-accessories/graduation-hood;
+    /bags                                                          /categories/bags;  # was /bags/institute-backpacks: send the category alias to the category page
+    /bags/backpacks                                                /bags/institute-backpacks;
+    /bags/institute-backpack                                       /bags/institute-backpacks;
+    /bags/backpacks/institute-backpack                             /bags/institute-backpacks;
+    /bags/backpacks/backpacks                                      /bags/institute-backpacks;
+    /bags/backpacks/backpacks-product                              /bags/institute-backpacks;
+    /products/institute-backpack                                   /bags/institute-backpacks;
+    /bags/shoulder-and-messenger/messenger-bags                    /bags/messenger-bags;
+    /products/tote-bag                                             /bags/tote-bag;
+    /promotional-items/magic-cube/magic-cube-product               /promotional-items/magic-cube;
+    /awards/trophy                                                 /promotional-items/trophy;
+    /products/trophy                                               /promotional-items/trophy;
+    /awards/wooden-trophy                                          /promotional-items/wooden-trophy;
+    /promotional-items/wooden-trophy/branded-wooden-trophies       /promotional-items/wooden-trophy;
+    /awards/badges                                                 /promotional-items/badges;
+    /awards/medals                                                 /promotional-items/medals;
+    /products/water-bottle                                         /promotional-items/water-bottle;
+    /promotional-items/table-clock/branded-table-clocks            /promotional-items/table-clock/branding-table-clocks;
+    /products/diary-set                                            /promotional-items/diary-set;
+    /diaries                                                       /promotional-items/diary-set;
+    /stationery/notebooks-pads/exam-pad                            /stationery/exam-pad;
+    /stationery/accessories/attendance-registers                   /stationery/attendance-registers;
+    /stationery/attendance-registers/attendance-registers-product  /stationery/attendance-registers;
+    /stationery/accessories/binder-clips                           /stationery/binder-clips;
+    /stationery/writing-instruments/plastic-pen                    /stationery/customized-pens;
+    /stationery/metal-pen                                          /stationery/customized-pens;
+    /products/metal-pen                                            /stationery/customized-pens;
+    /stationery/file--folder                                       /stationery/branding-files-and-folders;
+    /stationery/kobra-file                                         /stationery/branding-files-and-folders;
+    /stationery/files-folders/kobra-file                           /stationery/branding-files-and-folders;
+    /stationery/files-folders/paper-file-folder                    /stationery/branding-files-and-folders;
+    /stationery/paper-file-folder                                  /stationery/branding-files-and-folders;
+    /stationery/calendars/table-calendar                           /stationery/table-calendar;
+    /stationery/files-folders/graduation-degree-folders            /stationery/graduation-degree-folders;
+    /stationery/notebooks-pads/notebook                            /stationery/notebook;
+    /products/notebook                                             /stationery/notebook;
+
+    # New: bare category paths that returned 404
+    /stationery                                                    /categories/stationery;
+    /apparel-accessories                                           /categories/apparel-accessories;
+
+    # Rules that previously existed only in Next.js, so http:// and the non-www host get one hop too
+    /blog                                                          /blogs;
+    /winter-collection                                             /new-year-collection;
+    /account                                                       /profile;
+    /apparel-accessories/sports-t-shirts                           /apparel-accessories/sports-jersey;
+    /stationery/writing-instruments/metal-pen                      /stationery/customized-pens/custom-metal-pen;
+    /stationery/markers/markers-product                            /categories/stationery;
+    /__CANONICAL__                                                 /;
+    /blogs/__CANONICAL__                                           /blogs;
+    /customize/__CANONICAL__                                       /customize/all;
+    /apparel-accessories/__CANONICAL__                             /categories/apparel-accessories;
+    /bags/__CANONICAL__                                            /categories/bags;
+    /promotional-items/__CANONICAL__                               /categories/promotional-items;
+    /stationery/__CANONICAL__                                      /categories/stationery;
+    /stationery/markers/__CANONICAL__                              /categories/stationery;
+
+    # Patterns (checked after the exact entries above)
+    ~^(?<cp_parent>/.+)/__CANONICAL__$                              $cp_parent;
+    ~^/blog/(?<cp_post>[^/]+)$                                      /blogs/$cp_post;
+}
+
+map $uri $cp_gone {
+    default 0;
+    # Discontinued (existing nginx list)
+    /apparel/kids-graduation-gown-and-cap                          1;
+    /stationery/highlighters                                       1;
+    /stationery/highlighters/highlighters-product                  1;
+    /stationery/writing-instruments/markers                        1;
+    /stationery/markers                                            1;
+    /stationery/pencils                                            1;
+    /stationery/erasers                                            1;
+    /categories                                                    1;
+    /promotional-items/canopy                                      1;
+    /promotional-items/rickshaw-hood                               1;
+    /awards/other-awards                                           1;
+    /promotional-items/wristbands                                  1;
+    /promotional-items/custom-flashcards                           1;
+    /promotional-items/graduation-accessories                      1;
+    /promotional-items/graduation-honor-cards                      1;
+
+    # Discontinued polo products (also enforced in Next.js)
+    /apparel-accessories/polo-t-shirts/coaching-promotional-polo-tshirts 1;
+    /apparel-accessories/polo-t-shirts/event-branding-polo-tshirts 1;
+    /apparel-accessories/polo-t-shirts/institute-cotton-polo-tshirts 1;
+    /apparel-accessories/polo-t-shirts/institute-events-polo-tshirts 1;
+    /apparel-accessories/polo-t-shirts/institute-polo-tshirts      1;
+    /apparel-accessories/polo-t-shirts/premium-institute-polo-tshirts 1;
+    /apparel-accessories/polo-t-shirts/printed-coaching-polo-tshirts 1;
+    /apparel-accessories/polo-t-shirts/sports-uniform-polo-tshirts 1;
+}
+
+server {
+    listen 80;
+    server_name coachingpromo.in www.coachingpromo.in;
+
+    if ($cp_gone)     { return 410; }
+    if ($cp_redirect) { return 301 https://www.coachingpromo.in$cp_redirect$is_args$args; }
+    return 301 https://www.coachingpromo.in$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name coachingpromo.in;
+
+    ssl_certificate /etc/letsencrypt/live/coachingpromo.in/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/coachingpromo.in/privkey.pem;
+
+    if ($cp_gone)     { return 410; }
+    if ($cp_redirect) { return 301 https://www.coachingpromo.in$cp_redirect$is_args$args; }
+    return 301 https://www.coachingpromo.in$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name www.coachingpromo.in;
+
+    ssl_certificate /etc/letsencrypt/live/coachingpromo.in/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/coachingpromo.in/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    client_max_body_size 50M;
+    charset utf-8;
+
+    if ($cp_gone)     { return 410; }
+    if ($cp_redirect) { return 301 https://www.coachingpromo.in$cp_redirect$is_args$args; }
+
+    location / {
+        proxy_pass http://127.0.0.1:3100;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_cache_bypass $http_upgrade;
+    }
+}

@@ -1,0 +1,1403 @@
+[
+ {
+  "category": "apparel-accessories",
+  "subcategory": "round-neck-t-shirts",
+  "subcategoryName": "Round Neck T-Shirts",
+  "products": [
+   {
+    "id": "693bcdcb885899735de6e46f",
+    "slug": "event-branding-round-neck-tshirts",
+    "name": "Event Branding Round Neck T-Shirts",
+    "url": "/apparel-accessories/round-neck-t-shirts/event-branding-round-neck-tshirts",
+    "attributes": {
+     "color": [
+      "Red",
+      "White",
+      "Grey"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "Soft Polyester Blend"
+    },
+    "tags": [
+     "event tshirt",
+     "branding tshirt"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Event Branding Round Neck T-Shirts",
+    "existingMetaDescription": "Round neck event branding t-shirts for Institutes.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcb885899735de6e469",
+    "slug": "premium-institute-round-neck-tshirts",
+    "name": "Premium Institute Round Neck T-Shirts",
+    "url": "/apparel-accessories/round-neck-t-shirts/premium-institute-round-neck-tshirts",
+    "attributes": {
+     "color": [
+      "Black",
+      "Navy Blue",
+      "Grey"
+     ],
+     "size": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "material": "Premium Soft Cotton"
+    },
+    "tags": [
+     "premium",
+     "formal tshirt"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Premium Institute Round Neck T-Shirts",
+    "existingMetaDescription": "High-end premium round neck t-shirts for Institutes.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcb885899735de6e463",
+    "slug": "printed-coaching-round-neck-tshirts",
+    "name": "Printed Coaching Round Neck T-Shirts",
+    "url": "/apparel-accessories/round-neck-t-shirts/printed-coaching-round-neck-tshirts",
+    "attributes": {
+     "color": [
+      "White",
+      "Black",
+      "Custom Print"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "Poly-Cotton Blend"
+    },
+    "tags": [
+     "printed",
+     "Coaching tshirt"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Coaching Round Neck T-Shirts",
+    "existingMetaDescription": "Printed round neck t-shirts for Coaching branding.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcb885899735de6e45d",
+    "slug": "cotton-institute-round-neck-tshirts",
+    "name": "Cotton Institute Round Neck T-Shirts",
+    "url": "/apparel-accessories/round-neck-t-shirts/cotton-institute-round-neck-tshirts",
+    "attributes": {
+     "color": [
+      "White",
+      "Maroon",
+      "Navy Blue"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "100% Cotton"
+    },
+    "tags": [
+     "cotton",
+     "round neck tshirt"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Cotton Institute Round Neck T-Shirts",
+    "existingMetaDescription": "Soft cotton round neck t-shirts for Institutes.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcb885899735de6e457",
+    "slug": "institute-round-neck-tshirts",
+    "name": "Institute Round Neck T-Shirts",
+    "url": "/apparel-accessories/round-neck-t-shirts/institute-round-neck-tshirts",
+    "attributes": {
+     "color": [
+      "Grey",
+      "Black",
+      "Blue"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "material": "Rich Cotton"
+    },
+    "tags": [
+     "Institute",
+     "round neck tshirt",
+     "uniform"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Institute Round Neck T-Shirts",
+    "existingMetaDescription": "Premium round neck t-shirts for Institutes and Coaching centers.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcb885899735de6e451",
+    "slug": "sports-uniform-round-neck-tshirts",
+    "name": "Sports Uniform Round Neck T-Shirts",
+    "url": "/apparel-accessories/round-neck-t-shirts/sports-uniform-round-neck-tshirts",
+    "attributes": {
+     "color": [
+      "Yellow",
+      "White",
+      "Sky Blue"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "Polyester Mesh"
+    },
+    "tags": [
+     "sports uniform",
+     "team tshirt"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Sports Uniform Round Neck T-Shirts",
+    "existingMetaDescription": "Breathable round neck sports uniform t-shirts for Institutes.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcb885899735de6e44b",
+    "slug": "sports-round-neck-tshirts",
+    "name": "Sports Round Neck T-Shirts",
+    "url": "/apparel-accessories/round-neck-t-shirts/sports-round-neck-tshirts",
+    "attributes": {
+     "color": [
+      "Green",
+      "Black",
+      "Blue"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "Dry-Fit Polyester"
+    },
+    "tags": [
+     "sports",
+     "team tshirt",
+     "dryfit"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Sports Round Neck T-Shirts",
+    "existingMetaDescription": "Performance dry-fit round neck sports t-shirts for Institutes.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcb885899735de6e445",
+    "slug": "coaching-promotional-round-neck-tshirts",
+    "name": "Coaching Promotional Round Neck T-Shirts",
+    "url": "/apparel-accessories/round-neck-t-shirts/coaching-promotional-round-neck-tshirts",
+    "attributes": {
+     "color": [
+      "Blue",
+      "White",
+      "Grey"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "Soft Cotton"
+    },
+    "tags": [
+     "promotional",
+     "Coaching tshirt"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Coaching Promotional Round Neck T-Shirts",
+    "existingMetaDescription": "Comfortable promotional round neck t-shirts for Coaching Institutes.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcb885899735de6e43f",
+    "slug": "institute-events-round-neck-tshirts",
+    "name": "Institute Events Round Neck T-Shirts",
+    "url": "/apparel-accessories/round-neck-t-shirts/institute-events-round-neck-tshirts",
+    "attributes": {
+     "color": [
+      "White",
+      "Black",
+      "Blue",
+      "Red"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "material": "Bio-Wash Cotton"
+    },
+    "tags": [
+     "round neck",
+     "event tshirt",
+     "Institute wear"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Institute Events Round Neck T-Shirts",
+    "existingMetaDescription": "Premium round neck event t-shirts for Institutes and universities.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "apparel-accessories",
+  "subcategory": "graduation-hat",
+  "subcategoryName": "Graduation Hat",
+  "products": [
+   {
+    "id": "693bcdcc885899735de6e538",
+    "slug": "custom-logo-graduation-hats",
+    "name": "Custom Logo Graduation Hats",
+    "url": "/apparel-accessories/graduation-hat/custom-logo-graduation-hats",
+    "attributes": {
+     "color": [
+      "Black",
+      "Custom Logo"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Premium Polyester"
+    },
+    "tags": [
+     "custom logo",
+     "graduation",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": null,
+    "existingMetaDescription": null,
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcc885899735de6e533",
+    "slug": "sleek-graduation-hats",
+    "name": "Sleek Graduation Hats",
+    "url": "/apparel-accessories/graduation-hat/sleek-graduation-hats",
+    "attributes": {
+     "color": [
+      "Black",
+      "Blue"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Cotton"
+    },
+    "tags": [
+     "sleek",
+     "graduation hat",
+     "ceremony"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": null,
+    "existingMetaDescription": null,
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcc885899735de6e52d",
+    "slug": "printed-graduation-hats",
+    "name": "Printed Graduation Hats",
+    "url": "/apparel-accessories/graduation-hat/printed-graduation-hats",
+    "attributes": {
+     "color": [
+      "Black",
+      "Custom Print"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Polyester + Printed Fabric"
+    },
+    "tags": [
+     "printed",
+     "graduation",
+     "convocation accessories"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": null,
+    "existingMetaDescription": null,
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcc885899735de6e527",
+    "slug": "customized-graduation-hats",
+    "name": "Customized Graduation Hats",
+    "url": "/apparel-accessories/graduation-hat/customized-graduation-hats",
+    "attributes": {
+     "color": [
+      "Black",
+      "Custom"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Cotton Blend + Embroidery"
+    },
+    "tags": [
+     "customized",
+     "graduation",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": null,
+    "existingMetaDescription": null,
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcc885899735de6e521",
+    "slug": "branding-graduation-hats",
+    "name": "Branding Graduation Hats",
+    "url": "/apparel-accessories/graduation-hat/branding-graduation-hats",
+    "attributes": {
+     "color": [
+      "Black",
+      "Royal Blue",
+      "Maroon"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Premium Fabric"
+    },
+    "tags": [
+     "branding graduation hat",
+     "convocation wear"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": null,
+    "existingMetaDescription": null,
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcc885899735de6e51b",
+    "slug": "custom-graduation-hats",
+    "name": "Custom Graduation Hats",
+    "url": "/apparel-accessories/graduation-hat/custom-graduation-hats",
+    "attributes": {
+     "color": [
+      "Black",
+      "Navy Blue",
+      "Custom Print"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Polyester + Satin Tassel"
+    },
+    "tags": [
+     "graduation",
+     "custom",
+     "convocation"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": null,
+    "existingMetaDescription": null,
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "bags",
+  "subcategory": "institute-backpacks",
+  "subcategoryName": "Institute Backpacks",
+  "products": [
+   {
+    "id": "693bcdcd885899735de6e5c0",
+    "slug": "premium-institute-backpacks",
+    "name": "Premium Institute Backpacks",
+    "url": "/bags/institute-backpacks/premium-institute-backpacks",
+    "attributes": {
+     "color": [
+      "Black",
+      "Brown",
+      "Custom Embroidery"
+     ],
+     "size": [
+      "Large"
+     ],
+     "material": "PU Leather + Nylon"
+    },
+    "tags": [
+     "premium",
+     "Institute bag",
+     "luxury"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Premium Institute Backpacks",
+    "existingMetaDescription": "Premium backpacks for Institutes — elegant, comfortable, and durable with branding options.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcd885899735de6e5b9",
+    "slug": "sleek-institute-backpacks",
+    "name": "Sleek Institute Backpacks",
+    "url": "/bags/institute-backpacks/sleek-institute-backpacks",
+    "attributes": {
+     "color": [
+      "Black",
+      "Gray",
+      "Blue"
+     ],
+     "size": [
+      "Medium"
+     ],
+     "material": "High-Density Nylon + Mesh Back"
+    },
+    "tags": [
+     "sleek",
+     "student bag",
+     "modern"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Sleek Institute Backpacks",
+    "existingMetaDescription": "Sleek and durable backpacks designed for professional and student use — lightweight, modern, and premium.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcd885899735de6e5b2",
+    "slug": "printed-institute-backpacks",
+    "name": "Printed Institute Backpacks",
+    "url": "/bags/institute-backpacks/printed-institute-backpacks",
+    "attributes": {
+     "color": [
+      "Black",
+      "White",
+      "Custom Print"
+     ],
+     "size": [
+      "Medium"
+     ],
+     "material": "Polyester + PU Coating"
+    },
+    "tags": [
+     "printed",
+     "branding",
+     "backpack"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Institute Backpacks",
+    "existingMetaDescription": "Printed Institute backpacks with logo or tagline — perfect for promotional and daily student use.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcd885899735de6e5ab",
+    "slug": "customized-institute-backpacks",
+    "name": "Customized Institute Backpacks",
+    "url": "/bags/institute-backpacks/customized-institute-backpacks",
+    "attributes": {
+     "color": [
+      "Gray",
+      "Navy",
+      "Custom Embroidery"
+     ],
+     "size": [
+      "Medium",
+      "Large"
+     ],
+     "material": "Poly Canvas"
+    },
+    "tags": [
+     "customized",
+     "backpack",
+     "printing"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Customized Institute Backpacks",
+    "existingMetaDescription": "Customized backpacks for Institutes — available with embroidery, print, or logo personalization.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcd885899735de6e5a4",
+    "slug": "branding-institute-backpacks",
+    "name": "Branding Institute Backpacks",
+    "url": "/bags/institute-backpacks/branding-institute-backpacks",
+    "attributes": {
+     "color": [
+      "Blue",
+      "Red",
+      "Black"
+     ],
+     "size": [
+      "Medium"
+     ],
+     "material": "Waterproof Nylon"
+    },
+    "tags": [
+     "branding",
+     "backpack",
+     "student bag"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Institute Backpacks",
+    "existingMetaDescription": "Durable branding backpacks with Institute logo — stylish and professional for daily use and promotions.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcd885899735de6e59d",
+    "slug": "custom-institute-backpacks",
+    "name": "Custom Institute Backpacks",
+    "url": "/bags/institute-backpacks/custom-institute-backpacks",
+    "attributes": {
+     "color": [
+      "Black",
+      "Navy Blue",
+      "Custom Print"
+     ],
+     "size": [
+      "Medium",
+      "Large"
+     ],
+     "material": "Polyester + Nylon"
+    },
+    "tags": [
+     "custom",
+     "backpack",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Institute Backpacks",
+    "existingMetaDescription": "Custom Institute backpacks with printed or embroidered logos — perfect for students, staff, and events.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "promotional-items",
+  "subcategory": "magic-cube",
+  "subcategoryName": "Magic Cube",
+  "products": [
+   {
+    "id": "693bcdd0885899735de6e7a9",
+    "slug": "custom-logo-magic-cubes",
+    "name": "Custom Logo Magic Cubes",
+    "url": "/promotional-items/magic-cube/custom-logo-magic-cubes",
+    "attributes": {
+     "color": [
+      "Multicolor",
+      "Custom Print"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "ABS Plastic"
+    },
+    "tags": [
+     "logo cube",
+     "custom logo",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Logo Magic Cubes",
+    "existingMetaDescription": "Custom logo magic cubes with premium printing and embossing.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd0885899735de6e7a4",
+    "slug": "designer-magic-cubes",
+    "name": "Designer Magic Cubes",
+    "url": "/promotional-items/magic-cube/designer-magic-cubes",
+    "attributes": {
+     "color": [
+      "Black",
+      "White",
+      "Metallic"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Premium Alloy + ABS"
+    },
+    "tags": [
+     "designer",
+     "premium",
+     "elegant"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Designer Magic Cubes",
+    "existingMetaDescription": "Premium designer magic cubes with stylish modern finishes.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd0885899735de6e79f",
+    "slug": "printed-magic-cubes",
+    "name": "Printed Magic Cubes",
+    "url": "/promotional-items/magic-cube/printed-magic-cubes",
+    "attributes": {
+     "color": [
+      "Multicolor"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "PVC"
+    },
+    "tags": [
+     "printed",
+     "logo print",
+     "magic cube"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Magic Cubes",
+    "existingMetaDescription": "Vibrant printed magic cubes with custom full-color themes and logos.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd0885899735de6e79a",
+    "slug": "personalized-magic-cubes",
+    "name": "Personalized Magic Cubes",
+    "url": "/promotional-items/magic-cube/personalized-magic-cubes",
+    "attributes": {
+     "color": [
+      "Custom Print"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Premium Plastic"
+    },
+    "tags": [
+     "personalized",
+     "custom",
+     "name cube"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Personalized Magic Cubes",
+    "existingMetaDescription": "Personalized Magic Cubes with names, logos, and motivational quotes.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd0885899735de6e795",
+    "slug": "branding-magic-cubes",
+    "name": "Branding Magic Cubes",
+    "url": "/promotional-items/magic-cube/branding-magic-cubes",
+    "attributes": {
+     "color": [
+      "Multicolor"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Plastic"
+    },
+    "tags": [
+     "branding",
+     "magic cube",
+     "events"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Magic Cubes",
+    "existingMetaDescription": "Branding Magic Cubes for Institutes, events, and promotions.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd0885899735de6e790",
+    "slug": "custom-magic-cubes",
+    "name": "Custom Magic Cubes",
+    "url": "/promotional-items/magic-cube/custom-magic-cubes",
+    "attributes": {
+     "color": [
+      "Multicolor"
+     ],
+     "size": [
+      "Standard"
+     ],
+     "material": "Plastic"
+    },
+    "tags": [
+     "custom",
+     "magic cube",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Magic Cubes",
+    "existingMetaDescription": "Custom Magic Cubes with personalized branding for Institutes and events.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "promotional-items",
+  "subcategory": "trophy",
+  "subcategoryName": "Trophy",
+  "products": [
+   {
+    "id": "693bcdd1885899735de6e7ef",
+    "slug": "custom-logo-trophies",
+    "name": "Custom Logo Trophies",
+    "url": "/promotional-items/trophy/custom-logo-trophies",
+    "attributes": {
+     "color": [
+      "Gold",
+      "Silver",
+      "Custom Print"
+     ],
+     "size": [
+      "Medium",
+      "Large"
+     ],
+     "material": "Metal"
+    },
+    "tags": [
+     "logo trophy",
+     "engraved",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Logo Trophies",
+    "existingMetaDescription": "Custom logo trophies with engraving, embossing, and premium finishes.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd1885899735de6e7ea",
+    "slug": "designer-trophies",
+    "name": "Designer Trophies",
+    "url": "/promotional-items/trophy/designer-trophies",
+    "attributes": {
+     "color": [
+      "Gold",
+      "Silver"
+     ],
+     "size": [
+      "Medium",
+      "Large"
+     ],
+     "material": "Metal + Crystal"
+    },
+    "tags": [
+     "designer",
+     "premium",
+     "elegant"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Designer Trophies",
+    "existingMetaDescription": "Designer trophies with modern aesthetics and premium finishes.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd1885899735de6e7e5",
+    "slug": "printed-trophies",
+    "name": "Printed Trophies",
+    "url": "/promotional-items/trophy/printed-trophies",
+    "attributes": {
+     "color": [
+      "Multicolor",
+      "Gold",
+      "Silver"
+     ],
+     "size": [
+      "Medium"
+     ],
+     "material": "Metal + Print Plate"
+    },
+    "tags": [
+     "printed",
+     "trophy",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Trophies",
+    "existingMetaDescription": "Printed trophies with vibrant logos, inscriptions, and promotional designs.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd1885899735de6e7e0",
+    "slug": "personalized-trophies",
+    "name": "Personalized Trophies",
+    "url": "/promotional-items/trophy/personalized-trophies",
+    "attributes": {
+     "color": [
+      "Gold",
+      "Silver",
+      "Custom Print"
+     ],
+     "size": [
+      "Medium",
+      "Large"
+     ],
+     "material": "Premium Metal"
+    },
+    "tags": [
+     "personalized",
+     "custom",
+     "trophy"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Personalized Trophies",
+    "existingMetaDescription": "Personalized trophies with names, quotes, logos, and custom engraving.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd1885899735de6e7db",
+    "slug": "branding-trophies",
+    "name": "Branding Trophies",
+    "url": "/promotional-items/trophy/branding-trophies",
+    "attributes": {
+     "color": [
+      "Gold",
+      "Silver"
+     ],
+     "size": [
+      "Medium",
+      "Large"
+     ],
+     "material": "Metal"
+    },
+    "tags": [
+     "branding",
+     "trophy",
+     "events"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Trophies",
+    "existingMetaDescription": "Branding trophies for ceremonies, competitions, and Institute recognition.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd1885899735de6e7d6",
+    "slug": "custom-trophies",
+    "name": "Custom Trophies",
+    "url": "/promotional-items/trophy/custom-trophies",
+    "attributes": {
+     "color": [
+      "Gold",
+      "Silver",
+      "Bronze"
+     ],
+     "size": [
+      "Small",
+      "Medium",
+      "Large"
+     ],
+     "material": "Metal + Wood"
+    },
+    "tags": [
+     "custom",
+     "trophy",
+     "award"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Trophies",
+    "existingMetaDescription": "Custom trophies with Institute branding, personalization, and premium finishes.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "stationery",
+  "subcategory": "branding-files-and-folders",
+  "subcategoryName": "Branding Files & Folders",
+  "products": [
+   {
+    "id": "693bcdd4885899735de6e9d2",
+    "slug": "custom-logo-files-and-folders",
+    "name": "Custom Logo Files & Folders",
+    "url": "/stationery/branding-files-and-folders/custom-logo-files-and-folders",
+    "attributes": {
+     "color": [
+      "Black",
+      "Maroon",
+      "Custom Print"
+     ],
+     "size": [
+      "A4",
+      "Legal"
+     ],
+     "material": "Laminated Cardboard + Foil"
+    },
+    "tags": [
+     "logo",
+     "custom logo",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Logo Files & Folders",
+    "existingMetaDescription": "Custom logo files and folders with foil stamping, embossing, or printing — perfect for corporate branding.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd4885899735de6e9cc",
+    "slug": "designer-files-and-folders",
+    "name": "Designer Files & Folders",
+    "url": "/stationery/branding-files-and-folders/designer-files-and-folders",
+    "attributes": {
+     "color": [
+      "Black",
+      "Brown",
+      "Gold"
+     ],
+     "size": [
+      "A4"
+     ],
+     "material": "PU Leather + Cardboard"
+    },
+    "tags": [
+     "designer",
+     "premium",
+     "file folder"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Designer Files & Folders",
+    "existingMetaDescription": "Premium designer files and folders with elegant materials and modern aesthetics.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd4885899735de6e9c6",
+    "slug": "printed-files-and-folders",
+    "name": "Printed Files & Folders",
+    "url": "/stationery/branding-files-and-folders/printed-files-and-folders",
+    "attributes": {
+     "color": [
+      "Multicolor",
+      "Custom Design"
+     ],
+     "size": [
+      "A4"
+     ],
+     "material": "Printed PVC"
+    },
+    "tags": [
+     "printed",
+     "file folder",
+     "logo print"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Files & Folders",
+    "existingMetaDescription": "Printed files and folders with custom logos, designs, and Institute branding for events or offices.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd4885899735de6e9c0",
+    "slug": "personalized-paper-folders",
+    "name": "Personalized Paper Folders",
+    "url": "/stationery/branding-files-and-folders/personalized-paper-folders",
+    "attributes": {
+     "color": [
+      "Yellow",
+      "Blue",
+      "Custom Print"
+     ],
+     "size": [
+      "A4"
+     ],
+     "material": "Cardstock Paper"
+    },
+    "tags": [
+     "personalized",
+     "paper folder",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Personalized Paper Folders",
+    "existingMetaDescription": "Custom paper folders with Institute names, logos, or motivational quotes for professional branding.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd4885899735de6e9ba",
+    "slug": "branding-kobra-files",
+    "name": "Branding Kobra Files",
+    "url": "/stationery/branding-files-and-folders/branding-kobra-files",
+    "attributes": {
+     "color": [
+      "Maroon",
+      "Black",
+      "Blue"
+     ],
+     "size": [
+      "A4"
+     ],
+     "material": "Cardboard + Lamination"
+    },
+    "tags": [
+     "branding",
+     "kobra file",
+     "office stationery"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Kobra Files",
+    "existingMetaDescription": "Durable branding kobra files for Institutes, offices, and events. Perfect for professional document storage.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd4885899735de6e9b4",
+    "slug": "custom-files-and-folders",
+    "name": "Custom Files & Folders",
+    "url": "/stationery/branding-files-and-folders/custom-files-and-folders",
+    "attributes": {
+     "color": [
+      "Blue",
+      "Black",
+      "Custom Print"
+     ],
+     "size": [
+      "A4",
+      "Legal"
+     ],
+     "material": "PVC/Cardboard"
+    },
+    "tags": [
+     "custom",
+     "file folder",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Files & Folders",
+    "existingMetaDescription": "Custom files and folders with Institute branding and personalization options for professional documentation.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "stationery",
+  "subcategory": "notepad",
+  "subcategoryName": "Notepad",
+  "products": [
+   {
+    "id": "693bcdd3885899735de6e8e3",
+    "slug": "custom-logo-notepads",
+    "name": "Custom Logo Notepads",
+    "url": "/stationery/notepad/custom-logo-notepads",
+    "attributes": {
+     "color": [
+      "Custom Print",
+      "Brown",
+      "White"
+     ],
+     "size": [
+      "A5",
+      "A4"
+     ],
+     "material": "Card Cover + Emboss Printing"
+    },
+    "tags": [
+     "logo",
+     "branding",
+     "notepad"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Logo Notepads",
+    "existingMetaDescription": "Custom logo notepads with foil or emboss printing — great for Institutes, corporate branding, or daily use.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd3885899735de6e8dd",
+    "slug": "designer-notepads",
+    "name": "Designer Notepads",
+    "url": "/stationery/notepad/designer-notepads",
+    "attributes": {
+     "color": [
+      "Black",
+      "Gold",
+      "Maroon"
+     ],
+     "size": [
+      "A5"
+     ],
+     "material": "PU Leather + Premium Paper"
+    },
+    "tags": [
+     "designer",
+     "premium",
+     "notepad"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Designer Notepads",
+    "existingMetaDescription": "Elegant designer notepads crafted from premium materials — ideal for events, staff gifts, or awards.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd3885899735de6e8d7",
+    "slug": "printed-notepads",
+    "name": "Printed Notepads",
+    "url": "/stationery/notepad/printed-notepads",
+    "attributes": {
+     "color": [
+      "Multicolor",
+      "White"
+     ],
+     "size": [
+      "A5"
+     ],
+     "material": "Gloss Paper + Printed Cover"
+    },
+    "tags": [
+     "printed",
+     "notepad",
+     "logo print"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Notepads",
+    "existingMetaDescription": "Printed notepads with custom logos, slogans, and creative designs — perfect for promotional branding.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd3885899735de6e8d1",
+    "slug": "personalized-notepads",
+    "name": "Personalized Notepads",
+    "url": "/stationery/notepad/personalized-notepads",
+    "attributes": {
+     "color": [
+      "Custom Print",
+      "White",
+      "Blue"
+     ],
+     "size": [
+      "A5",
+      "A6"
+     ],
+     "material": "Premium Paper"
+    },
+    "tags": [
+     "personalized",
+     "custom",
+     "notepad"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Personalized Notepads",
+    "existingMetaDescription": "Personalized notepads with names, quotes, or logos — ideal for Institutes, students, and staff gifting.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd3885899735de6e8cb",
+    "slug": "branding-notepads",
+    "name": "Branding Notepads",
+    "url": "/stationery/notepad/branding-notepads",
+    "attributes": {
+     "color": [
+      "Blue",
+      "White",
+      "Red"
+     ],
+     "size": [
+      "A5"
+     ],
+     "material": "Soft Paper + Board Back"
+    },
+    "tags": [
+     "branding",
+     "notepad",
+     "office stationery"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Notepads",
+    "existingMetaDescription": "Branding notepads for classrooms, offices, and events — durable and stylish stationery for professional use.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd3885899735de6e8c5",
+    "slug": "custom-notepads",
+    "name": "Custom Notepads",
+    "url": "/stationery/notepad/custom-notepads",
+    "attributes": {
+     "color": [
+      "White",
+      "Custom Print",
+      "Multicolor"
+     ],
+     "size": [
+      "A5",
+      "A4"
+     ],
+     "material": "Paper + Card Cover"
+    },
+    "tags": [
+     "custom",
+     "notepad",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Notepads",
+    "existingMetaDescription": "Custom printed notepads with logos, taglines, and branding — perfect for Institutes and offices.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "stationery",
+  "subcategory": "binder-clips",
+  "subcategoryName": "Binder Clips",
+  "products": [
+   {
+    "id": "693bcdd3885899735de6e927",
+    "slug": "designer-binder-clips",
+    "name": "Designer Binder Clips",
+    "url": "/stationery/binder-clips/designer-binder-clips",
+    "attributes": {
+     "color": [
+      "Gold",
+      "Silver",
+      "Rose Gold"
+     ],
+     "size": [
+      "32mm",
+      "51mm"
+     ],
+     "material": "Premium Metal"
+    },
+    "tags": [
+     "designer",
+     "premium",
+     "binder clip"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Designer Binder Clips",
+    "existingMetaDescription": "Premium designer binder clips with metallic finishes for elegant organization.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd3885899735de6e921",
+    "slug": "printed-binder-clips",
+    "name": "Printed Binder Clips",
+    "url": "/stationery/binder-clips/printed-binder-clips",
+    "attributes": {
+     "color": [
+      "Multicolor"
+     ],
+     "size": [
+      "19mm",
+      "32mm"
+     ],
+     "material": "Metal + Custom Print"
+    },
+    "tags": [
+     "printed",
+     "binder clip",
+     "logo print"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Binder Clips",
+    "existingMetaDescription": "Printed binder clips with vibrant logos, slogans, and colorful branding.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd3885899735de6e91b",
+    "slug": "branding-binder-clips",
+    "name": "Branding Binder Clips",
+    "url": "/stationery/binder-clips/branding-binder-clips",
+    "attributes": {
+     "color": [
+      "Black",
+      "Red",
+      "Blue"
+     ],
+     "size": [
+      "25mm",
+      "32mm"
+     ],
+     "material": "Steel + Color Coating"
+    },
+    "tags": [
+     "branding",
+     "binder clip",
+     "events"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Binder Clips",
+    "existingMetaDescription": "Durable branding binder clips for Institutes, offices, and classrooms.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd3885899735de6e915",
+    "slug": "custom-binder-clips",
+    "name": "Custom Binder Clips",
+    "url": "/stationery/binder-clips/custom-binder-clips",
+    "attributes": {
+     "color": [
+      "Black",
+      "Blue",
+      "Custom Print"
+     ],
+     "size": [
+      "19mm",
+      "32mm",
+      "51mm"
+     ],
+     "material": "Metal + Plastic Coating"
+    },
+    "tags": [
+     "custom",
+     "binder clip",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Binder Clips",
+    "existingMetaDescription": "Custom binder clips with personalized branding and durable metal finish.",
+    "existingDescription": null
+   }
+  ]
+ }
+]

@@ -31,7 +31,7 @@ const sitemapResponse = await fetch(`${base}/sitemap.xml`);
 assert.equal(sitemapResponse.status, 200, 'sitemap status');
 const sitemap = await sitemapResponse.text();
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1].replaceAll('&amp;', '&'));
-assert.equal(urls.length, 341, 'sitemap URL count'); // +2 seasonal collection pages
+assert.equal(urls.length, 341, 'sitemap URL count'); // /winter-collection excluded (redirects); +1 /solutions/design-your-own-t-shirt
 assert.equal(new Set(urls).size, urls.length, 'duplicate sitemap URL');
 
 const pages = [];
@@ -63,7 +63,7 @@ for (const page of pages) {
   titles.push(title); descriptions.push(description); h1s.push(headings[0][1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
 }
 const duplicates = values => [...new Set(values.filter((value, index) => values.indexOf(value) !== index))];
-assert.deepEqual(duplicates(titles), [], 'duplicate titles');
+assert.deepEqual(duplicates(titles), [], `duplicate titles: ${JSON.stringify(duplicates(titles))}`);
 assert.deepEqual(duplicates(descriptions), [], 'duplicate meta descriptions');
 assert.deepEqual(duplicates(h1s), [], 'duplicate H1s');
 console.log(`PASS rendered SEO: ${pages.length} direct-200 self-canonical pages, unique titles/descriptions/H1s, valid JSON-LD`);

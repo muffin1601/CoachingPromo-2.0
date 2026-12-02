@@ -2,6 +2,46 @@ const section = (heading, text, items = []) => ({ heading, text, items });
 const faq = (q, a) => ({ q, a });
 
 export const solutionPages = {
+  // Indexable landing page for the online T-shirt designer. The designer itself
+  // (/customize/*) is a client-only canvas tool and stays noindex.
+  'design-your-own-t-shirt': {
+    type: 'solution',
+    title: 'Design Your Own T-Shirt Online for Your Institute',
+    metaTitle: 'Design Your Own T-Shirt Online | Polo & Round-Neck | CoachingPromo',
+    description: 'Use our free online designer to create polo or round-neck T-shirts for your institute: pick colours, add your logo, text, names and numbers, then request a quote.',
+    eyebrow: 'FREE ONLINE T-SHIRT DESIGNER',
+    intro: 'See your institute T-shirt before you order it. The CoachingPromo designer lets you colour a polo or round-neck T-shirt, place your logo and text on the front and back, add player names and numbers, enter a size-wise quantity and send the finished design to our team for a quotation.',
+    actions: [['/customize/polotshirt', 'Design a polo T-shirt'], ['/customize/roundneck', 'Design a round-neck T-shirt']],
+    sections: [
+      section('What you can do in the designer', 'The designer runs in your browser, with no software or account required to start. Everything you change is shown on a live preview of the garment.', [
+        'Choose a polo T-shirt or a round-neck T-shirt template',
+        'Colour the body, collar or neck rib, and sleeves separately to match your institute palette',
+        'Upload your logo and position or resize it on the front and back views',
+        'Add text such as the institute name, batch, course or event, with a choice of fonts',
+        'Add names and numbers for sports teams, house T-shirts or personalised batches',
+        'Enter quantities size by size and see the total',
+        'Select a preferred material (cotton, polycotton or dry-fit) and print type (screen print, digital print or embroidery)',
+        'Download your design as a PDF and send it to our team with your contact details',
+      ]),
+      section('Who uses it', 'The designer is useful whenever several people need to agree on a T-shirt before ordering. Admission and marketing teams use it to try campaign colours; sports coordinators use names and numbers for team kits; event organisers mock up orientation, fest and result-day T-shirts; and administrators preview faculty polos with an embroidered-style chest logo before requesting samples.'),
+      section('From design to delivered T-shirts', 'Your PDF design is a starting point, not a final production file. After you submit it, the team reviews the artwork, confirms whether the chosen print method suits the design and fabric, and prepares a quotation with the price, minimum quantity, exact fabric specification and delivery schedule. Production starts only after you approve the quotation and final artwork. CoachingPromo delivers institute orders across India.'),
+      section('Tips for a design that prints well', 'Upload the clearest logo file you have, ideally a vector (AI, EPS, SVG or PDF) or a large PNG with a transparent background. Keep text large enough to read from a distance and limit very thin lines, which can be hard to reproduce in embroidery. Check contrast between your logo and the garment colour, and use the back view for longer messages such as a website, course list or event name.'),
+    ],
+    links: [
+      ['/customize/polotshirt', 'Open the polo T-shirt designer'],
+      ['/customize/roundneck', 'Open the round-neck T-shirt designer'],
+      ['/apparel-accessories/polo-t-shirts', 'Browse polo T-shirts'],
+      ['/apparel-accessories/round-neck-t-shirts', 'Browse round-neck T-shirts'],
+      ['/apparel-accessories/sports-jersey', 'Sports jerseys'],
+      ['/contact', 'Prefer to talk? Contact the team'],
+    ],
+    faqs: [
+      faq('Is the T-shirt designer free to use?', 'Yes. You can create, preview and download a design without paying. Pricing is shared in the quotation after you send the design.'),
+      faq('Which T-shirts can I design online?', 'The designer currently offers polo and round-neck T-shirt templates. For hoodies, jackets, bags or other products, send your logo and requirement through the contact page.'),
+      faq('Can I add different names and numbers to each T-shirt?', 'Yes. Use the name and number option for team or personalised T-shirts, and share the full name list with the team when the order is confirmed.'),
+      faq('Does my online design get printed exactly as it looks?', 'The preview shows placement and colours, but final colours, print size and method are confirmed by the team against the actual fabric before production.'),
+    ],
+  },
   'custom-merchandise-for-educational-institutions': {
     type: 'solution',
     title: 'Custom Merchandise for Educational Institutions',

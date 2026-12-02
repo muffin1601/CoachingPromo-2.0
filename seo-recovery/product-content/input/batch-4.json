@@ -1,0 +1,1475 @@
+[
+ {
+  "category": "apparel-accessories",
+  "subcategory": "polo-t-shirts",
+  "subcategoryName": "Polo T-Shirts",
+  "products": [
+   {
+    "id": "693bcdca885899735de6e437",
+    "slug": "personalized-polo-t-shirts",
+    "name": "Personalized Polo T-Shirts",
+    "url": "/apparel-accessories/polo-t-shirts/personalized-polo-t-shirts",
+    "attributes": {
+     "color": [
+      "Red",
+      "White",
+      "Grey"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "Soft Polyester Blend"
+    },
+    "tags": [
+     "event tshirt",
+     "branding",
+     "polo"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Event Branding Polo T-Shirts",
+    "existingMetaDescription": "Polo t-shirts designed for events, promotions, and Institute branding.",
+    "existingDescription": {
+     "short": "",
+     "long": ""
+    }
+   },
+   {
+    "id": "693bcdca885899735de6e431",
+    "slug": "customized-event-t-shirts",
+    "name": "Customized  event T-Shirts",
+    "url": "/apparel-accessories/polo-t-shirts/customized-event-t-shirts",
+    "attributes": {
+     "color": [
+      "Black",
+      "Gold",
+      "Navy Blue"
+     ],
+     "size": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "material": "Premium Cotton-Lycra Blend"
+    },
+    "tags": [
+     "Customised",
+     "faculty wear",
+     "polo t-shirt"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Customised Polo T-Shirts",
+    "existingMetaDescription": "High-end polo t-shirts for Institutes — premium fabric and elegant design.",
+    "existingDescription": {
+     "short": "",
+     "long": ""
+    }
+   },
+   {
+    "id": "693bcdca885899735de6e42b",
+    "slug": "promotional-polo-t-shirts",
+    "name": "Promotional Polo T-Shirts",
+    "url": "/apparel-accessories/polo-t-shirts/promotional-polo-t-shirts",
+    "attributes": {
+     "color": [
+      "White",
+      "Black",
+      "Custom Print"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "Poly-Cotton Blend"
+    },
+    "tags": [
+     "printed",
+     "promotional",
+     "Coaching t-shirt"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Coaching Polo T-Shirts",
+    "existingMetaDescription": "Stylish printed Coaching polo t-shirts for students and staff.",
+    "existingDescription": {
+     "short": "",
+     "long": ""
+    }
+   },
+   {
+    "id": "693bcdca885899735de6e424",
+    "slug": "printed-coaching-t-shirts",
+    "name": "Printed Coaching T-Shirts",
+    "url": "/apparel-accessories/polo-t-shirts/printed-coaching-t-shirts",
+    "attributes": {
+     "color": [
+      "White",
+      "Maroon",
+      "Blue"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "100% Cotton"
+    },
+    "tags": [
+     "cotton",
+     "polo tshirt",
+     "Institute wear"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Coaching T-Shirts Polo",
+    "existingMetaDescription": "Soft and durable cotton polo t-shirts for Institutes.",
+    "existingDescription": {
+     "short": "",
+     "long": ""
+    }
+   },
+   {
+    "id": "693bcdca885899735de6e41d",
+    "slug": "institute-cotton-polo-t-shirt",
+    "name": "Institute Cotton Polo T-Shirt",
+    "url": "/apparel-accessories/polo-t-shirts/institute-cotton-polo-t-shirt",
+    "attributes": {
+     "color": [
+      "Grey",
+      "Black",
+      "Royal Blue"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "material": "Rich Cotton"
+    },
+    "tags": [
+     "Institute",
+     "uniform polo"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Institute Polo T-Shirts",
+    "existingMetaDescription": "Premium Institute polo t-shirts for staff and students.",
+    "existingDescription": {
+     "short": "",
+     "long": ""
+    }
+   },
+   {
+    "id": "693bcdca885899735de6e416",
+    "slug": "academy -polo-t-shirt",
+    "name": "Academy  Polo T-Shirt",
+    "url": "/apparel-accessories/polo-t-shirts/academy -polo-t-shirt",
+    "attributes": {
+     "color": [
+      "White",
+      "Yellow",
+      "Sky Blue"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "Sports Mesh Fabric"
+    },
+    "tags": [
+     "sports uniform",
+     "team polo"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Academy Polo T-Shirts",
+    "existingMetaDescription": "Custom sports uniform polo t-shirts ideal for Institutes and teams.",
+    "existingDescription": {
+     "short": "",
+     "long": ""
+    }
+   },
+   {
+    "id": "693bcdca885899735de6e40f",
+    "slug": "sports-polo-tshirts",
+    "name": "Sports Polo T-Shirts",
+    "url": "/apparel-accessories/polo-t-shirts/sports-polo-tshirts",
+    "attributes": {
+     "color": [
+      "Black",
+      "Red",
+      "Green"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "Dry-Fit Polyester"
+    },
+    "tags": [
+     "sports",
+     "team",
+     "dryfit",
+     "polo tshirt"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Sports Polo T-Shirts",
+    "existingMetaDescription": "Performance-driven sports polo t-shirts for Coaching and campus sports events.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdca885899735de6e408",
+    "slug": "coaching-polo-t-shirts",
+    "name": "Coaching Polo T-Shirts",
+    "url": "/apparel-accessories/polo-t-shirts/coaching-polo-t-shirts",
+    "attributes": {
+     "color": [
+      "Blue",
+      "Royal Blue",
+      "Black",
+      "Grey"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "material": "Premium Cotton"
+    },
+    "tags": [
+     "Coaching",
+     "polo t-shirt"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Coaching Polo T-Shirts",
+    "existingMetaDescription": "High-quality  polo t-shirts for Coaching Institutes.",
+    "existingDescription": {
+     "short": "",
+     "long": ""
+    }
+   }
+  ]
+ },
+ {
+  "category": "apparel-accessories",
+  "subcategory": "shirts",
+  "subcategoryName": "Formal Shirts",
+  "products": [
+   {
+    "id": "693bcdcb885899735de6e4a1",
+    "slug": "premium-office-formal-shirts",
+    "name": "Premium Office Formal Shirts",
+    "url": "/apparel-accessories/shirts/premium-office-formal-shirts",
+    "attributes": {
+     "color": [
+      "White",
+      "Beige",
+      "Black"
+     ],
+     "size": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "material": "Premium Twill Cotton"
+    },
+    "tags": [
+     "premium formal shirt",
+     "office wear",
+     "executive wear"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Premium Office Formal Shirts",
+    "existingMetaDescription": "High-end premium formal shirts for office professionals and Institute faculty.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcb885899735de6e49a",
+    "slug": "customized-brand-name-formal-shirts",
+    "name": "Customized Brand Name Formal Shirts",
+    "url": "/apparel-accessories/shirts/customized-brand-name-formal-shirts",
+    "attributes": {
+     "color": [
+      "Black",
+      "White",
+      "Royal Blue"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "Premium Cotton"
+    },
+    "tags": [
+     "customized shirt",
+     "formal wear",
+     "logo embroidered"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Customized Brand Name Formal Shirts",
+    "existingMetaDescription": "Beautifully embroidered customized formal shirts for branding and professional use.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcb885899735de6e493",
+    "slug": "company-logo-shirts",
+    "name": "Company Logo Shirts",
+    "url": "/apparel-accessories/shirts/company-logo-shirts",
+    "attributes": {
+     "color": [
+      "White",
+      "Light Grey",
+      "Black"
+     ],
+     "size": [
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "Soft Cotton"
+    },
+    "tags": [
+     "company shirt",
+     "logo shirt",
+     "corporate uniform"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Company Logo Shirts",
+    "existingMetaDescription": "Logo-printed company formal shirts for professional branding.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcb885899735de6e48c",
+    "slug": "institute-logo-printed-shirts",
+    "name": "Institute Logo Printed Shirts",
+    "url": "/apparel-accessories/shirts/institute-logo-printed-shirts",
+    "attributes": {
+     "color": [
+      "White",
+      "Navy",
+      "Grey"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "Cotton Polyester Blend"
+    },
+    "tags": [
+     "Institute shirt",
+     "logo printed",
+     "formal wear"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Institute Logo Printed Shirts",
+    "existingMetaDescription": "Logo-printed formal shirts for Institutes and universities.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcb885899735de6e485",
+    "slug": "branded-office-shirts",
+    "name": "Branded Office Shirts",
+    "url": "/apparel-accessories/shirts/branded-office-shirts",
+    "attributes": {
+     "color": [
+      "Light Blue",
+      "White",
+      "Grey"
+     ],
+     "size": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "material": "Premium Linen Cotton"
+    },
+    "tags": [
+     "branded shirt",
+     "office shirt",
+     "corporate wear"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branded Office Shirts",
+    "existingMetaDescription": "High-quality branded office shirts for professionals and corporate teams.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcb885899735de6e47e",
+    "slug": "custom-corporate-shirts",
+    "name": "Custom Corporate Shirts",
+    "url": "/apparel-accessories/shirts/custom-corporate-shirts",
+    "attributes": {
+     "color": [
+      "White",
+      "Black",
+      "Navy Blue"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "Cotton Rich"
+    },
+    "tags": [
+     "corporate shirt",
+     "custom shirt",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Corporate Shirts",
+    "existingMetaDescription": "Custom logo-printed corporate shirts for branding, seminars, and office teams.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcb885899735de6e477",
+    "slug": "formal-shirts-for-coaching-teachers",
+    "name": "Formal Shirts for Coaching (Teachers)",
+    "url": "/apparel-accessories/shirts/formal-shirts-for-coaching-teachers",
+    "attributes": {
+     "color": [
+      "White",
+      "Sky Blue",
+      "Grey"
+     ],
+     "size": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "material": "Premium Cotton Blend"
+    },
+    "tags": [
+     "formal shirt",
+     "Coaching wear",
+     "teacher uniform"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Formal Shirts for Coaching Teachers",
+    "existingMetaDescription": "Premium formal shirts for Coaching teachers, tailored for comfort, style, and professional appearance.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "bags",
+  "subcategory": "tote-bag",
+  "subcategoryName": "Tote Bag",
+  "products": [
+   {
+    "id": "693bcdce885899735de6e62c",
+    "slug": "custom-logo-institute-tote-bags",
+    "name": "Custom Logo Institute Tote Bags",
+    "url": "/bags/tote-bag/custom-logo-institute-tote-bags",
+    "attributes": {
+     "color": [
+      "White",
+      "Black",
+      "Custom Print"
+     ],
+     "size": [
+      "Large"
+     ],
+     "material": "Premium Cotton Canvas"
+    },
+    "tags": [
+     "logo",
+     "tote bag",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Logo Institute Tote Bags",
+    "existingMetaDescription": "Premium custom logo tote bags with high-quality printing or embroidery — perfect for Institutes.",
+    "existingDescription": {
+     "short": "",
+     "long": ""
+    }
+   },
+   {
+    "id": "693bcdce885899735de6e626",
+    "slug": "promotional-tote-bags",
+    "name": "Promotional Tote Bags",
+    "url": "/bags/tote-bag/promotional-tote-bags",
+    "attributes": {
+     "color": [
+      "Natural Brown",
+      "Beige"
+     ],
+     "size": [
+      "Medium"
+     ],
+     "material": "Eco Jute + Cotton"
+    },
+    "tags": [
+     "eco-friendly",
+     "tote bag",
+     "promotional"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Promotional Tote Bags",
+    "existingMetaDescription": "Eco-friendly promotional tote bags — durable, stylish, and sustainable for Institutes.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdce885899735de6e620",
+    "slug": "printed-institute-tote-bags",
+    "name": "Printed Institute Tote Bags",
+    "url": "/bags/tote-bag/printed-institute-tote-bags",
+    "attributes": {
+     "color": [
+      "Multicolor",
+      "White"
+     ],
+     "size": [
+      "Medium"
+     ],
+     "material": "Printed Canvas"
+    },
+    "tags": [
+     "printed",
+     "tote bag",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Institute Tote Bags",
+    "existingMetaDescription": "High-quality printed tote bags with Institute branding — stylish and affordable.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdce885899735de6e619",
+    "slug": "customized-institute-tote-bags",
+    "name": "Customized Institute Tote Bags",
+    "url": "/bags/tote-bag/customized-institute-tote-bags",
+    "attributes": {
+     "color": [
+      "Natural",
+      "Black",
+      "Custom Embroidery"
+     ],
+     "size": [
+      "Large"
+     ],
+     "material": "Canvas + Jute Mix"
+    },
+    "tags": [
+     "customized",
+     "tote bag",
+     "embroidery"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Customized Institute Tote Bags",
+    "existingMetaDescription": "Customized tote bags with printing or embroidery — eco-friendly and perfect for branding.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdce885899735de6e612",
+    "slug": "branding-institute-tote-bags",
+    "name": "Branding Institute Tote Bags",
+    "url": "/bags/tote-bag/branding-institute-tote-bags",
+    "attributes": {
+     "color": [
+      "White",
+      "Black",
+      "Blue"
+     ],
+     "size": [
+      "Medium"
+     ],
+     "material": "Poly Cotton"
+    },
+    "tags": [
+     "branding",
+     "tote bag",
+     "events"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Institute Tote Bags",
+    "existingMetaDescription": "Durable and stylish branding tote bags for Institutes — ideal for workshops and daily use.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdce885899735de6e60b",
+    "slug": "custom-institute-tote-bags",
+    "name": "Custom Institute Tote Bags",
+    "url": "/bags/tote-bag/custom-institute-tote-bags",
+    "attributes": {
+     "color": [
+      "Natural",
+      "White",
+      "Custom Print"
+     ],
+     "size": [
+      "Medium",
+      "Large"
+     ],
+     "material": "Cotton Canvas"
+    },
+    "tags": [
+     "custom",
+     "tote bag",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Institute Tote Bags",
+    "existingMetaDescription": "Custom tote bags with Institute logo and colors — perfect for students, staff, and events.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "promotional-items",
+  "subcategory": "photo-frame",
+  "subcategoryName": "Photo Frame",
+  "products": [
+   {
+    "id": "693bcdd0885899735de6e787",
+    "slug": "custom-logo-photo-frames",
+    "name": "Custom Logo Photo Frames",
+    "url": "/promotional-items/photo-frame/custom-logo-photo-frames",
+    "attributes": {
+     "color": [
+      "Black",
+      "Brown",
+      "Custom Print"
+     ],
+     "size": [
+      "5x7",
+      "8x12"
+     ],
+     "material": "Wood + Metal Plate"
+    },
+    "tags": [
+     "logo frame",
+     "custom logo",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Logo Photo Frames",
+    "existingMetaDescription": "Custom logo photo frames with engraving, printing, and premium finishing.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd0885899735de6e781",
+    "slug": "designer-photo-frames",
+    "name": "Designer Photo Frames",
+    "url": "/promotional-items/photo-frame/designer-photo-frames",
+    "attributes": {
+     "color": [
+      "Black",
+      "Gold",
+      "Rose Gold"
+     ],
+     "size": [
+      "5x7",
+      "8x12"
+     ],
+     "material": "Premium Metal + Glass"
+    },
+    "tags": [
+     "designer",
+     "premium",
+     "elegant"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Designer Photo Frames",
+    "existingMetaDescription": "Premium designer photo frames with elegant finishes and premium materials.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd0885899735de6e77b",
+    "slug": "printed-photo-frames",
+    "name": "Printed Photo Frames",
+    "url": "/promotional-items/photo-frame/printed-photo-frames",
+    "attributes": {
+     "color": [
+      "Multicolor"
+     ],
+     "size": [
+      "5x7",
+      "8x12"
+     ],
+     "material": "Printed MDF + Glass"
+    },
+    "tags": [
+     "printed",
+     "photo frame",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Photo Frames",
+    "existingMetaDescription": "Printed photo frames with vibrant logos, branding elements, and colorful designs.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd0885899735de6e775",
+    "slug": "personalized-photo-frames",
+    "name": "Personalized Photo Frames",
+    "url": "/promotional-items/photo-frame/personalized-photo-frames",
+    "attributes": {
+     "color": [
+      "Custom Print",
+      "Brown",
+      "Black"
+     ],
+     "size": [
+      "4x6",
+      "5x7"
+     ],
+     "material": "Premium Wood"
+    },
+    "tags": [
+     "personalized",
+     "custom",
+     "photo frame"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Personalized Photo Frames",
+    "existingMetaDescription": "Personalized photo frames with custom names, logos, and inspirational quotes.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd0885899735de6e76f",
+    "slug": "branding-photo-frames",
+    "name": "Branding Photo Frames",
+    "url": "/promotional-items/photo-frame/branding-photo-frames",
+    "attributes": {
+     "color": [
+      "Black",
+      "Gold",
+      "Silver"
+     ],
+     "size": [
+      "5x7",
+      "8x12"
+     ],
+     "material": "Plastic + Glass"
+    },
+    "tags": [
+     "branding",
+     "photo frame",
+     "events"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Photo Frames",
+    "existingMetaDescription": "Branding photo frames for offices, classrooms, and award ceremonies.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd0885899735de6e769",
+    "slug": "custom-photo-frames",
+    "name": "Custom Photo Frames",
+    "url": "/promotional-items/photo-frame/custom-photo-frames",
+    "attributes": {
+     "color": [
+      "Black",
+      "Brown",
+      "Custom Print"
+     ],
+     "size": [
+      "4x6",
+      "5x7",
+      "8x12"
+     ],
+     "material": "Wood + Glass"
+    },
+    "tags": [
+     "custom",
+     "photo frame",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Photo Frames",
+    "existingMetaDescription": "Custom photo frames with Institute branding and elegant finishing.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "promotional-items",
+  "subcategory": "water-bottle",
+  "subcategoryName": "Water Bottle",
+  "products": [
+   {
+    "id": "693bcdce885899735de6e674",
+    "slug": "custom-logo-water-bottles",
+    "name": "Custom Logo Water Bottles",
+    "url": "/promotional-items/water-bottle/custom-logo-water-bottles",
+    "attributes": {
+     "color": [
+      "Transparent",
+      "Black"
+     ],
+     "size": [
+      "600 ml"
+     ],
+     "material": "Glass"
+    },
+    "tags": [
+     "logo bottle",
+     "branding",
+     "engraved"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Logo Water Bottles",
+    "existingMetaDescription": "Custom logo printed or engraved water bottles for brand promotion.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdce885899735de6e66e",
+    "slug": "stainless-steel-water-bottles",
+    "name": "Stainless Steel Water Bottles",
+    "url": "/promotional-items/water-bottle/stainless-steel-water-bottles",
+    "attributes": {
+     "color": [
+      "Silver",
+      "Black"
+     ],
+     "size": [
+      "750 ml"
+     ],
+     "material": "Stainless Steel"
+    },
+    "tags": [
+     "stainless steel",
+     "hot cold",
+     "premium bottle"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Stainless Steel Water Bottles",
+    "existingMetaDescription": "Durable stainless steel bottles for hot & cold beverages.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdce885899735de6e668",
+    "slug": "printed-water-bottles",
+    "name": "Printed Water Bottles",
+    "url": "/promotional-items/water-bottle/printed-water-bottles",
+    "attributes": {
+     "color": [
+      "Pink",
+      "Blue"
+     ],
+     "size": [
+      "500 ml"
+     ],
+     "material": "Plastic"
+    },
+    "tags": [
+     "printed",
+     "water bottle",
+     "logo print"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Water Bottles",
+    "existingMetaDescription": "Custom printed promotional water bottles with vibrant branding.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdce885899735de6e662",
+    "slug": "personalized-water-bottles",
+    "name": "Personalized Water Bottles",
+    "url": "/promotional-items/water-bottle/personalized-water-bottles",
+    "attributes": {
+     "color": [
+      "Black",
+      "White"
+     ],
+     "size": [
+      "1 L"
+     ],
+     "material": "Stainless Steel"
+    },
+    "tags": [
+     "personalized",
+     "gift",
+     "water bottle"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Personalized Water Bottles",
+    "existingMetaDescription": "Custom printed water bottles with name & motivational quotes.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdce885899735de6e65c",
+    "slug": "branding-water-bottles",
+    "name": "Branding Water Bottles",
+    "url": "/promotional-items/water-bottle/branding-water-bottles",
+    "attributes": {
+     "color": [
+      "Red",
+      "Blue",
+      "Black"
+     ],
+     "size": [
+      "700 ml"
+     ],
+     "material": "Plastic"
+    },
+    "tags": [
+     "branding bottle",
+     "water bottle",
+     "promotion"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Water Bottles",
+    "existingMetaDescription": "Promotional branding water bottles ideal for Institutes, seminars & sports.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdce885899735de6e656",
+    "slug": "custom-water-bottles",
+    "name": "Custom Water Bottles",
+    "url": "/promotional-items/water-bottle/custom-water-bottles",
+    "attributes": {
+     "color": [
+      "Silver"
+     ],
+     "size": [
+      "750 ml"
+     ],
+     "material": "Stainless Steel"
+    },
+    "tags": [
+     "custom",
+     "water bottle",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Water Bottles",
+    "existingMetaDescription": "Personalized water bottles custom-printed with your Coaching Institute branding.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "stationery",
+  "subcategory": "exam-pad",
+  "subcategoryName": "Exam Pad",
+  "products": [
+   {
+    "id": "693bcdd3885899735de6e90e",
+    "slug": "custom-logo-exam-pads",
+    "name": "Custom Logo Exam Pads",
+    "url": "/stationery/exam-pad/custom-logo-exam-pads",
+    "attributes": {
+     "color": [
+      "White",
+      "Brown",
+      "Custom Print"
+     ],
+     "size": [
+      "A4",
+      "Legal"
+     ],
+     "material": "Embossed Board + Lamination"
+    },
+    "tags": [
+     "logo",
+     "branding",
+     "exam pad"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Logo Exam Pads",
+    "existingMetaDescription": "Custom logo exam pads with emboss printing — perfect for institutional exams and promotions.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd3885899735de6e907",
+    "slug": "designer-exam-pads",
+    "name": "Designer Exam Pads",
+    "url": "/stationery/exam-pad/designer-exam-pads",
+    "attributes": {
+     "color": [
+      "Blue",
+      "Black",
+      "Custom Design"
+     ],
+     "size": [
+      "A4"
+     ],
+     "material": "PU Coated Hardboard + Metal Clip"
+    },
+    "tags": [
+     "designer",
+     "premium",
+     "exam pad"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Designer Exam Pads",
+    "existingMetaDescription": "Designer exam pads with elegant finishes — perfect for staff, students, and professional events.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd3885899735de6e900",
+    "slug": "printed-exam-pads",
+    "name": "Printed Exam Pads",
+    "url": "/stationery/exam-pad/printed-exam-pads",
+    "attributes": {
+     "color": [
+      "Multicolor"
+     ],
+     "size": [
+      "A4",
+      "Legal"
+     ],
+     "material": "Cardboard + Printed Laminate"
+    },
+    "tags": [
+     "printed",
+     "branding",
+     "exam pad"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Exam Pads",
+    "existingMetaDescription": "Printed exam pads with vibrant logos and slogans — great for events, exams, and classroom use.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd3885899735de6e8f9",
+    "slug": "personalized-exam-pads",
+    "name": "Personalized Exam Pads",
+    "url": "/stationery/exam-pad/personalized-exam-pads",
+    "attributes": {
+     "color": [
+      "Black",
+      "Brown",
+      "Custom Print"
+     ],
+     "size": [
+      "A4"
+     ],
+     "material": "Laminated Board + Clip"
+    },
+    "tags": [
+     "personalized",
+     "custom",
+     "exam pad"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Personalized Exam Pads",
+    "existingMetaDescription": "Personalized exam pads featuring names, quotes, or logos — ideal for students and faculty gifting.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd3885899735de6e8f2",
+    "slug": "branding-exam-pads",
+    "name": "Branding Exam Pads",
+    "url": "/stationery/exam-pad/branding-exam-pads",
+    "attributes": {
+     "color": [
+      "Red",
+      "Blue",
+      "Custom Print"
+     ],
+     "size": [
+      "A4"
+     ],
+     "material": "PVC + Metal Clip"
+    },
+    "tags": [
+     "branding",
+     "exam pad",
+     "stationery"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Exam Pads",
+    "existingMetaDescription": "Branding exam pads with printed logos and names — durable and professional for schools and Institutes.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd3885899735de6e8eb",
+    "slug": "custom-exam-pads",
+    "name": "Custom Exam Pads",
+    "url": "/stationery/exam-pad/custom-exam-pads",
+    "attributes": {
+     "color": [
+      "Blue",
+      "Black",
+      "Custom Print"
+     ],
+     "size": [
+      "A4",
+      "A5"
+     ],
+     "material": "Hardboard + Paper Clip"
+    },
+    "tags": [
+     "custom",
+     "exam pad",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Exam Pads",
+    "existingMetaDescription": "Custom exam pads with your logo and branding — perfect for student exams, workshops, and daily use.",
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "apparel-accessories",
+  "subcategory": "graduation-gown",
+  "subcategoryName": "Graduation Gown",
+  "products": [
+   {
+    "id": "693bcdcc885899735de6e559",
+    "slug": "custom-logo-graduation-gowns",
+    "name": "Custom Logo Graduation Gowns",
+    "url": "/apparel-accessories/graduation-gown/custom-logo-graduation-gowns",
+    "attributes": {
+     "color": [
+      "Black",
+      "Custom Logo"
+     ],
+     "size": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "material": "Premium Polyester + Embroidery"
+    },
+    "tags": [
+     "custom logo",
+     "graduation gown",
+     "ceremony wear"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": null,
+    "existingMetaDescription": null,
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcc885899735de6e553",
+    "slug": "printed-graduation-gowns",
+    "name": "Printed Graduation Gowns",
+    "url": "/apparel-accessories/graduation-gown/printed-graduation-gowns",
+    "attributes": {
+     "color": [
+      "Black",
+      "Custom Print"
+     ],
+     "size": [
+      "Standard",
+      "XL"
+     ],
+     "material": "Lightweight Fabric"
+    },
+    "tags": [
+     "printed",
+     "graduation gown",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": null,
+    "existingMetaDescription": null,
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcc885899735de6e54d",
+    "slug": "customized-graduation-gowns",
+    "name": "Customized Graduation Gowns",
+    "url": "/apparel-accessories/graduation-gown/customized-graduation-gowns",
+    "attributes": {
+     "color": [
+      "Black",
+      "Custom Embroidery"
+     ],
+     "size": [
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "Polyester + Cotton Blend"
+    },
+    "tags": [
+     "customized",
+     "graduation",
+     "embroidery"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": null,
+    "existingMetaDescription": null,
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcc885899735de6e546",
+    "slug": "branding-graduation-gowns",
+    "name": "Branding Graduation Gowns",
+    "url": "/apparel-accessories/graduation-gown/branding-graduation-gowns",
+    "attributes": {
+     "color": [
+      "Black",
+      "Royal Blue",
+      "Navy"
+     ],
+     "size": [
+      "L",
+      "XL",
+      "XXL"
+     ],
+     "material": "Premium Polyester"
+    },
+    "tags": [
+     "branding",
+     "gown",
+     "graduation",
+     "ceremony"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": null,
+    "existingMetaDescription": null,
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdcc885899735de6e53f",
+    "slug": "custom-graduation-gowns",
+    "name": "Custom Graduation Gowns",
+    "url": "/apparel-accessories/graduation-gown/custom-graduation-gowns",
+    "attributes": {
+     "color": [
+      "Black",
+      "Maroon",
+      "Custom Color"
+     ],
+     "size": [
+      "M",
+      "L",
+      "XL"
+     ],
+     "material": "Polyester + Satin"
+    },
+    "tags": [
+     "custom",
+     "graduation gown",
+     "convocation"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": null,
+    "existingMetaDescription": null,
+    "existingDescription": null
+   }
+  ]
+ },
+ {
+  "category": "stationery",
+  "subcategory": "graduation-degree-folders",
+  "subcategoryName": "Graduation Degree Folders",
+  "products": [
+   {
+    "id": "693bcdd5885899735de6e9f2",
+    "slug": "designer-graduation-folders",
+    "name": "Designer Graduation Folders",
+    "url": "/stationery/graduation-degree-folders/designer-graduation-folders",
+    "attributes": {
+     "color": [
+      "Maroon",
+      "Black",
+      "Gold"
+     ],
+     "size": [
+      "A4",
+      "Certificate Size"
+     ],
+     "material": "Leatherette + PU + Textured Board"
+    },
+    "tags": [
+     "designer",
+     "premium",
+     "graduation"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Designer Graduation Folders",
+    "existingMetaDescription": "Premium designer graduation folders with high-end materials for professional and elegant ceremonies.",
+    "existingDescription": {
+     "short": "",
+     "long": ""
+    }
+   },
+   {
+    "id": "693bcdd5885899735de6e9ec",
+    "slug": "printed-degree-folders",
+    "name": "Printed Degree Folders",
+    "url": "/stationery/graduation-degree-folders/printed-degree-folders",
+    "attributes": {
+     "color": [
+      "Multicolor",
+      "Custom Print"
+     ],
+     "size": [
+      "A4"
+     ],
+     "material": "Textured Board + Print Coating"
+    },
+    "tags": [
+     "printed",
+     "degree folder",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Printed Degree Folders",
+    "existingMetaDescription": "Printed degree folders with vibrant Institute logos and event branding — ideal for ceremonies and award events.",
+    "existingDescription": {
+     "short": "",
+     "long": ""
+    }
+   },
+   {
+    "id": "693bcdd5885899735de6e9e6",
+    "slug": "personalized-graduation-folders",
+    "name": "Personalized Graduation Folders",
+    "url": "/stationery/graduation-degree-folders/personalized-graduation-folders",
+    "attributes": {
+     "color": [
+      "Custom Print",
+      "Black",
+      "Red"
+     ],
+     "size": [
+      "A4",
+      "Certificate Size"
+     ],
+     "material": "Premium PU Leather"
+    },
+    "tags": [
+     "personalized",
+     "custom",
+     "graduation"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Personalized Graduation Folders",
+    "existingMetaDescription": "Personalized graduation folders with names, courses, or event details — elegant keepsakes for graduates.",
+    "existingDescription": null
+   },
+   {
+    "id": "693bcdd5885899735de6e9e0",
+    "slug": "branding-degree-folders",
+    "name": "Branding Degree Folders",
+    "url": "/stationery/graduation-degree-folders/branding-degree-folders",
+    "attributes": {
+     "color": [
+      "Black",
+      "Blue",
+      "Brown"
+     ],
+     "size": [
+      "A4"
+     ],
+     "material": "PU Leather"
+    },
+    "tags": [
+     "branding",
+     "degree folder",
+     "professional"
+    ],
+    "specifications": [
+     {
+      "key": "Cover Material",
+      "value": "Leather",
+      "_id": "694e69ca94029e762ffd3419"
+     }
+    ],
+    "additionalInfo": [],
+    "existingMetaTitle": "Branding Degree Folders",
+    "existingMetaDescription": "Professional branding degree folders for convocation and formal presentations.",
+    "existingDescription": {
+     "short": "",
+     "long": ""
+    }
+   },
+   {
+    "id": "693bcdd4885899735de6e9da",
+    "slug": "custom-graduation-folders",
+    "name": "Custom Graduation Folders",
+    "url": "/stationery/graduation-degree-folders/custom-graduation-folders",
+    "attributes": {
+     "color": [
+      "Maroon",
+      "Navy Blue",
+      "Black"
+     ],
+     "size": [
+      "A4",
+      "Certificate Size"
+     ],
+     "material": "Leatherette"
+    },
+    "tags": [
+     "custom",
+     "graduation folder",
+     "branding"
+    ],
+    "specifications": [],
+    "additionalInfo": [],
+    "existingMetaTitle": "Custom Graduation Folders",
+    "existingMetaDescription": "Custom graduation folders featuring your Institute’s logo and design — perfect for degree presentations and ceremonies.",
+    "existingDescription": null
+   }
+  ]
+ }
+]

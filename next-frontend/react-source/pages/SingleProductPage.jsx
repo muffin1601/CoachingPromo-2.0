@@ -122,6 +122,9 @@ const {
   const cleanDescription = (value) => String(value || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
   const shortCopy = cleanDescription(shortDescription);
   const longCopy = cleanDescription(longDescription);
+  // Keep the paragraph breaks authored in the admin panel (blank-line separated).
+  const longParagraphs = String(longDescription || "").replace(/<\/p>|<br\s*\/?>/gi, "\n\n")
+    .split(/\n\s*\n/).map(cleanDescription).filter(Boolean);
 
   const enquiryImage = images?.[0]?.url || "";
 
@@ -245,13 +248,13 @@ const {
           <h1 className="product-title">{name}</h1>
 
           <p className="product-desc">
-            {shortCopy || longCopy}
+            {shortCopy || longCopy || cleanDescription(product?.seo?.metaDescription)}
           </p>
 
           {longCopy && longCopy !== shortCopy && (
             <section className="product-long-description" aria-labelledby="product-description-heading">
               <h2 id="product-description-heading">About {name}</h2>
-              <p>{longCopy}</p>
+              {longParagraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
             </section>
           )}
 

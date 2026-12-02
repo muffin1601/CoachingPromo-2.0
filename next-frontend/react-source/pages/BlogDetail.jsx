@@ -52,7 +52,8 @@ const BlogDetails = ({ initialBlog = null }) => {
 
     try {
       await axios.post(
-        `${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/blogs/${id}/comments`,
+        // The comments endpoint looks posts up by ObjectId; the URL may be a slug.
+        `${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/blogs/${blog?._id || id}/comments`,
         {
           name: commentData.name,
           comment: commentData.message,
@@ -84,7 +85,7 @@ const BlogDetails = ({ initialBlog = null }) => {
       <PageMeta
         title={`${blog.title} | CoachingPromo`}
         description={blog.metaDescription || blog.excerpt || blog.content?.replace(/<[^>]*>/g, "").slice(0, 150)}
-        canonical={`${(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000")}/blogs/${id}`}
+        canonical={`${(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000")}/blogs/${blog.slug || id}`}
         type="article"
         image={blog.featuredImage || blog.media ? `${(process.env.NEXT_PUBLIC_IMAGE_API_URL || "")}/uploads/blogs/${blog.featuredImage || blog.media}` : undefined}
         imageAlt={blog.imageAlt || blog.title}

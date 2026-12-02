@@ -2,6 +2,12 @@ import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Next 15 streams metadata to clients it considers JS-capable, which includes
+  // Googlebot. Streaming commits "200 OK" before generateMetadata finishes, so
+  // notFound()/permanentRedirect() became soft 404s and in-payload redirects.
+  // Treating every user agent as HTML-limited makes metadata blocking: <title>
+  // lands in <head> and missing/moved catalogue URLs return real 404/308 codes.
+  htmlLimitedBots: /.*/,
   async rewrites() {
     const backend = (process.env.BACKEND_URL || "http://127.0.0.1:5001").replace(/\/$/, "");
     return { afterFiles: [
