@@ -5,7 +5,7 @@
    ===================================================================== */
 
 /* ---------- Form fields ---------- */
-.cp-store.cp-square .ui-field { display:grid; gap:6px; min-width:0; }
+.cp-store.cp-square .ui-field { display:grid; gap:6px; min-width:0; align-content:start; }
 .cp-store.cp-square .ui-field__label { color:var(--ds-ink); font-size:14px; font-weight:600; line-height:1.4; }
 .cp-store.cp-square .ui-field__req { color:var(--ds-danger); }
 .cp-store.cp-square .ui-field__opt { color:var(--ds-ink-3); font-weight:500; }
@@ -203,3 +203,11 @@
   .cp-store.cp-square .ui-table { min-width:720px; }
   .cp-store.cp-square :is(.admin-table,.nw-table) { min-width:640px; }
 }
+.cp-store.cp-square .ui-dialog__field { margin-top:14px; }
+.cp-store.cp-square .ui-panel__head { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:18px; }
+.cp-store.cp-square .ui-panel__head h2 { margin:0 0 4px; font-size:18px; }
+.cp-store.cp-square .ui-panel__head p { margin:0; color:var(--ds-ink-3); font-size:14px; }
+.cp-store.cp-square .ui-form-actions--split { justify-content:space-between; }
+.cp-store.cp-square .ui-linkbtn { display:inline-flex; align-items:center; gap:6px; padding:0; border:0; background:none; color:var(--ds-accent-700); font-size:14px; font-weight:600; cursor:pointer; }
+.cp-store.cp-square .ui-linkbtn:hover { text-decoration:underline; }
+.cp-store.cp-square .ui-linkbtn svg { width:16px; height:16px; }

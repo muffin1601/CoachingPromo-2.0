@@ -198,8 +198,14 @@ Email, CRM and payments were disabled. Nothing was written to production.
 - `components/ui/admin.jsx`: `AdminPanel`, `SearchInput`, `Pagination`, `Thumb`, `SkeletonRows`, `notify`, `errorMessage`.
 - `styles/ui.css`: fields, alerts, buttons, empty states, auth and account layouts, dialog, data table, status pills, toolbar, pagination and skeleton. It uses only existing design tokens.
 
+### Follow-up (same day)
+| # | Change |
+|---|---|
+| R12 | Main navigation: **Home** added as the first link. The redundant "Collections" dropdown, which only linked to the seasonal page, is removed. The direct "New Year & Winter Collection" link stays. |
+| R13 | `/new-year-collection` content was about 1136px wide (`.cl-wrap` counted the page gutter inside its 1280px cap), so it sat narrower than the header. It now matches the site container: 1280px of content plus the standard gutter. Cards in a row share one height, card buttons stay on one line, and the hover lift is removed. Phone widths no longer overflow. The live site currently does overflow there: cards break out of their grid at 390px. |
+| R14 | Every remaining `window.alert`, `window.confirm` and `window.prompt` is replaced. The affected flows are institute ad booking, campaign cancel and membership upgrade, plus network-admin reject/suspend reasons, wallet freeze, campaign notes and refunds, live-payment and monetisation switches, extend-all, the blog form and the T-shirt designer. `ConfirmDialog` gained an optional input mode. It resolves to the typed value or `null`, and `match` requires exact confirmation text. |
+| R15 | New `PUT /api/users/profile` (name and email; case-insensitive duplicate check; returns a fresh session) and `PUT /api/users/password` (requires the current password; new password must be 8+ characters). Both are covered by tests. The account page now edits details inline and changes passwords. The emailed reset link remains as the "forgot it?" option. |
+| R16 | `smoke-next.mjs` now asserts `/checkout` → 307 → `/cart`. `verify-seo-architecture.mjs` reads `EXPECTED_SITEMAP_URLS`, as `verify-seo.mjs` already does. |
+
 ### Still open
-- Three institute wallet and membership payment confirmations still use `window.confirm`. These are AdsTab buy, campaign cancel and MembershipTab buy. They sit in components with early returns, so moving them to a hook needs a small refactor. The wallet is off by default.
-- There is no API to edit a customer's name or email, or to change a password while signed in. The account page sends a reset link instead.
-- `scripts/smoke-next.mjs` still expects `/checkout` to return 200. Checkout now intentionally redirects to `/cart` (307).
-- `scripts/verify-seo-architecture.mjs` hard-codes 341 sitemap URLs. The count grows with every approved institute, so it should read `EXPECTED_SITEMAP_URLS` the way `verify-seo.mjs` does.
+None from this audit.

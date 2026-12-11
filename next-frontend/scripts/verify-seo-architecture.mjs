@@ -31,7 +31,8 @@ const sitemapResponse = await fetch(`${base}/sitemap.xml`);
 assert.equal(sitemapResponse.status, 200, 'sitemap status');
 const sitemap = await sitemapResponse.text();
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1].replaceAll('&amp;', '&'));
-assert.equal(urls.length, 341, 'sitemap URL count'); // /winter-collection excluded (redirects); +1 /solutions/design-your-own-t-shirt
+// The count grows with every approved institute, so it can be overridden per environment.
+assert.equal(urls.length, Number(process.env.EXPECTED_SITEMAP_URLS || 341), 'sitemap URL count'); // /winter-collection excluded (redirects); +1 /solutions/design-your-own-t-shirt
 assert.equal(new Set(urls).size, urls.length, 'duplicate sitemap URL');
 
 const pages = [];

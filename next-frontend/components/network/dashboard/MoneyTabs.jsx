@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Check, Download, FlaskConical, Info, Loader2, Printer, Receipt, X } from 'lucide-react';
 import { instituteApi, downloadFile, formatDate, inr, newIdempotencyKey } from '@/lib/network-client';
 import { Notice, useNotice } from './ProfileTabs';
+import { useConfirm } from '@/components/ui';
 
 const TYPE_LABELS = { recharge: 'Recharge', ad_purchase: 'Advertising', membership_purchase: 'Membership', service_charge: 'Service charge', admin_credit: 'Credit from CoachingPromo', admin_debit: 'Adjustment', refund: 'Refund' };
 const PLACEMENT_LABELS = { homepage_featured: 'Homepage featured listing', featured_banner: 'Featured institute banner', category_page: 'Category page advertisement', premium_placement: 'Premium placement', promo_campaign: 'Promotional campaign' };
@@ -133,6 +134,7 @@ export function AdsTab({ data, readOnly, reload }) {
   const [busy, setBusy] = useState(false);
   const [categories, setCategories] = useState([]);
   const [notice, wrap] = useNotice();
+  const [confirm, confirmDialog] = useConfirm();
   const load = useCallback(() => {
     instituteApi('/me/ads/services').then(setCatalog).catch(() => setCatalog({ services: [], settings: {} }));
     instituteApi('/me/ads/campaigns').then(setCampaigns).catch(() => setCampaigns([]));
@@ -148,18 +150,18 @@ export function AdsTab({ data, readOnly, reload }) {
   const canBuy = settings.spendingAllowed && !readOnly && data.institute.status === 'approved';
   const buy = async () => {
     if (!quote || quote.error) return;
-    if (!window.confirm(`Pay ${inr(quote.amount)} from your ${settings.walletMode === 'test' ? 'test ' : ''}wallet for "${quote.service.name}"?`)) return;
+    if (!await confirm({ title: 'Book this campaign?', message: `${inr(quote.amount)} will be paid from your ${settings.walletMode === 'test' ? 'test ' : ''}wallet for “${quote.service.name}”. If the campaign is not approved you get a full refund.`, confirmLabel: `Pay ${inr(quote.amount)}`, tone: 'primary' })) return;
     setBusy(true);
     const ok = await wrap(async () => { await instituteApi('/me/ads/campaigns', { method: 'POST', body: draft, headers: { 'Idempotency-Key': draft.key } }); load(); reload(); }, 'Campaign booked. It starts after approval.');
     if (ok) setDraft(null);
     setBusy(false);
   };
-  const cancel = id => { if (window.confirm('Cancel this campaign? You get a full refund to your wallet.')) wrap(async () => { await instituteApi(`/me/ads/campaigns/${id}/cancel`, { method: 'POST' }); load(); reload(); }, 'Campaign cancelled and refunded.'); };
+  const cancel = async id => { if (await confirm({ title: 'Cancel this campaign?', message: 'It stops before it starts and the full amount goes back to your wallet.', confirmLabel: 'Cancel campaign', cancelLabel: 'Keep campaign' })) wrap(async () => { await instituteApi(`/me/ads/campaigns/${id}/cancel`, { method: 'POST' }); load(); reload(); }, 'Campaign cancelled and refunded.'); };
   const today = new Date().toISOString().slice(0, 10);
   return <section aria-labelledby="ad-title">
     <header className="nw-dash__head"><h1 id="ad-title">Advertising</h1><p className="nw-muted">Optional boosts for more visibility. Your free listing stays active either way.</p></header>
     <ModeBanner settings={settings} />
-    <Notice state={notice} />
+    {confirmDialog}<Notice state={notice} />
     {catalog.services.length > 0 && <div className="nw-plan-grid">{catalog.services.map(service => <div key={service._id} className={`nw-card nw-plan${draft?.serviceId === service._id ? ' is-active' : ''}`}>
       <p className="ds-eyebrow">{PLACEMENT_LABELS[service.placement]}</p><h2>{service.name}</h2><p className="nw-muted">{service.description}</p>
       <p className="nw-price">{inr(service.price)}<small>{service.billingModel === 'per_day' ? ' / day' : ` for ${service.durationDays} days`}</small></p>
@@ -194,20 +196,21 @@ export function AdsTab({ data, readOnly, reload }) {
 export function MembershipTab({ readOnly, reload }) {
   const [info, setInfo] = useState(null);
   const [notice, wrap] = useNotice();
+  const [confirm, confirmDialog] = useConfirm();
   const load = useCallback(() => instituteApi('/me/membership').then(setInfo).catch(() => setInfo(false)), []);
   useEffect(() => { load(); }, [load]);
   if (info === null) return <p className="nw-muted">Loading…</p>;
   if (info === false) return <p className="nw-error">Could not load memberships.</p>;
   const trial = code => wrap(async () => { await instituteApi('/me/membership/trial', { method: 'POST', body: { plan: code } }); await load(); reload(); }, 'Your free trial has started.');
-  const buy = plan => {
-    if (!window.confirm(`Pay ${inr(plan.yourPrice)} from your ${info.settings.walletMode === 'test' ? 'test ' : ''}wallet for ${plan.name} (${plan.durationDays} days)? It does not renew automatically.`)) return;
+  const buy = async plan => {
+    if (!await confirm({ title: `Upgrade to ${plan.name}?`, message: `${inr(plan.yourPrice)} will be paid from your ${info.settings.walletMode === 'test' ? 'test ' : ''}wallet for ${plan.durationDays} days. It does not renew automatically.`, confirmLabel: `Pay ${inr(plan.yourPrice)}`, tone: 'primary' })) return;
     wrap(async () => { await instituteApi('/me/membership/purchase', { method: 'POST', body: { plan: plan.code }, headers: { 'Idempotency-Key': newIdempotencyKey() } }); await load(); reload(); }, `${plan.name} is now active.`);
   };
   const paidPlans = info.plans.filter(plan => plan.code !== 'free');
   return <section aria-labelledby="mb-title">
     <header className="nw-dash__head"><h1 id="mb-title">Membership</h1><p className="nw-muted">Current plan: <strong>{info.current.name}</strong>{info.current.endsAt ? ` · until ${formatDate(info.current.endsAt)}` : ''}{info.current.isTrial ? ' (trial)' : ''}. Memberships never renew or charge automatically.</p></header>
     <ModeBanner settings={info.settings} />
-    <Notice state={notice} />
+    {confirmDialog}<Notice state={notice} />
     <div className="nw-card"><h2>Always free</h2><ul className="nw-features">{['Public institute page & directory listing', 'QR code, share links & partner badge', 'Enquiries inbox & CSV export', 'Product selection & basic requirement planning', 'Visitor statistics (30 days)', 'Download all your data'].map(item => <li key={item}><Check aria-hidden="true" /> {item}</li>)}</ul></div>
     {paidPlans.length > 0 ? <div className="nw-plan-grid">{paidPlans.map(plan => {
       const current = info.current.code === plan.code;

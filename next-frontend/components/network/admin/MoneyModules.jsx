@@ -1,6 +1,7 @@
 "use client";
 import { useState } from 'react';
 import { useConfirm } from '@/components/ui';
+import { notify } from '@/components/ui/admin';
 import { adminApi, useAdminData, Loadable, Panel, Stat, Table, Badge, DateRange, CsvButton, RefreshButton, inr, date, istToday, query } from './shared';
 
 const newKey = () => (crypto.randomUUID?.() || `${Date.now()}${Math.random()}`).replace(/[^A-Za-z0-9_-]/g, '');
@@ -21,7 +22,7 @@ export function WalletsModule({ me }) {
     if (!await confirm({ title: 'Post this wallet adjustment?', message: `${form.type.replace('_', ' ')} of ₹${form.amount} for ${adjusting.institute.name}. It is recorded permanently in the ledger and the audit log.`, confirmLabel: 'Post adjustment', tone: 'primary' })) return;
     try { await adminApi(`/wallets/${adjusting.institute._id}/adjust`, { method: 'POST', body: { ...form, amount: Number(form.amount) }, headers: { 'Idempotency-Key': adjusting.key } }); setMessage('Adjustment posted to the ledger'); setAdjusting(null); state.reload(); } catch (error) { setMessage(error.message); }
   };
-  const freeze = async (row, frozen) => { const reason = window.prompt(frozen ? 'Reason for freezing?' : 'Reason for unfreezing?'); if (reason === null) return; try { await adminApi(`/wallets/${row.institute._id}/freeze`, { method: 'POST', body: { frozen, reason } }); state.reload(); } catch (error) { window.alert(error.message); } };
+  const freeze = async (row, frozen) => { const reason = await confirm({ title: frozen ? `Freeze ${row.institute?.name}'s wallet?` : `Unfreeze ${row.institute?.name}'s wallet?`, message: frozen ? 'The institute cannot spend or recharge until you unfreeze it.' : 'The institute can spend and recharge again.', confirmLabel: frozen ? 'Freeze wallet' : 'Unfreeze wallet', tone: frozen ? 'danger' : 'primary', input: { label: 'Reason (kept in the audit log)' } }); if (reason === null) return; try { await adminApi(`/wallets/${row.institute._id}/freeze`, { method: 'POST', body: { frozen, reason } }); state.reload(); notify.success(frozen ? 'Wallet frozen' : 'Wallet unfrozen'); } catch (error) { notify.error(error.message); } };
   return <>
     {confirmDialog}
     <p className="nwa-note">Balances change only through ledger entries. Manual adjustments require a reason, are recorded in the audit log and are made in the current wallet mode ({state.data?.mode || '…'}).</p>
@@ -150,17 +151,19 @@ export function AdServicesModule() {
 export function CampaignsModule({ me }) {
   const [status, setStatus] = useState('');
   const state = useAdminData(`/campaigns${query({ status })}`);
+  const [confirm, confirmDialog] = useConfirm();
   const act = async (row, action) => {
-    const note = ['reject', 'pause', 'cancel'].includes(action) ? window.prompt(`Note for the institute (${action}):`) : '';
+    const note = ['reject', 'pause', 'cancel'].includes(action) ? await confirm({ title: `${action[0].toUpperCase()}${action.slice(1)} this campaign?`, message: action === 'reject' ? 'The institute is refunded in full automatically.' : action === 'cancel' ? 'Cancelling before the start date refunds the institute in full.' : 'The campaign stops showing until it is resumed.', confirmLabel: `${action[0].toUpperCase()}${action.slice(1)} campaign`, input: { label: 'Note for the institute', required: false } }) : '';
     if (note === null) return;
-    try { await adminApi(`/campaigns/${row._id}/${action}`, { method: 'POST', body: { note } }); state.reload(); } catch (error) { window.alert(error.message); }
+    try { await adminApi(`/campaigns/${row._id}/${action}`, { method: 'POST', body: { note } }); state.reload(); notify.success(`Campaign ${action === 'approve' ? 'approved' : action === 'resume' ? 'resumed' : `${action}${action.endsWith('e') ? 'd' : 'ed'}`}`); } catch (error) { notify.error(error.message); }
   };
   const refund = async row => {
-    const amount = window.prompt(`Refund amount in ₹ (max ${(row.amount / 100).toFixed(2)}). One refund per campaign.`, (row.amount / 100).toFixed(2));
+    const max = (row.amount / 100).toFixed(2);
+    const amount = await confirm({ title: 'Refund this campaign?', message: `Up to ₹${max} goes back to the institute's wallet. Only one refund is allowed per campaign.`, confirmLabel: 'Issue refund', tone: 'primary', input: { label: 'Refund amount (₹)', type: 'number', min: 0, max, step: '0.01', defaultValue: max } });
     if (!amount) return;
-    try { await adminApi(`/campaigns/${row._id}/refund`, { method: 'POST', body: { amount: Number(amount), reason: 'admin refund' } }); state.reload(); } catch (error) { window.alert(error.message); }
+    try { await adminApi(`/campaigns/${row._id}/refund`, { method: 'POST', body: { amount: Number(amount), reason: 'admin refund' } }); state.reload(); notify.success('Refund issued'); } catch (error) { notify.error(error.message); }
   };
-  return <Panel title="Campaigns" actions={<><select value={status} onChange={event => setStatus(event.target.value)} aria-label="Status"><option value="">All</option>{['pending_approval', 'scheduled', 'active', 'paused', 'completed', 'rejected', 'cancelled'].map(value => <option key={value} value={value}>{value.replace('_', ' ')}</option>)}</select><CsvButton path={`/campaigns${query({ status, format: 'csv' })}`} filename="campaigns.csv" /><RefreshButton onClick={state.reload} /></>}>
+  return <>{confirmDialog}<Panel title="Campaigns" actions={<><select value={status} onChange={event => setStatus(event.target.value)} aria-label="Status"><option value="">All</option>{['pending_approval', 'scheduled', 'active', 'paused', 'completed', 'rejected', 'cancelled'].map(value => <option key={value} value={value}>{value.replace('_', ' ')}</option>)}</select><CsvButton path={`/campaigns${query({ status, format: 'csv' })}`} filename="campaigns.csv" /><RefreshButton onClick={state.reload} /></>}>
     <Loadable state={state}>{rows => <Table rows={rows} empty="No campaigns." columns={[
       ['Institute', row => <><strong>{row.institute?.name}</strong><span className="admin-sub">{row.institute?.city}</span></>],
       ['Service', row => <>{row.service?.name}<span className="admin-sub">{PLACEMENTS[row.placement]}{row.creative?.targetCategory && ` · ${row.creative.targetCategory}`}</span>{row.creative?.headline && <span className="admin-sub">“{row.creative.headline}”</span>}</>],
@@ -174,7 +177,7 @@ export function CampaignsModule({ me }) {
         {me?.isSuperAdmin && row.amount > 0 && !row.refundTxn && ['cancelled', 'completed', 'paused'].includes(row.status) && <button className="admin-btn admin-btn--ghost admin-btn--sm" onClick={() => refund(row)}>Refund</button>}
       </div>],
     ]} />}</Loadable>
-  </Panel>;
+  </Panel></>;
 }
 
 // ---------- Plans ----------

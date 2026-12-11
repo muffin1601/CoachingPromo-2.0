@@ -2,6 +2,8 @@
 import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUp, Check, ExternalLink, Pin, PinOff, Search, X } from 'lucide-react';
 import BarChart, { fillDays } from '../BarChart';
+import { useConfirm } from '@/components/ui';
+import { notify } from '@/components/ui/admin';
 import { adminApi, useAdminData, Loadable, Panel, Stat, Table, Badge, DateRange, CsvButton, RefreshButton, inr, date, istToday, query } from './shared';
 
 // ---------- Overview (Business analytics) ----------
@@ -52,14 +54,19 @@ export function InstitutesModule({ preset = {}, me }) {
   const [filters, setFilters] = useState({ status: '', q: '', city: '', page: 1, ...preset });
   const [search, setSearch] = useState('');
   const [openId, setOpenId] = useState(null);
+  const [confirm, confirmDialog] = useConfirm();
   const state = useAdminData(`/institutes${query({ ...filters, limit: 50 })}`);
   useEffect(() => { const timer = setTimeout(() => setFilters(current => ({ ...current, q: search, page: 1 })), 300); return () => clearTimeout(timer); }, [search]);
   const act = async (id, action) => {
     let reason = '';
-    if (['reject', 'suspend'].includes(action)) { reason = window.prompt(`Reason to ${action} (sent to the institute):`) || ''; if (!reason) return; }
-    try { await adminApi(`/institutes/${id}/status`, { method: 'POST', body: { action, reason } }); state.reload(); } catch (error) { window.alert(error.message); }
+    if (['reject', 'suspend'].includes(action)) {
+      reason = await confirm({ title: action === 'reject' ? 'Reject this institute?' : 'Suspend this institute?', message: action === 'reject' ? 'The institute is told why and can correct its details.' : 'Its public page goes offline until you restore it.', confirmLabel: action === 'reject' ? 'Reject' : 'Suspend', input: { label: 'Reason (sent to the institute)' } });
+      if (!reason) return;
+    }
+    try { await adminApi(`/institutes/${id}/status`, { method: 'POST', body: { action, reason } }); state.reload(); notify.success(`Institute ${action === 'approve' ? 'approved' : action === 'reject' ? 'rejected' : action === 'suspend' ? 'suspended' : 'updated'}`); } catch (error) { notify.error(error.message); }
   };
   return <>
+    {confirmDialog}
     <div className="admin-toolbar">
       <div className="admin-tabs" role="tablist">{STATUS_TABS.map(value => <button key={value || 'all'} type="button" role="tab" aria-selected={filters.status === value} className={`admin-tab${filters.status === value ? ' is-active' : ''}`} onClick={() => setFilters({ ...filters, status: value, page: 1 })}>{value || 'All'}{state.data?.statusCounts && <span>{value ? state.data.statusCounts[value] || 0 : Object.values(state.data.statusCounts).reduce((a, b) => a + b, 0)}</span>}</button>)}</div>
       <div className="admin-toolbar__right">

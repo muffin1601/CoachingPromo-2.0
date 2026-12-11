@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
 import { AlertCircle, Download, RefreshCw } from 'lucide-react';
 import adminHttp from '@/react-source/components/Dashboard/adminHttp';
 
@@ -59,7 +60,7 @@ export function Panel({ title, actions, children }) {
   </section>;
 }
 
-export const CsvButton = ({ path, filename }) => <button type="button" className="admin-btn admin-btn--ghost admin-btn--sm" onClick={() => adminDownload(path, filename).catch(() => window.alert('Export failed'))}><Download size={15} aria-hidden="true" /> CSV</button>;
+export const CsvButton = ({ path, filename }) => <button type="button" className="admin-btn admin-btn--ghost admin-btn--sm" onClick={() => adminDownload(path, filename).catch(() => toast.error('Export failed. Please try again.'))}><Download size={15} aria-hidden="true" /> CSV</button>;
 export const RefreshButton = ({ onClick }) => <button type="button" className="admin-btn admin-btn--ghost admin-btn--sm" onClick={onClick} aria-label="Refresh"><RefreshCw size={15} aria-hidden="true" /></button>;
 
 export function Stat({ label, value, hint }) {

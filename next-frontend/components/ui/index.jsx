@@ -74,28 +74,43 @@ export function AuthShell({ eyebrow, title, subtitle, children, footer, aside })
 
 /**
  * Modal confirmation built on <dialog> (focus trap, Escape and backdrop close are native).
- * Usage: const [confirm, confirmDialog] = useConfirm(); render {confirmDialog}; if (await confirm({ title, message, confirmLabel, tone:'danger' })) ...
+ * Usage: const [confirm, confirmDialog] = useConfirm(); render {confirmDialog};
+ *   if (await confirm({ title, message, confirmLabel, tone: 'danger' | 'primary' })) ...
+ * With `input: { label, defaultValue, type, required, match, placeholder }` it collects one value
+ * and resolves to the trimmed string, or null when cancelled (same contract as window.prompt).
+ * `match` requires the exact text to be typed before the confirm button is enabled.
  */
-export function ConfirmDialog({ open, title, message, confirmLabel = 'Confirm', cancelLabel = 'Cancel', tone = 'danger', onResult }) {
+export function ConfirmDialog({ open, title, message, confirmLabel = 'Confirm', cancelLabel = 'Cancel', tone = 'danger', input, onResult }) {
   const ref = useRef(null);
+  const [value, setValue] = useState('');
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
+    if (open && !dialog.open) { setValue(input?.defaultValue ?? ''); dialog.showModal(); }
     if (!open && dialog.open) dialog.close();
-  }, [open]);
-  return <dialog ref={ref} className="ui-dialog" aria-labelledby="ui-dialog-title" onCancel={event => { event.preventDefault(); onResult(false); }} onClick={event => { if (event.target === event.currentTarget) onResult(false); }}>
-    <div className="ui-dialog__body">
-      <span className={`ui-dialog__icon ui-dialog__icon--${tone}`}><TriangleAlert aria-hidden="true" /></span>
-      <div>
-        <h2 id="ui-dialog-title">{title}</h2>
-        {message && <p>{message}</p>}
+  }, [open, input]);
+  const cancel = () => onResult(input ? null : false);
+  const blocked = input && ((input.required !== false && !String(value).trim()) || (input.match && value.trim() !== input.match));
+  const submit = event => { event.preventDefault(); if (blocked) return; onResult(input ? String(value).trim() : true); };
+  return <dialog ref={ref} className="ui-dialog" aria-labelledby="ui-dialog-title" onCancel={event => { event.preventDefault(); cancel(); }} onClick={event => { if (event.target === event.currentTarget) cancel(); }}>
+    <form method="dialog" onSubmit={submit}>
+      <div className="ui-dialog__body">
+        <span className={`ui-dialog__icon ui-dialog__icon--${tone}`}><TriangleAlert aria-hidden="true" /></span>
+        <div>
+          <h2 id="ui-dialog-title">{title}</h2>
+          {message && <p>{message}</p>}
+          {input && open && <div className="ui-field ui-dialog__field">
+            <label className="ui-field__label" htmlFor="ui-dialog-input">{input.label}</label>
+            <input id="ui-dialog-input" className="ui-input" type={input.type || 'text'} value={value} placeholder={input.placeholder} min={input.min} max={input.max} step={input.step} autoComplete="off" autoFocus onChange={event => setValue(event.target.value)} />
+            {input.match && <p className="ui-field__hint">Type <strong>{input.match}</strong> to continue.</p>}
+          </div>}
+        </div>
       </div>
-    </div>
-    <div className="ui-dialog__actions">
-      <button type="button" className="ui-btn ui-btn--secondary" onClick={() => onResult(false)} autoFocus>{cancelLabel}</button>
-      <button type="button" className={`ui-btn ${tone === 'danger' ? 'ui-btn--danger' : 'ui-btn--primary'}`} onClick={() => onResult(true)}>{confirmLabel}</button>
-    </div>
+      <div className="ui-dialog__actions">
+        <button type="button" className="ui-btn ui-btn--secondary" onClick={cancel} autoFocus={!input}>{cancelLabel}</button>
+        <button type="submit" className={`ui-btn ${tone === 'danger' ? 'ui-btn--danger' : 'ui-btn--primary'}`} disabled={blocked}>{confirmLabel}</button>
+      </div>
+    </form>
   </dialog>;
 }
 

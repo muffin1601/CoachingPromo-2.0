@@ -1,6 +1,7 @@
 "use client";
 import { useState } from 'react';
 import { useConfirm } from '@/components/ui';
+import { notify } from '@/components/ui/admin';
 import BarChart, { fillDays } from '../BarChart';
 import { adminApi, useAdminData, Loadable, Panel, Stat, Table, Badge, DateRange, CsvButton, RefreshButton, date, istToday, query } from './shared';
 
@@ -17,7 +18,7 @@ export function ProductSelectionModule() {
 export function DemandModule() {
   const [range, setRange] = useState({ from: istToday(-30), to: istToday(365), groupBy: 'month' });
   const state = useAdminData(`/reports/demand${query(range)}`);
-  const setStatus = async (id, status) => { try { await adminApi(`/requirements/${id}`, { method: 'PATCH', body: { status } }); state.reload(); } catch (error) { window.alert(error.message); } };
+  const setStatus = async (id, status) => { try { await adminApi(`/requirements/${id}`, { method: 'PATCH', body: { status } }); state.reload(); notify.success('Requirement updated'); } catch (error) { notify.error(error.message); } };
   return <>
     <DateRange value={range} onChange={setRange} extra={<label>Group by <select value={range.groupBy} onChange={event => setRange({ ...range, groupBy: event.target.value })}><option value="month">Month needed</option><option value="product">Product</option><option value="city">City</option></select></label>} />
     <Loadable state={state}>{data => <>
@@ -96,28 +97,37 @@ export function SettingsModule({ me }) {
   const state = useAdminData('/settings');
   const [message, setMessage] = useState('');
   const [jobs, setJobs] = useState(null);
+  const [confirm, confirmDialog] = useConfirm();
   const save = async body => { setMessage(''); try { await adminApi('/settings', { method: 'PUT', body }); setMessage('Settings saved'); state.reload(); } catch (error) { setMessage(error.message); } };
   const general = event => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     save({ promoDays: Number(form.get('promoDays')), homepageSlots: Number(form.get('homepageSlots')), registrationOpen: form.get('registrationOpen') === 'on', autoApprove: form.get('autoApprove') === 'on', foundingPartnerProgram: form.get('foundingPartnerProgram') === 'on', reminderDays: String(form.get('reminderDays')).split(',').map(Number).filter(Boolean) });
   };
-  const money = event => {
+  const money = async event => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const walletMode = form.get('walletMode');
     const monetizationEnabled = form.get('monetizationEnabled') === 'on';
     const body = { walletMode, monetizationEnabled, lowBalanceThreshold: Number(form.get('lowBalance')), minRecharge: Number(form.get('minRecharge')), maxRecharge: Number(form.get('maxRecharge')) };
-    if (walletMode === 'live' && state.data.walletMode !== 'live') body.confirm = window.prompt('Live payments will accept real money. Type ENABLE LIVE PAYMENTS to confirm.') || '';
-    else if (monetizationEnabled && !state.data.monetizationEnabled) body.confirm = window.prompt('Institutes will be able to spend wallet credit on paid services. Type ENABLE MONETISATION to confirm.') || '';
+    if (walletMode === 'live' && state.data.walletMode !== 'live') {
+      const typed = await confirm({ title: 'Switch on live payments?', message: 'Recharges will accept real money from institutes.', confirmLabel: 'Enable live payments', input: { label: 'Confirmation', match: 'ENABLE LIVE PAYMENTS' } });
+      if (!typed) return;
+      body.confirm = typed;
+    } else if (monetizationEnabled && !state.data.monetizationEnabled) {
+      const typed = await confirm({ title: 'Switch on monetisation?', message: 'Institutes will be able to spend wallet credit on paid services.', confirmLabel: 'Enable monetisation', input: { label: 'Confirmation', match: 'ENABLE MONETISATION' } });
+      if (!typed) return;
+      body.confirm = typed;
+    }
     save(body);
   };
   const extendAll = async () => {
-    const days = Number(window.prompt('Extend the free period of every approved institute by how many days?', '30'));
+    const days = Number(await confirm({ title: 'Extend every free period?', message: 'This changes the free promotional period of every approved institute.', confirmLabel: 'Extend for all', tone: 'primary', input: { label: 'Days to add', type: 'number', min: 1, max: 365, defaultValue: '30' } }));
     if (!days) return;
     try { const res = await adminApi('/institutes/bulk/extend-promo', { method: 'POST', body: { days } }); setMessage(`Extended ${res.modified} institutes`); } catch (error) { setMessage(error.message); }
   };
   return <Loadable state={state}>{settings => <>
+    {confirmDialog}
     {message && <p className="nwa-note" role="status">{message}</p>}
     <Panel title="Registration & free promotional period">
       <form className="nwa-form" onSubmit={general}>

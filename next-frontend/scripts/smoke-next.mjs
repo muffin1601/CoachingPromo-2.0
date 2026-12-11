@@ -7,7 +7,12 @@ async function request(path, status = 200) {
   checked++;
   return response;
 }
-for (const path of ['/', '/about', '/contact', '/login', '/register', '/cart', '/checkout', '/favorites', '/profile', '/offers', '/blogs', '/blogs/post', '/forgot-password', '/resetpassword/qa-token', '/customize/polotshirt', '/customize/all', '/admin', '/admin/banners', '/admin/categories', '/admin/subcategories', '/admin/products', '/admin/orders', '/admin/blogs', '/search?q=bags']) {
+// Online checkout is switched off: /checkout sends shoppers to the quote list.
+{
+  const response = await request('/checkout', 307);
+  assert.equal(new URL(response.headers.get('location'), base).pathname, '/cart', '/checkout must redirect to /cart');
+}
+for (const path of ['/', '/about', '/contact', '/login', '/register', '/cart', '/favorites', '/profile', '/offers', '/blogs', '/blogs/post', '/forgot-password', '/resetpassword/qa-token', '/customize/polotshirt', '/customize/all', '/admin', '/admin/banners', '/admin/categories', '/admin/subcategories', '/admin/products', '/admin/orders', '/admin/blogs', '/search?q=bags']) {
   const html = await (await request(path)).text();
   assert(html.includes('cp-store cp-square'), `${path}: square theme shell missing`);
   const digests = [...html.matchAll(/data-dgst="([^"]+)"/g)].map(match => match[1]);

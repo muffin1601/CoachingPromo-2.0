@@ -1,3 +1,4 @@
+import { toast } from "react-toastify";
 import React, { useState, lazy, Suspense } from "react";
 import axios from "../components/Dashboard/adminHttp";
 import PageMeta from "../components/PageMeta";
@@ -32,13 +33,13 @@ const BlogFormCTA = () => {
         data
       );
 
-      alert("✅ Blog Posted Successfully!");
+      toast.success("Blog posted");
 
       setForm({ title: "", content: "", author: "" });
       setMedia(null);
     } catch (err) {
       console.error("❌ Error posting blog:", err);
-      alert("Failed to post blog.");
+      toast.error("Failed to post blog. Please try again.");
     }
   };
 

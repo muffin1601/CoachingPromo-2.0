@@ -26,7 +26,7 @@ const ExportButtons = ({ viewStates }) => {
 
   const generatePDF = async () => {
     if (!phone.trim()) {
-      alert("Please fill all required fields.");
+      toast.error("Please fill in all required fields.");
       return;
     }
 

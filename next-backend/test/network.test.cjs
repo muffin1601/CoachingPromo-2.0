@@ -625,6 +625,28 @@ test('admins can move an enquiry through New, Contacted and Closed; anything els
   assert.equal((await Lead.findById(leadId).lean()).status, 'Contacted');
 });
 
+test('signed-in customers can update their name and email and change their password', async () => {
+  const user = await User.create({ name: 'Profile Tester', email: 'profile@example.invalid', password: 'Original#2026', role: 'user' });
+  const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET);
+  assert.equal((await call('PUT', '/api/users/profile', { body: { name: 'X', email: 'x@example.invalid' } })).status, 401, 'needs sign-in');
+  assert.equal((await call('PUT', '/api/users/profile', { token, body: { name: '', email: 'profile@example.invalid' } })).status, 400);
+  assert.equal((await call('PUT', '/api/users/profile', { token, body: { name: 'Ok', email: 'not-an-email' } })).status, 400);
+  assert.equal((await call('PUT', '/api/users/profile', { token, body: { name: 'Ok', email: 'ADMIN@example.invalid' } })).status, 409, 'email owned by another account (any case)');
+  const updated = await call('PUT', '/api/users/profile', { token, body: { name: '  Renamed Tester ', email: 'renamed@example.invalid' } });
+  assert.equal(updated.status, 200, updated.text);
+  assert.equal(updated.body.name, 'Renamed Tester');
+  assert.equal(updated.body.email, 'renamed@example.invalid');
+  assert.ok(updated.body.token, 'a fresh session token is returned');
+  assert.equal(updated.body.password, undefined, 'password hash never returned');
+
+  assert.equal((await call('PUT', '/api/users/password', { token, body: { currentPassword: 'wrong', newPassword: 'Changed#2026' } })).status, 401);
+  assert.equal((await call('PUT', '/api/users/password', { token, body: { currentPassword: 'Original#2026', newPassword: 'short' } })).status, 400);
+  const changed = await call('PUT', '/api/users/password', { token, body: { currentPassword: 'Original#2026', newPassword: 'Changed#2026' } });
+  assert.equal(changed.status, 200, changed.text);
+  assert.equal((await call('POST', '/api/users/login', { body: { email: 'renamed@example.invalid', password: 'Original#2026' } })).status, 401, 'old password no longer works');
+  assert.equal((await call('POST', '/api/users/login', { body: { email: 'renamed@example.invalid', password: 'Changed#2026' } })).status, 200, 'new password works');
+});
+
 test('send-email accepts the design PDF as multipart and rejects other files', async () => {
   const pdf = new FormData();
   pdf.append('pdf', new Blob(['%PDF-1.4 test'], { type: 'application/pdf' }), 'customized-design.pdf');

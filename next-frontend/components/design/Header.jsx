@@ -9,9 +9,8 @@ import { useAuth } from '@/react-source/context/AuthContext';
 import { useCart } from '@/react-source/context/CartContext';
 const EnquiryModal = lazy(() => import('@/react-source/components/EnquiryModal'));
 const UserProfileSidebar = lazy(() => import('@/react-source/components/UserProfileSidebar'));
-// Seasonal landing pages share the category mega-menu pattern as one extra entry.
-const seasonalMenu = { category: 'Collections', href: '/new-year-collection', linkLabel: 'New Year & Winter Collection', subcategories: [] };
-const navGroups = [...categories, seasonalMenu];
+// Category mega-menus. The seasonal collection is a plain link, not a dropdown.
+const navGroups = categories;
 export default function Header() {
   const pathname = usePathname();
   const { user } = useAuth();
@@ -71,6 +70,7 @@ export default function Header() {
       </div>
       <div className="cp-mobile-search"><SearchBox mobile /></div>
       <nav className="cp-navigation" aria-label="Main navigation">
+        <Link href="/" aria-current={pathname === '/' ? 'page' : undefined}>Home</Link>
         {navGroups.map(category => <details key={category.category} className="cp-nav-group" onToggle={event => { if (event.currentTarget.open) header.current?.querySelectorAll('details[open]').forEach(detail => { if (detail !== event.currentTarget) detail.open = false; }); }}>
           <summary>{category.category}<ChevronDown size={13} /></summary>
           <div className="cp-mega"><div className="cp-mega-intro"><p className="cp-kicker">EXPLORE THE COLLECTION</p><h2>{category.category}</h2><Link href={category.href}>{category.linkLabel || 'View all products'} <ArrowUpRight size={17} /></Link></div><div className="cp-mega-links">{category.subcategories.map(group => <div key={group.name}><strong>{group.name}</strong>{group.products?.map(product => <Link href={product.href} key={product.href}>{product.name}<ArrowUpRight size={12} /></Link>)}</div>)}</div></div>

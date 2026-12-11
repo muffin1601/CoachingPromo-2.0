@@ -82,8 +82,15 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem("userInfo");
   };
 
+  // Replace the stored session after a profile update (the API returns a fresh token).
+  const updateUser = (data) => {
+    setUser(data);
+    localStorage.setItem("userInfo", JSON.stringify(data));
+    if (data?.token) localStorage.setItem("token", data.token);
+  };
+
   return (
-    <AuthContext.Provider value={{ user, loading, loginUser, registerUser, logoutUser }}>
+    <AuthContext.Provider value={{ user, loading, loginUser, registerUser, logoutUser, updateUser }}>
       {children}
     </AuthContext.Provider>
   );
