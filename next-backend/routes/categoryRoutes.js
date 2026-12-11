@@ -2,6 +2,7 @@
 const Product = require("../models/product");
 const express = require("express");
 const router = express.Router();
+const { protect, admin } = require("../middleware/authMiddleware");
 const Category = require("../models/category");
 const Subcategory = require("../models/subcategory");
 const path = require("path");
@@ -20,7 +21,7 @@ const storage = multer.diskStorage({
 const upload = multer({ storage });
 
 //  Upload Category Image
-router.post("/upload", upload.single("image"), (req, res) => {
+router.post("/upload", protect, admin, upload.single("image"), (req, res) => {
   if (!req.file) return res.status(400).json({ message: "No file uploaded" });
 
   const url = `/uploads/categories/${req.file.filename}`;
@@ -41,7 +42,7 @@ router.get("/all", async (req, res) => {
 });
 
 //  Create Category
-router.post("/create", async (req, res) => {
+router.post("/create", protect, admin, async (req, res) => {
   try {
     const category = new Category(req.body);
     await category.save();
@@ -53,7 +54,7 @@ router.post("/create", async (req, res) => {
 });
 
 //  Update Category
-router.put("/update/:id", async (req, res) => {
+router.put("/update/:id", protect, admin, async (req, res) => {
   try {
     const updated = await Category.findByIdAndUpdate(
       req.params.id,
@@ -68,7 +69,7 @@ router.put("/update/:id", async (req, res) => {
 });
 
 //  Delete Category
-router.delete("/delete/:id", async (req, res) => {
+router.delete("/delete/:id", protect, admin, async (req, res) => {
   try {
     await Category.findByIdAndDelete(req.params.id);
     res.json({ success: true, message: "Category deleted" });

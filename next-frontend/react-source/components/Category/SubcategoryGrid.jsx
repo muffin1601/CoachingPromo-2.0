@@ -1,64 +1,30 @@
-import { ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "@/lib/react-router";
+import "./SubcategoryGrid.jsx.css";
 
-const SubcategoryGrid = ({ subcategories, catSlug }) => {
-  return (
-    <section className="subcat-list-container">
-      {/* SEO Heading */}
-      
-      <div className="subcat-list-grid">
-        {subcategories.map((sub) => (
-          <article
-            key={sub.slug}
-            className="subcat-card"
-            itemScope
-            itemType="https://schema.org/CollectionPage"
-          >
-            <Link
-              to={`/${catSlug}/${sub.slug}`}
-              className="subcat-card-link"
-              aria-label={`View ${sub.name} products`}
-            >
-              {/* Image */}
-              <figure className="subcat-card-media-wrapper">
-                <img
-                  src={sub.image}
-                  alt={`Customized ${sub.name} for institutes`}
-                  className="subcat-card-media"
-                  loading="lazy"
-                  decoding="async"
-                  itemProp="image"
-                  width={300}
-                  height={300}
-                  style={{ width: "100%", height: "auto", objectFit: "cover" }}
-                />
-              </figure>
-
-              {/* Subcategory Title */}
-              <h3 className="subcat-card-title" itemProp="name">
-                {sub.name}
-              </h3>
-
-              {/* Short keyword-rich intro */}
-              <p className="subcat-card-caption">
-                Explore premium custom {sub.name.toLowerCase()} designed for 
-                branding, events, onboarding kits, and promotional needs.
-              </p>
-
-              {/* CTA */}
-              <span className="subcat-readmore-link">
-                View Products <ChevronRight size={18} />
-              </span>
-            </Link>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-};
+// Product lines inside a category. Microdata is kept from the original markup.
+const SubcategoryGrid = ({ subcategories = [], catSlug }) => (
+  <section className="ds-container ds-listing" aria-label="Product lines">
+    <div className="ds-toolbar">
+      <p className="ds-toolbar__count"><strong>{subcategories.length}</strong> product {subcategories.length === 1 ? "line" : "lines"}</p>
+    </div>
+    <div className="ds-grid ds-grid--4">
+      {subcategories.map((sub, index) => (
+        <article key={sub.slug} className="ds-card ds-card--hover ds-product-card" itemScope itemType="https://schema.org/CollectionPage">
+          <div className="ds-product-card__media">
+            <img src={sub.image} alt={`Customized ${sub.name} for institutes`} loading={index < 4 ? "eager" : "lazy"} decoding="async" itemProp="image" width={400} height={400} />
+          </div>
+          <div className="ds-product-card__body">
+            <h2 className="ds-product-card__title" itemProp="name">
+              <Link to={`/${catSlug}/${sub.slug}`} aria-label={`View ${sub.name} products`}>{sub.name}</Link>
+            </h2>
+            <p className="ds-product-card__meta">Custom {sub.name.toLowerCase()} for branding, events, onboarding kits and promotions.</p>
+            <div className="ds-product-card__foot"><span className="ds-product-card__more" aria-hidden="true">View products <ArrowRight size={15} /></span></div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+);
 
 export default SubcategoryGrid;
-
-
-
-import "./SubcategoryGrid.jsx.css";

@@ -71,7 +71,7 @@ const SearchBox = ({ mobile = false }) => {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           onFocus={() => query.trim().length >= 2 && setOpen(true)}
-          placeholder="Search products and categories"
+          placeholder={mobile ? "Search products" : "Search products and categories"}
         />
         <button type="submit">Search</button>
       </form>

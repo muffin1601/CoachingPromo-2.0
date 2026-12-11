@@ -62,7 +62,9 @@ for (let index = 0; index < sitemapUrls.length; index += 5) {
 }
 console.log(`PASS sitemap: ${sitemapUrls.length} canonical, directly indexable URLs, including articles at slug URLs`);
 
-assert(product.html.includes('class="related-product-link"'), 'product must expose crawlable related-product links in server HTML');
+// Related products render as server-side <a href> links inside the related section.
+const relatedSection = product.html.match(/aria-labelledby="related-products-title"[\s\S]*?<\/section>/)?.[0] || '';
+assert(/<a [^>]*href="\/[^"/]+\/[^"/]+\/[^"/]+"/.test(relatedSection), 'product must expose crawlable related-product links in server HTML');
 console.log('PASS product internal links are crawlable without client-side navigation');
 
 assert.equal(robots.response.status, 200);

@@ -46,6 +46,7 @@ test('admin order listing returns the model result', async t => {
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), [{ _id: 'test-order' }]);
 });
-test('upload rejects an empty payload without writing a file', async () => {
-  assert.equal((await post('/api/products/upload', {})).status, 400);
+test('upload rejects an empty payload without writing a file', async t => {
+  t.mock.method(User, 'findById', () => ({ select: async () => ({ _id: user._id, role: 'admin' }) }));
+  assert.equal((await post('/api/products/upload', {}, token())).status, 400);
 });

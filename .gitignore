@@ -31,3 +31,6 @@ backend/.env
 # Private migration backups contain credentials and database records.
 .migration-backups/
 .standalone-checks/
+
+# Local browser QA screenshots
+.playwright-mcp/

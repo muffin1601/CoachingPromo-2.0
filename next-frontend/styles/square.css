@@ -16,20 +16,17 @@
   background:#fff;
   font-family:var(--cp-font);
 }
-/* Repeated scope class outranks earlier important input/button selectors.
-   Includes inline-styled badges, lazy-loaded modals and customizer controls. */
+/* Corner radius and elevation are owned by styles/design-system.css, which
+   assigns them per role (controls, cards, full-bleed sections). */
 .cp-store.cp-square.cp-square *,
 .cp-store.cp-square.cp-square *::before,
 .cp-store.cp-square.cp-square *::after {
-  border-radius:var(--cp-radius) !important;
   box-sizing:border-box;
 }
 .cp-store.cp-square :is(h1,h2,h3,h4,h5,h6,p,a,button,input,select,textarea,label,li,span,strong,summary,th,td) { font-family:var(--cp-font); }
-.cp-store.cp-square :is(h1,h2,h3,h4) { letter-spacing:-.025em; overflow-wrap:anywhere; }
+.cp-store.cp-square :is(h1,h2,h3,h4) { letter-spacing:-.025em; overflow-wrap:break-word; }
 .cp-store.cp-square :is(p,a,span,td,th) { overflow-wrap:anywhere; }
 .cp-store.cp-square :is(input,select,textarea) { min-width:0; max-width:100%; }
-.cp-store.cp-square :is([class*="card"],[class*="panel"],[class*="modal"],[class*="btn"]),
-.cp-store.cp-square :is([class*="card"],[class*="panel"],[class*="btn"]):hover { box-shadow:none !important; }
 .cp-store.cp-square :is(.product-card,.subcat-card,.popsub-card,.cp-button,.glass-card):hover { transform:none !important; }
 .cp-store.cp-square :is(.cp-collection,.cp-hero-tile):hover img { transform:none; }
 .cp-store.cp-square #main-content { width:100%; min-width:0; }

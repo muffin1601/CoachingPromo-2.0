@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import "../styles/EnquiryModal.css";
 import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
-import axios from "axios";
+import { submitLead, leadErrorMessage } from "../utils/submitLead";
 import { toast } from "react-toastify";
 
 const initialForm = {
@@ -59,10 +59,7 @@ const EnquiryModal = ({ isOpen, onClose, image, productName = "", onSubmitted })
 
     try {
       setSubmitting(true);
-      await axios.post("/api/crm", payload, {
-        headers: { "Content-Type": "application/json", "x-api-key": "" },
-      });
-      await axios.post(`${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/send-email`, payload);
+      await submitLead({ ...payload, productInterest: formData.requirement, source: "Quote form" });
       toast.success("Thank you! Our team will contact you shortly.");
       // Callers receive only non-personal context (e.g. for analytics).
       onSubmitted?.({ branding: formData.branding });
@@ -71,7 +68,7 @@ const EnquiryModal = ({ isOpen, onClose, image, productName = "", onSubmitted })
       onClose();
     } catch (error) {
       console.error("Quote submission failed:", error);
-      toast.error("Something went wrong. Please try again.");
+      toast.error(leadErrorMessage(error));
     } finally {
       setSubmitting(false);
     }
@@ -133,7 +130,7 @@ const EnquiryModal = ({ isOpen, onClose, image, productName = "", onSubmitted })
                 <div><label htmlFor="quote-name">Full name</label><input id="quote-name" name="name" value={formData.name} onChange={handleChange} autoComplete="name" required /></div>
                 <div><label htmlFor="quote-company">Company / institute</label><input id="quote-company" name="companyname" value={formData.companyname} onChange={handleChange} autoComplete="organization" required /></div>
                 <div><label htmlFor="quote-email">Work email</label><input id="quote-email" type="email" name="email" value={formData.email} onChange={handleChange} autoComplete="email" required /></div>
-                <div><label htmlFor="quote-phone">Phone number</label><input id="quote-phone" type="tel" name="phone" value={formData.phone} onChange={handleChange} autoComplete="tel" inputMode="tel" pattern="[0-9+ -]{10,15}" required /></div>
+                <div><label htmlFor="quote-phone">Phone number</label><input id="quote-phone" type="tel" name="phone" value={formData.phone} onChange={handleChange} autoComplete="tel" inputMode="tel" pattern="[0-9+ \-]{10,15}" required /></div>
               </div>
               <label htmlFor="quote-location">Delivery city</label>
               <input id="quote-location" name="location" value={formData.location} onChange={handleChange} autoComplete="address-level2" required />

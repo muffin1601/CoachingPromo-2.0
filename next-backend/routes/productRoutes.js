@@ -1,5 +1,6 @@
 const express = require("express");
 const router = express.Router();
+const { protect, admin } = require("../middleware/authMiddleware");
 const multer = require("multer");
 const path = require("path");
 const fs = require("fs");
@@ -20,13 +21,13 @@ const storage = multer.diskStorage({
 const upload = multer({ storage });
 
 // ---- Uploads ----
-router.post("/upload", upload.single("image"), (req, res) => {
+router.post("/upload", protect, admin, upload.single("image"), (req, res) => {
   if (!req.file) return res.status(400).json({ message: "No file uploaded" });
   const url = `/uploads/products/${req.file.filename}`;
   res.json({ url });
 });
 
-router.post("/upload-multi", upload.array("images", 10), (req, res) => {
+router.post("/upload-multi", protect, admin, upload.array("images", 10), (req, res) => {
   if (!req.files || !req.files.length) return res.status(400).json({ message: "No files uploaded" });
   const urls = req.files.map(f => `/uploads/products/${f.filename}`);
   res.json({ urls });
@@ -96,7 +97,7 @@ router.get("/all", async (req, res) => {
 
 
 // ---- Create ----
-router.post("/create", async (req, res) => {
+router.post("/create", protect, admin, async (req, res) => {
   try {
     const b = req.body;
 
@@ -171,7 +172,7 @@ router.post("/create", async (req, res) => {
 });
 
 // ---- Update ----
-router.put("/update/:id", async (req, res) => {
+router.put("/update/:id", protect, admin, async (req, res) => {
   try {
     const b = req.body;
 
@@ -252,7 +253,7 @@ router.put("/update/:id", async (req, res) => {
 });
 
 // ---- Delete ----
-router.delete("/delete/:id", async (req, res) => {
+router.delete("/delete/:id", protect, admin, async (req, res) => {
   try {
     const del = await Product.findByIdAndDelete(req.params.id);
     if (!del) return res.status(404).json({ message: "Product not found" });

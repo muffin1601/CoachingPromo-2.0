@@ -1,5 +1,5 @@
 import React, { useState, lazy, Suspense } from "react";
-import axios from "axios";
+import axios from "../components/Dashboard/adminHttp";
 import PageMeta from "../components/PageMeta";
 import { ArrowRight } from "lucide-react";
 import "../styles/BlogForm.css";

@@ -1,6 +1,13 @@
 import React, { useEffect, useState } from "react";
-import { Plus, Edit, Trash2, Search, FileText } from "lucide-react";
-import axios from "axios";
+import { AdminPanel, SearchInput, SkeletonRows, Thumb, notify, errorMessage } from "@/components/ui/admin";
+import { EmptyState, useConfirm } from "@/components/ui";
+
+const formatDate = (value) => {
+  const date = value ? new Date(value) : null;
+  return date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "—";
+};
+import { Plus, Edit, Trash2, FileText, ExternalLink } from "lucide-react";
+import axios from "./adminHttp";
 import AdminLayout from "../../components/Dashboard/AdminLayout";
 import Modal from "../../components/Dashboard/Modal";
 import FormInput from "../../components/Dashboard/FormInput";
@@ -19,13 +26,20 @@ const BlogManager = () => {
   const [form, setForm] = useState(emptyForm);
   const [editId, setEditId] = useState(null);
   const [media, setMedia] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [confirm, confirmDialog] = useConfirm();
 
   const fetchBlogs = async () => {
+    setLoading(true);
+    setLoadError("");
     try {
       const res = await axios.get(`${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/blogs`);
-      setBlogs(res.data);
+      setBlogs(Array.isArray(res.data) ? res.data : []);
     } catch (err) {
-      console.error("Error fetching blogs:", err);
+      setLoadError(errorMessage(err));
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -51,20 +65,21 @@ const BlogManager = () => {
     setIsModalOpen(true);
   };
 
-  const handleDelete = async (id) => {
-    if (!confirm("Are you sure you want to delete this blog?")) return;
+  const handleDelete = async (blog) => {
+    const ok = await confirm({ title: "Delete this article?", message: `“${blog.title}” will be unpublished and its URL will stop working. This cannot be undone.`, confirmLabel: "Delete article" });
+    if (!ok) return;
     try {
-      await axios.delete(`${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/blogs/${id}`);
-      alert("Blog deleted successfully ✅");
+      await axios.delete(`${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/blogs/${blog._id}`);
+      notify.success("Blog deleted");
       fetchBlogs();
     } catch {
-      alert("Delete failed ❌");
+      notify.error("Delete failed");
     }
   };
 
   const handleSave = async () => {
     if (!form.title || !form.author || !form.content) {
-      alert("Please fill in all required fields.");
+      notify.error("Please fill in all required fields.");
       return;
     }
 
@@ -75,15 +90,15 @@ const BlogManager = () => {
     try {
       if (editId) {
         await axios.put(`${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/blogs/${editId}`, data);
-        alert("Blog updated successfully ✅");
+        notify.success("Blog updated");
       } else {
         await axios.post(`${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/blogs/post-blogs`, data);
-        alert("Blog created successfully ✅");
+        notify.success("Blog created");
       }
       setIsModalOpen(false);
       fetchBlogs();
     } catch {
-      alert("Save failed ❌");
+      notify.error("Save failed");
     }
   };
 
@@ -94,49 +109,41 @@ const BlogManager = () => {
 
   return (
     <AdminLayout>
-      <div className="hm-wrapper">
-        <div className="hm-header">
-          <h3 className="hm-title"><FileText size={18} /> Blog Manager</h3>
-          <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-            <div style={{ display: "flex", gap: 8 }}>
-              <input
-                placeholder="Search blogs..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="hm-select"
-                style={{ width: 260 }}
-              />
-            </div>
-            <button className="hm-add-btn" onClick={openAdd}>
-              <Plus size={16}/> Add New Blog
-            </button>
-          </div>
+      <AdminPanel
+        title="Blog articles"
+        description="Articles published under /blogs."
+        actions={<button type="button" className="ui-btn ui-btn--primary" onClick={openAdd}><Plus aria-hidden="true" /> New article</button>}
+      >
+        <div className="ui-toolbar">
+          <SearchInput value={search} onChange={setSearch} placeholder="Search by title or author" label="Search articles" />
+          <span className="ui-toolbar__spacer" />
+          {!loading && <span className="ui-count">{filteredBlogs.length} of {blogs.length}</span>}
         </div>
-
-        <p className="hm-description">Manage your institute blogs, articles and branding tips.</p>
-
-        <ul className="hm-slide-list">
-          {filteredBlogs.length === 0 ? (
-            <li className="hm-empty">No blogs found.</li>
-          ) : filteredBlogs.map((blog) => (
-            <li className="hm-slide-item" key={blog._id}>
-              <div className="hm-slide-info">
-                <strong className="hm-slide-title">{blog.title}</strong>
-                <div className="hm-slide-sub">By {blog.author} • {new Date(blog.createdAt).toLocaleDateString()}</div>
-              </div>
-
-              <div className="hm-slide-actions">
-                <button className="hm-edit-btn" onClick={() => handleEdit(blog)}>
-                  <Edit size={16}/> Edit
-                </button>
-                <button className="hm-delete-btn" onClick={() => handleDelete(blog._id)}>
-                  <Trash2 size={16}/> Delete
-                </button>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
+        <div className="ui-table-wrap">
+          <table className="ui-table">
+            <thead><tr><th scope="col">Article</th><th scope="col">Author</th><th scope="col">Published</th><th scope="col" className="is-actions"><span className="ds-sr-only">Actions</span></th></tr></thead>
+            <tbody>
+              {loading ? <SkeletonRows columns={4} /> : loadError ? (
+                <tr><td colSpan={4}><EmptyState compact icon={FileText} title="Articles could not be loaded" action={<button type="button" className="ui-btn ui-btn--secondary" onClick={fetchBlogs}>Try again</button>}>{loadError}</EmptyState></td></tr>
+              ) : filteredBlogs.length === 0 ? (
+                <tr><td colSpan={4}><EmptyState compact icon={FileText} title={search ? `No articles match “${search}”` : "No articles yet"} /></td></tr>
+              ) : filteredBlogs.map((blog) => (
+                <tr key={blog._id}>
+                  <td><div className="ui-table__main"><Thumb src={blog.media ? `${process.env.NEXT_PUBLIC_IMAGE_API_URL || ""}/uploads/blogs/${blog.media}` : ""} /><span className="ui-table__title ui-table__clamp">{blog.title}</span></div></td>
+                  <td>{blog.author || "—"}</td>
+                  <td style={{ whiteSpace: "nowrap" }}>{formatDate(blog.date || blog.createdAt)}</td>
+                  <td className="is-actions"><div>
+                    <a className="ui-icon-btn" href={`/blogs/${blog.slug || blog._id}`} target="_blank" rel="noopener noreferrer" aria-label={`View “${blog.title}” on the site`}><ExternalLink aria-hidden="true" /></a>
+                    <button type="button" className="ui-btn ui-btn--secondary ui-btn--sm" onClick={() => handleEdit(blog)}><Edit aria-hidden="true" /> Edit</button>
+                    <button type="button" className="ui-icon-btn ui-icon-btn--danger" onClick={() => handleDelete(blog)} aria-label={`Delete “${blog.title}”`}><Trash2 aria-hidden="true" /></button>
+                  </div></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </AdminPanel>
+      {confirmDialog}
 
       <Modal
         isOpen={isModalOpen}

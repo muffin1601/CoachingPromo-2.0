@@ -248,7 +248,7 @@ const CustomizeAll = () => {
         </aside>
 
         {/* MAIN CANVAS AREA */}
-        <main className="canvas-area">
+        <div className="canvas-area">
           <div className="canvas-container">
             <Suspense fallback={<div className="loader"></div>}>
               <ProductCustomizerPNG
@@ -258,7 +258,7 @@ const CustomizeAll = () => {
               />
             </Suspense>
           </div>
-        </main>
+        </div>
       </div>
 
       {/* PREVIEW MODAL */}

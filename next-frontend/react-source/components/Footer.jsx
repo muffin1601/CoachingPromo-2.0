@@ -31,8 +31,8 @@ const Footer = () => {
 
           <p className="footer-text" itemProp="description">
             Coaching Promo supplies
-            <strong> custom T-shirts, hoodies, student kits, event merchandise, diaries, bottles, and trophies</strong>
-            for Coaching Institutes, Schools, Colleges, and Universities. We help education teams plan useful products with consistent custom branding.
+            <strong> custom T-shirts, hoodies, student kits, event merchandise, diaries, bottles and trophies</strong>{" "}
+            for coaching institutes, schools, colleges and universities. We help education teams plan useful products with consistent custom branding.
           </p>
         </div>
 
@@ -43,6 +43,8 @@ const Footer = () => {
             <li><a href="/" title="Coaching Promo Home">Home</a></li>
             <li><a href="/categories/apparel-accessories" title="Browse custom products">Browse Products</a></li>
             <li><a href="/blogs" title="Branding & Merchandise Blogs">Blogs</a></li>
+            <li><a href="/institutes" title="Coaching institute directory">Institute Directory</a></li>
+            <li><a href="/institutes/register" title="List your institute on CoachingPromo for free">Register Your Institute (Free)</a></li>
             <li><a href="/about" title="About Coaching Promo">About Us</a></li>
             <li>
               <a
@@ -108,13 +110,13 @@ const Footer = () => {
           </p>
 
           <div className="social-icons-1">
-            <a href="https://www.facebook.com/profile.php?id=61578398193650" title="Coaching Promo Facebook">
+            <a href="https://www.facebook.com/profile.php?id=61578398193650" title="Coaching Promo Facebook" aria-label="CoachingPromo on Facebook" target="_blank" rel="noopener noreferrer">
               <Facebook size={20} />
             </a>
-            <a href="https://www.instagram.com/coachingpromo.in/" title="Coaching Promo Instagram">
+            <a href="https://www.instagram.com/coachingpromo.in/" title="Coaching Promo Instagram" aria-label="CoachingPromo on Instagram" target="_blank" rel="noopener noreferrer">
               <Instagram size={20} />
             </a>
-            <a href="https://www.linkedin.com/company/110923935/admin/dashboard/" title="Coaching Promo LinkedIn">
+            <a href="https://www.linkedin.com/company/110923935/" title="Coaching Promo LinkedIn" aria-label="CoachingPromo on LinkedIn" target="_blank" rel="noopener noreferrer">
               <Linkedin size={20} />
             </a>
           </div>
@@ -176,6 +178,12 @@ const Footer = () => {
       {/* ================= FOOTER BOTTOM =============== */}
       <div className="footer-bottom">
         <p>© {new Date().getFullYear()} Coaching Promo • All Rights Reserved.</p>
+        <nav className="ds-footer-legal" aria-label="Company">
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+          <a href="https://mfglobalservices.com/careers">Careers</a>
+          <a href="/blogs">Blog</a>
+        </nav>
 
       </div>
 

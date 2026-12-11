@@ -1,11 +1,5 @@
 
-:root {
-  --brand-blue: #0b4a8d;
-  --brand-orange: #d17504;
-  --neutral-gray: #555;
-  --light-border: #e4e4e4;
-  --light-bg: #fafafa;
-}
+/* removed global :root override; tokens come from design-system.css */
 
 /* --- Modal Overlay --- */
 .ap-modal-overlay {

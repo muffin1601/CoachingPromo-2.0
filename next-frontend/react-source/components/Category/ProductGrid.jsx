@@ -1,166 +1,99 @@
-import React from "react";
-import { Link, useNavigate } from "@/lib/react-router";
-import { Star, ArrowRight, Trash2, ShoppingCart } from "lucide-react";
+import React, { lazy, Suspense, useMemo, useState } from "react";
+import { useNavigate } from "@/lib/react-router";
+import { ShoppingCart, Trash2, SearchX } from "lucide-react";
 import { useCart } from "../../context/CartContext";
+import ProductCard, { productImage, productPath } from "@/components/design/ProductCard";
 
-const ProductGrid = ({ products, catSlug, subSlug, onRemove, isFavoritesPage = false }) => {
+const EnquiryModal = lazy(() => import("../EnquiryModal"));
+
+const SORTS = {
+  recommended: { label: "Recommended", fn: null },
+  "name-asc": { label: "Name: A to Z", fn: (a, b) => String(a.name).localeCompare(String(b.name)) },
+  "name-desc": { label: "Name: Z to A", fn: (a, b) => String(b.name).localeCompare(String(a.name)) },
+  newest: { label: "Newest first", fn: (a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0) },
+};
+
+// Listing grid for subcategory, offers and favourites pages. Pricing is quote-led,
+// so cards lead with branding and a quick quote instead of a price.
+const ProductGrid = ({ products, catSlug, subSlug, onRemove, isFavoritesPage = false, showToolbar = !isFavoritesPage }) => {
   const { addToCart } = useCart();
   const navigate = useNavigate();
+  const [sort, setSort] = useState("recommended");
+  const [filter, setFilter] = useState("");
+  const [quote, setQuote] = useState(null);
 
-  // Helper to ensure image URLs are absolute
-  const getImageUrl = (imagePath) => {
-    let img = imagePath;
+  const visible = useMemo(() => {
+    const term = filter.trim().toLowerCase();
+    const list = (products || []).filter((item) => !term || String(item.name || "").toLowerCase().includes(term));
+    const compare = SORTS[sort]?.fn;
+    return compare ? [...list].sort(compare) : list;
+  }, [products, sort, filter]);
 
-    // Handle object with url property (common in Favorites)
-    if (img && typeof img === "object" && img.url) {
-      img = img.url;
-    }
-
-    if (Array.isArray(img) && img.length > 0) {
-      img = img[0];
-      if (img && typeof img === "object" && img.url) {
-        img = img.url;
-      }
-    }
-
-    if (!img || typeof img !== "string") return "/placeholder.jpg";
-    if (img.startsWith("http")) return img;
-    if (img.startsWith("/uploads")) {
-      const baseUrl = (process.env.NEXT_PUBLIC_API_BASE_URL || "") || "";
-      return `${baseUrl}${img}`;
-    }
-    return img;
-  };
-
-  if (!products?.length)
-    return <p className="text-center p-8">No Products Found</p>;
+  if (!products?.length) {
+    return <div className="ds-container ds-section"><div className="ds-empty"><SearchX aria-hidden="true" /><h2>No products found</h2><p>Try another category, or ask our team. We source many items on request.</p><a className="ds-btn ds-btn--primary" href="/contact">Contact our team</a></div></div>;
+  }
 
   return (
-    <div className="product-list-container">
-      <div className="product-list-grid">
-        {products.map((item) => {
-          // item might be a product from API or a Favorite item from context
-          const { _id, slug, name, images, price, salePrice, product, href, image, category, subcategory, discount } = item;
-          
-          const itemId = _id || product;
-          const finalName = name;
-          const finalPrice = price;
-          // Calculate discounted price if discount exists and salePrice is not already set
-          const finalSalePrice = salePrice || (discount > 0 ? Math.round(price * (1 - discount / 100)) : null);
-          
-          // Use item.image if available (fav items), otherwise images[0] (api items)
-          const finalImageUrl = getImageUrl(image || images?.[0]?.url || images?.[0]);
-          
-          // Determine the target URL
-          let targetUrl = href;
-          if (!targetUrl) {
-            const cSlug = catSlug || category?.slug;
-            const sSlug = subSlug || subcategory?.slug;
-            targetUrl = (cSlug && sSlug && slug) ? `/${cSlug}/${sSlug}/${slug}` : `/product/${itemId}`;
-          }
+    <div className="ds-container ds-listing">
+      {showToolbar && (
+        <div className="ds-toolbar" role="region" aria-label="Product list controls">
+          <p className="ds-toolbar__count" aria-live="polite"><strong>{visible.length}</strong> {visible.length === 1 ? "product" : "products"}</p>
+          <div className="ds-toolbar__controls">
+            {products.length > 6 && (
+              <label className="ds-toolbar__search">
+                <span className="ds-sr-only">Filter products by name</span>
+                <input className="ds-input" type="search" placeholder="Filter by name" value={filter} onChange={(event) => setFilter(event.target.value)} />
+              </label>
+            )}
+            <label className="ds-toolbar__sort">
+              <span>Sort by</span>
+              <select className="ds-input" value={sort} onChange={(event) => setSort(event.target.value)}>
+                {Object.entries(SORTS).map(([value, option]) => <option key={value} value={value}>{option.label}</option>)}
+              </select>
+            </label>
+          </div>
+        </div>
+      )}
 
-          return (
-            <div key={itemId} className="product-card">
-              {/* DISCOUNT BADGE */}
-              {discount > 0 && (
-                <div style={{
-                  position: 'absolute',
-                  top: '10px',
-                  left: '10px',
-                  background: 'var(--brand-orange)',
-                  color: '#fff',
-                  padding: '4px 8px',
-                  borderRadius: '4px',
-                  fontSize: '12px',
-                  fontWeight: 'bold',
-                  zIndex: 5
-                }}>
-                  {discount}% OFF
-                </div>
-              )}
-              
-              {/* REMOVE BUTTON (only on favorites page) */}
-              {isFavoritesPage && onRemove && (
-                <button 
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    onRemove(itemId);
-                  }}
-                  className="product-card-remove-btn"
-                  title="Remove from favorites"
-                >
-                  <Trash2 size={16} />
-                </button>
-              )}
+      {visible.length === 0 ? (
+        <div className="ds-empty"><SearchX aria-hidden="true" /><h2>No products match “{filter}”</h2><button type="button" className="ds-btn ds-btn--outline" onClick={() => setFilter("")}>Clear filter</button></div>
+      ) : (
+        <div className="ds-grid ds-grid--4">
+          {visible.map((item, index) => {
+            // Favourites store { product: id, href, image }; API items carry _id and slug.
+            const itemId = item._id || item.product;
+            const target = item.href || productPath(item, catSlug, subSlug);
+            const discount = Number(item.discount) || 0;
+            const card = { ...item, image: productImage(item) };
+            const favouriteActions = isFavoritesPage ? (
+              <span className="ds-card-actions">
+                <button type="button" className="ds-btn ds-btn--dark ds-btn--sm" onClick={() => {
+                  addToCart({ _id: itemId, name: item.name, images: [{ url: card.image }], price: item.salePrice || item.price }, 1, "Default", "Default");
+                  navigate("/cart");
+                }}><ShoppingCart aria-hidden="true" /> Add to quote</button>
+                {onRemove && <button type="button" className="ds-btn ds-btn--outline ds-btn--sm" aria-label={`Remove ${item.name} from favourites`} onClick={() => onRemove(itemId)}><Trash2 aria-hidden="true" /></button>}
+              </span>
+            ) : null;
+            return (
+              <ProductCard
+                key={itemId || index}
+                product={card}
+                href={target}
+                eager={index < 4}
+                badge={discount > 0 ? `${discount}% off` : undefined}
+                actions={favouriteActions}
+                onQuote={(product) => setQuote({ productName: product?.name, image: card.image || "/assets/enquiry.webp" })}
+              />
+            );
+          })}
+        </div>
+      )}
 
-              <Link to={targetUrl} className="product-card-inner-link">
-                <img
-                  src={finalImageUrl}
-                  alt={finalName}
-                  className="product-card-media"
-                  loading="lazy"
-                  decoding="async"
-                  width={250}
-                  height={250}
-                  style={{ width: "100%", height: "auto", objectFit: "cover" }}
-                />
-
-                <div className="product-content">
-                  <h3 className="product-card-title">{finalName}</h3>
-
-                  {/* PRICE */}
-                  <div className="product-price-wrapper">
-                    {finalSalePrice ? (
-                      <>
-                        <span className="product-sale-price">₹{finalSalePrice}</span>
-                        <span className="product-main-price">₹{finalPrice}</span>
-                      </>
-                    ) : (
-                      <span className="product-regular-price">₹{finalPrice}</span>
-                    )}
-                  </div>
-
-                  {/* FOOTER ACTIONS */}
-                  <div className="product-card-footer">
-                    {isFavoritesPage ? (
-                      <button 
-                         onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            const productToCart = {
-                              _id: itemId,
-                              name: finalName,
-                              images: [{ url: finalImageUrl }],
-                              price: finalSalePrice || finalPrice
-                            };
-                            addToCart(productToCart, 1, "Default", "Default");
-                            navigate("/cart");
-                         }}
-                         className="product-card-fav-add-btn"
-                      >
-                         <ShoppingCart size={16} /> Add to Cart
-                      </button>
-                    ) : (
-                      <span className="product-readmore-link">
-                        View Details <ArrowRight size={16} />
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </Link>
-            </div>
-          );
-        })}
-      </div>
+      <Suspense fallback={null}>
+        {quote && <EnquiryModal isOpen onClose={() => setQuote(null)} image={quote.image} productName={quote.productName} />}
+      </Suspense>
     </div>
   );
 };
 
 export default ProductGrid;
-
-
-
-import "./ProductGrid.jsx.css";
-
-

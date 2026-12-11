@@ -8,10 +8,15 @@ import dynamic from "next/dynamic";
 const Chatbot = dynamic(() => import("./components/Chatbot/Chatbot"), { ssr: false });
 const LeadFormModal = lazy(() => import("./components/LeadFormModal"));
 const FloatingButtons = lazy(() => import("./components/FloatingButtons"));
+const APP_SCREENS = ["/login", "/register", "/forgot-password", "/resetpassword", "/profile", "/favorites", "/cart", "/checkout", "/customize", "/institute-dashboard", "/institutes/login", "/institutes/register"];
+
 const LayoutWrapper = ({ children }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const isAdmin = location.pathname.startsWith("/admin");
+  // Task-focused screens (sign-in, dashboards, quote list, designer) keep the
+  // store header and footer but skip the long city list and the chat widget.
+  const isAppScreen = APP_SCREENS.some((prefix) => location.pathname === prefix || location.pathname.startsWith(`${prefix}/`));
   const [isLeadFormOpen, setIsLeadFormOpen] = useState(false);
   const [showDeferredUi, setShowDeferredUi] = useState(false);
 
@@ -75,9 +80,9 @@ const LayoutWrapper = ({ children }) => {
         {children}
       </main>
 
-      {!isAdmin && <SupplyCities />}
+      {!isAdmin && !isAppScreen && <SupplyCities />}
       {!isAdmin && <Footer />}
-      {!isAdmin && showDeferredUi && (
+      {!isAdmin && !isAppScreen && showDeferredUi && (
         <Suspense fallback={null}>
           <Chatbot />
         </Suspense>

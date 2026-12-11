@@ -1,5 +1,6 @@
 const express = require("express");
 const router = express.Router();
+const { protect, admin } = require("../middleware/authMiddleware");
 
 const Category = require("../models/category");
 const Subcategory = require("../models/subcategory");
@@ -21,7 +22,7 @@ const upload = multer({ storage });
 
 
 // Upload Image Route
-router.post("/upload", upload.single("image"), (req, res) => {
+router.post("/upload", protect, admin, upload.single("image"), (req, res) => {
   if (!req.file)
     return res.status(400).json({ message: "No file uploaded" });
 
@@ -47,7 +48,7 @@ router.get("/all", async (req, res) => {
 
 
 // Create Subcategory
-router.post("/create", async (req, res) => {
+router.post("/create", protect, admin, async (req, res) => {
   try {
     const { name, slug, description, image, category, seo } = req.body;
 
@@ -85,7 +86,7 @@ router.post("/create", async (req, res) => {
 
 
 //  Update Subcategory
-router.put("/update/:id", async (req, res) => {
+router.put("/update/:id", protect, admin, async (req, res) => {
   try {
     const sub = await Subcategory.findById(req.params.id);
     if (!sub) return res.status(404).json({ message: "Subcategory not found" });
@@ -117,7 +118,7 @@ router.put("/update/:id", async (req, res) => {
 
 
 //  Delete Subcategory
-router.delete("/delete/:id", async (req, res) => {
+router.delete("/delete/:id", protect, admin, async (req, res) => {
   try {
     const sub = await Subcategory.findByIdAndDelete(req.params.id);
     if (!sub) return res.status(404).json({ message: "Subcategory not found" });

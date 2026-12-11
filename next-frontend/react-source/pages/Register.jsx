@@ -1,113 +1,70 @@
 import React, { useState } from "react";
-import { X, Mail, Lock, User, Loader2, Eye, EyeOff } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { Link, useNavigate } from "@/lib/react-router";
-import "../styles/Login.css"; // Reuse login styles
+import { Alert, AuthShell, Field, PasswordInput, SubmitButton } from "@/components/ui";
+
+const MIN_PASSWORD = 8;
 
 const Register = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [touched, setTouched] = useState(false);
 
   const { registerUser } = useAuth();
   const navigate = useNavigate();
-
+  const passwordError = touched && password.length > 0 && password.length < MIN_PASSWORD ? `Use at least ${MIN_PASSWORD} characters.` : "";
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setTouched(true);
     setError("");
+    if (password.length < MIN_PASSWORD) return;
     setLoading(true);
 
-    const res = await registerUser(name, email, password);
+    const res = await registerUser(name.trim(), email.trim(), password);
     if (res.success) {
       navigate("/");
     } else {
-      setError(res.message);
+      setError(res.message || "We could not create your account. Please try again.");
     }
     setLoading(false);
   };
 
   return (
-    <div className="login-wrapper">
-      <div className="login-card">
-        <button className="login-close" onClick={() => navigate("/")}>
-          <X />
-        </button>
-
-        <h2 className="login-title">Create Account</h2>
-        <p className="login-subtitle">Join us today!</p>
-
-        <form onSubmit={handleSubmit}>
-          <div className="input-group">
-            <User className="input-icon" />
-            <input
-              type="text"
-              value={name}
-              required
-              placeholder="Full Name"
-              onChange={(e) => setName(e.target.value)}
-              disabled={loading}
-            />
-          </div>
-
-          <div className="input-group">
-            <Mail className="input-icon" />
-            <input
-              type="email"
-              value={email}
-              required
-              placeholder="Email"
-              onChange={(e) => setEmail(e.target.value)}
-              disabled={loading}
-            />
-          </div>
-
-          <div className="input-group password-group">
-            <Lock className="input-icon" />
-            <input
-              type={showPassword ? "text" : "password"}
-              value={password}
-              required
-              placeholder="Password"
-              onChange={(e) => setPassword(e.target.value)}
-              disabled={loading}
-            />
-            <button
-              type="button"
-              className="toggle-password-btn"
-              onClick={() => setShowPassword(!showPassword)}
-              tabIndex={-1}
-            >
-              {showPassword ? <EyeOff className="toggle-icon" /> : <Eye className="toggle-icon" />}
-            </button>
-          </div>
-
-          {error && <p className="error">{error}</p>}
-
-          <button className="login-button" disabled={loading}>
-            {loading ? (
-              <span className="loader-container">
-                <Loader2 className="spinner" /> Signing up...
-              </span>
-            ) : (
-              "Sign Up"
-            )}
-          </button>
-          <div className="auth-footer">
-            Already have an account? 
-            <Link to="/login" className="auth-link">
-              Log in
-            </Link>
-          </div>
-        </form>
-      </div>
-    </div>
+    <AuthShell
+      eyebrow="Customer account"
+      title="Create your account"
+      subtitle="Save products and keep your quote list in one place."
+      aside={<>
+        <h2>Order branded merchandise with less back-and-forth</h2>
+        <p>An account is free and optional. You can always request a quotation without one.</p>
+        <ul className="ui-auth__benefits">
+          <li><CheckCircle2 aria-hidden="true" />Save products to your favourites while you compare</li>
+          <li><CheckCircle2 aria-hidden="true" />Build one quote list for several products</li>
+          <li><CheckCircle2 aria-hidden="true" />Faster enquiries with your details remembered</li>
+        </ul>
+      </>}
+      footer={<p>Already have an account? <Link to="/login">Sign in</Link></p>}
+    >
+      <form className="ui-form" onSubmit={handleSubmit}>
+        {error && <Alert tone="error">{error}</Alert>}
+        <Field label="Full name" required>
+          {(props) => <input {...props} className="ui-input" type="text" autoComplete="name" value={name} required maxLength={100} onChange={(e) => setName(e.target.value)} disabled={loading} />}
+        </Field>
+        <Field label="Email address" required>
+          {(props) => <input {...props} className="ui-input" type="email" autoComplete="email" inputMode="email" value={email} required onChange={(e) => setEmail(e.target.value)} disabled={loading} />}
+        </Field>
+        <Field label="Password" required hint={`At least ${MIN_PASSWORD} characters.`} error={passwordError}>
+          {(props) => <PasswordInput {...props} autoComplete="new-password" value={password} required minLength={MIN_PASSWORD} onBlur={() => setTouched(true)} onChange={(e) => setPassword(e.target.value)} disabled={loading} />}
+        </Field>
+        <SubmitButton busy={loading} busyLabel="Creating account…">Create account</SubmitButton>
+      </form>
+    </AuthShell>
   );
 };
-
-
 
 export default Register;

@@ -39,7 +39,7 @@ const titles = {
   contact: 'Contact CoachingPromo for Bulk Merchandise Orders',
   blogs: 'Branding & Merchandise Ideas for Institutes | CoachingPromo',
   offers: 'Bulk Merchandise Offers | CoachingPromo', search: 'Search Products', login: 'Login',
-  register: 'Register', profile: 'My Profile', cart: 'Your Cart', checkout: 'Checkout', favorites: 'Favorites',
+  register: 'Register', profile: 'My Profile', cart: 'Your Quote List', checkout: 'Checkout', favorites: 'Favorites',
 };
 const descriptions = {
   '': 'Custom promotional products, apparel, student kits and stationery for coaching institutes, schools and colleges. Explore logo branding and bulk orders across India.',

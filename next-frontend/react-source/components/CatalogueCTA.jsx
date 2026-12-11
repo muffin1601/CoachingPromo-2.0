@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import axios from "axios";
+import { submitLead, leadErrorMessage } from "../utils/submitLead";
 import { toast } from "react-toastify";
 import "../styles/CatalogueCTA.css";
 import { ArrowRight } from "lucide-react";
@@ -28,18 +28,7 @@ const CatalogueCTA = () => {
     e.preventDefault();
 
     try {
-      await axios.post(
-        "/api/crm",
-        formData,
-        {
-          headers: {
-            "Content-Type": "application/json",
-            "x-api-key": "",
-          },
-        }
-      );
-
-      await axios.post(`${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/send-email`, formData);
+      await submitLead({ ...formData, productInterest: "Catalogue download", source: "Catalogue download" });
 
       toast.success("Thanks! Catalogue is downloading now…");
 
@@ -54,7 +43,7 @@ const CatalogueCTA = () => {
       });
     } catch (error) {
       console.error("Submission failed:", error);
-      toast.error("Something went wrong. Please try again later.");
+      toast.error(leadErrorMessage(error));
     }
   };
 
@@ -64,48 +53,46 @@ const CatalogueCTA = () => {
 
         {/* Right Form */}
         <div id="catalogue" className="cta-right">
-          <h2 className="cta-title">Download Catalogue</h2>
+          <h2 className="cta-title">Download our catalogue</h2>
           <p className="cta-subtitle">
-            Fill details and get complete catalogue.
+            Get the full product catalogue as a PDF. Share your number and city so our team can help with pricing.
           </p>
 
           <form onSubmit={handleSubmit} className="cta-form">
-
             <div className="form-grid">
-
-              <input
-                type="tel"
-                name="phone"
-                placeholder="Phone Number*"
-                value={formData.phone}
-                onChange={handleChange}
-                required
-                pattern="\d{10}"
-                title="Phone number must be 10 digits"
-                aria-label="Enter your phone number"
-              />
-
-              <input
-                type="text"
-                name="location"
-                placeholder="City / Location*"
-                value={formData.location}
-                onChange={handleChange}
-                required
-                aria-label="Enter your city or location"
-              />
-
+              <div className="ui-field">
+                <label className="ui-field__label" htmlFor="catalogue-phone">Mobile number<span className="ui-field__req" aria-hidden="true"> *</span></label>
+                <input
+                  id="catalogue-phone"
+                  type="tel"
+                  name="phone"
+                  inputMode="numeric"
+                  autoComplete="tel"
+                  placeholder="10-digit mobile number"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  required
+                  pattern="\d{10}"
+                  title="Enter a 10-digit mobile number"
+                />
+              </div>
+              <div className="ui-field">
+                <label className="ui-field__label" htmlFor="catalogue-city">City<span className="ui-field__req" aria-hidden="true"> *</span></label>
+                <input
+                  id="catalogue-city"
+                  type="text"
+                  name="location"
+                  autoComplete="address-level2"
+                  placeholder="e.g. Kota"
+                  value={formData.location}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
             </div>
-
-            {/* BUTTON FIXED HERE */}
-            <button
-              type="submit"
-              className="cta-btn"
-              aria-label="Download catalogue"
-            >
-              Download Now <ArrowRight />
+            <button type="submit" className="cta-btn">
+              Download catalogue (PDF) <ArrowRight aria-hidden="true" />
             </button>
-
           </form>
         </div>
 

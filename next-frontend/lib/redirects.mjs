@@ -3,7 +3,7 @@ export const CANONICAL_HOST = 'www.coachingpromo.in';
 const privateIndexPrefixes = [
   '/admin', '/api', '/account', '/cart', '/checkout', '/customize',
   '/favorites', '/forgot-password', '/login', '/profile', '/register',
-  '/resetpassword', '/search', '/blogs/post',
+  '/resetpassword', '/search', '/blogs/post', '/institute-dashboard', '/institutes/login',
 ];
 
 // Products permanently discontinued (confirmed by the business, Dec 2026).

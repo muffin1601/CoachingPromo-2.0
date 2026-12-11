@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { submitLead } from "../../../utils/submitLead";
 import { fabric } from "fabric";
 import jsPDF from "jspdf";
 import "../styles/ExportButtons.css";
@@ -113,16 +114,15 @@ const ExportButtons = ({ viewStates }) => {
         formData.append("message", message);
         formData.append("sizes", JSON.stringify(sizes || {}));
 
-        await fetch(`${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/send-email`, { method: "POST", body: formData });
+        // Save the lead first; the PDF email below is the sales notification.
 
-        await fetch("/api/crm", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-api-key": "",
-          },
-          body: JSON.stringify({ companyname, phone, message }),
-        });
+        const sizeSummary = Object.entries(sizes || {}).filter(([, qty]) => qty > 0).map(([size, qty]) => `${size}: ${qty}`).join(", ");
+
+        await submitLead({ companyname, phone, message: [message, sizeSummary && `Sizes: ${sizeSummary}`, "Design PDF downloaded by the customer."].filter(Boolean).join("\n"), productInterest: "Custom design", source: "Design customiser" }, { notify: false });
+
+        const emailResponse = await fetch(`${process.env.NEXT_PUBLIC_API_PATH || "/api"}/send-email`, { method: "POST", body: formData });
+
+        if (!emailResponse.ok) console.error("Design email failed:", emailResponse.status);
       }
 
       toast.success("PDF downloaded successfully!");

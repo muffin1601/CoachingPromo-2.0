@@ -6,12 +6,10 @@ import "../styles/FloatingButtons.css";
 
 /* ✅ Lazy-loaded modals */
 const EnquiryModal = lazy(() => import("./EnquiryModal"));
-const RegisterInstituteModal = lazy(() => import("./RegisterInstituteModal"));
 
 const FloatingButtons = () => {
   const [showScroll, setShowScroll] = useState(false);
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
-  const [isRegisterOpen, setIsRegisterOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setShowScroll(window.scrollY > 300);
@@ -54,13 +52,13 @@ const FloatingButtons = () => {
       
       {/* <div className="floatingRight">
         
-        <button
-          onClick={() => setIsRegisterOpen(true)}
+        <a
+          href="/institutes/register?ref=floating-button"
           className="floatingBtn registerBtn-1"
-          aria-label="Register Institute"
+          aria-label="Register your institute free"
         >
           <GraduationCap size={28} />
-        </button>
+        </a>
 
         
         <a
@@ -94,13 +92,6 @@ const FloatingButtons = () => {
             isOpen={isEnquiryOpen}
             onClose={() => setIsEnquiryOpen(false)}
             image="/assets/enquiry.webp"
-          />
-        )}
-
-        {isRegisterOpen && (
-          <RegisterInstituteModal
-            isOpen={isRegisterOpen}
-            onClose={() => setIsRegisterOpen(false)}
           />
         )}
       </Suspense>

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "../styles/ContactUs.css";
 import { ArrowRight, Clock3, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import axios from "axios";
+import { submitLead, leadErrorMessage } from "../utils/submitLead";
 import { toast } from "react-toastify";
 
 const emptyForm = {
@@ -26,15 +26,12 @@ const ContactUs = () => {
     setIsSubmitting(true);
 
     try {
-      await axios.post("/api/crm", formData, {
-        headers: { "Content-Type": "application/json", "x-api-key": "" },
-      });
-      await axios.post(`${process.env.NEXT_PUBLIC_API_PATH || "/api"}/send-email`, formData);
+      await submitLead({ ...formData, source: "Contact page" });
       toast.success("Thank you! Our team will be in touch with you shortly.");
       setFormData(emptyForm);
     } catch (error) {
       console.error("Submission failed:", error);
-      toast.error("Something went wrong. Please try again later.");
+      toast.error(leadErrorMessage(error));
     } finally {
       setIsSubmitting(false);
     }

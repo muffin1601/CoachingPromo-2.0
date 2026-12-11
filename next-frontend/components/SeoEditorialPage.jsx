@@ -34,7 +34,7 @@ export default function SeoEditorialPage({ page, path }) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs) }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(pageSchema) }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema(page.faqs)) }} />
-    <main className="seo-editorial">
+    <div className="seo-editorial">
       <header className="seo-editorial-hero">
         <nav aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>{page.title}</span></nav>
         <p className="seo-editorial-kicker">{page.eyebrow}</p>
@@ -61,6 +61,6 @@ export default function SeoEditorialPage({ page, path }) {
           <Link href="/categories/stationery">Stationery</Link>
         </aside>
       </div>
-    </main>
+    </div>
   </>;
 }

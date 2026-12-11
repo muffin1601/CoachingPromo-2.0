@@ -84,7 +84,7 @@ const UserDashboardBanner = () => {
               marginTop: "20px", display: "inline-flex", alignItems: "center", gap: "8px", 
               color: "var(--white)", textDecoration: "none", fontSize: "0.9rem", fontWeight: "bold" 
             }}>
-              Go to Cart <ArrowRight size={16} />
+              Go to quote list <ArrowRight size={16} />
             </Link>
           </div>
 

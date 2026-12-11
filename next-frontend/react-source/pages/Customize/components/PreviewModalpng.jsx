@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { submitLead } from "../../../utils/submitLead";
 import { fabric } from "fabric";
 import "../styles/PreviewModal.css";
 import { X, Download, Eye } from "lucide-react";
@@ -129,16 +130,14 @@ const PreviewModalPNG = ({ isOpen, onClose, viewStates }) => {
         formData.append("phone", phone);
         formData.append("message", message);
 
-        await fetch("/api/send-email", { method: "POST", body: formData });
+        // Save the lead first; the PDF email below is the sales notification.
 
-        await fetch("/api/crm", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-api-key": "",
-          },
-          body: JSON.stringify({ companyname, phone, message }),
-        });
+
+        await submitLead({ companyname, phone, message: [message, "Design PDF downloaded by the customer."].filter(Boolean).join("\n"), productInterest: "Custom design", source: "Design customiser" }, { notify: false });
+
+        const emailResponse = await fetch(`${process.env.NEXT_PUBLIC_API_PATH || "/api"}/send-email`, { method: "POST", body: formData });
+
+        if (!emailResponse.ok) console.error("Design email failed:", emailResponse.status);
       }
 
       toast.success("PDF downloaded successfully!");

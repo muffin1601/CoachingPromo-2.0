@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "@/lib/react-router";
+import ProductCard from "@/components/design/ProductCard";
 import { History } from "lucide-react";
 import "../styles/RecentlyViewedProducts.css";
 
@@ -28,66 +28,27 @@ const RecentlyViewedProducts = ({ currentProdSlug, onEnquiryClick }) => {
     return () => window.removeEventListener('storage', getRecentlyViewed);
   }, [currentProdSlug]);
 
-  const getImageUrl = (images) => {
-    const img = images?.[0]?.url || images?.[0];
-    if (!img) return "/placeholder.jpg";
-    if (img.startsWith("http")) return img;
-    const baseUrl = (process.env.NEXT_PUBLIC_API_BASE_URL || "") || "";
-    return img.startsWith("/uploads") ? `${baseUrl}${img}` : img;
-  };
-
   if (products.length === 0) return null;
 
   return (
-    <section className="recently-viewed-section">
-      <div className="recently-viewed-header">
-        <div className="rv-title-wrap">
-            <History className="rv-icon" size={24} />
-            <h2 className="recently-viewed-title">Recently Viewed</h2>
+    <section className="ds-section ds-section--line ds-recent" aria-labelledby="recently-viewed-title">
+      <div className="ds-container">
+        <div className="ds-section-head">
+          <div>
+            <p className="ds-eyebrow"><History size={15} aria-hidden="true" /> Recently viewed</p>
+            <h2 id="recently-viewed-title" className="ds-title">Pick up where you left off</h2>
+          </div>
         </div>
-        <p className="recently-viewed-subtitle">
-          Jump back into the products you've recently explored.
-        </p>
-      </div>
-
-      <div className="recently-viewed-grid">
-        {products.map((product) => {
-          const productUrl = `/${product.categorySlug}/${product.subSlug}/${product.slug}`;
-          return (
-            <article
-              key={product._id || product.id}
-              className="rv-product-card"
-            >
-              <Link to={productUrl} className="rv-product-link" aria-label={`View ${product.name}`}>
-                <div className="rv-product-image-wrap">
-                  <img
-                    src={getImageUrl(product.images)}
-                    alt={product.name}
-                    className="rv-product-image"
-                    loading="lazy"
-                    decoding="async"
-                    width={280}
-                    height={280}
-                  />
-                </div>
-                <div className="rv-product-content">
-                  <h3 className="rv-product-name">{product.name}</h3>
-                </div>
-              </Link>
-              <div className="rv-product-content rv-product-actions">
-                <div className="rv-product-footer">
-                  <button
-                    className="rv-product-quote-btn"
-                    type="button"
-                    onClick={() => onEnquiryClick?.()}
-                  >
-                    Get a Quote
-                  </button>
-                </div>
-              </div>
-            </article>
-          );
-        })}
+        <div className="ds-grid ds-grid--4">
+          {products.map((product) => (
+            <ProductCard
+              key={product._id || product.id || product.slug}
+              product={product}
+              href={`/${product.categorySlug}/${product.subSlug}/${product.slug}`}
+              onQuote={() => onEnquiryClick?.()}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

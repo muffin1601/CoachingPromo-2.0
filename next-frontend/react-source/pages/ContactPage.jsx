@@ -14,7 +14,7 @@ const ContactPage = () => {
         canonical={canonicalURL}
       />
       <Suspense fallback={<div className="contact-page-loading" role="status">Loading contact options…</div>}>
-        <main className="contact-page">
+        <div className="contact-page">
           <section className="contact-hero">
             <div className="contact-hero-copy">
               <p className="contact-eyebrow">Bulk merchandise enquiries</p>
@@ -41,7 +41,7 @@ const ContactPage = () => {
           </section>
 
           <ContactUs />
-        </main>
+        </div>
       </Suspense>
     </>
   );

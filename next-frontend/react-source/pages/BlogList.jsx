@@ -2,6 +2,7 @@ import React, { useState, lazy, Suspense } from "react";
 import { Link } from "@/lib/react-router";
 import PageMeta from "../components/PageMeta";
 import "../styles/Blog.css";
+import { useAuth } from "../context/AuthContext";
 import { ChevronRight } from "lucide-react";
 
 /*  Lazy-loaded components */
@@ -10,6 +11,8 @@ const ExitIntentPopup = lazy(() => import("../components/ExitIntentPopup"));
 
 const BlogList = ({ initialBlogs = [] }) => {
   const [blogs, setBlogs] = useState(initialBlogs);
+  const auth = useAuth();
+  const isAdmin = auth?.user?.role === "admin" || auth?.user?.isAdmin === true;
 
   // pagination
   const [currentPage, setCurrentPage] = useState(1);
@@ -46,9 +49,11 @@ const BlogList = ({ initialBlogs = [] }) => {
         {/* Header */}
         <div className="blg-list-header">
           <h2 className="blg-list-title">Latest Articles</h2>
-          <Link to="/blogs/post" className="blg-create-button">
-            + New Post
-          </Link>
+          {isAdmin && (
+            <Link to="/blogs/post" className="blg-create-button">
+              + New Post
+            </Link>
+          )}
         </div>
 
         {/* Blog grid */}

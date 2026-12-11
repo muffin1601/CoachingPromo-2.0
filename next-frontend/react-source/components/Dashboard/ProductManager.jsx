@@ -1,10 +1,12 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Plus, Edit, Trash2, Image as ImageIcon, Search, Layers } from "lucide-react";
-import axios from "axios";
+import axios from "./adminHttp";
 import AdminLayout from "../../components/Dashboard/AdminLayout";
 import Modal from "../../components/Dashboard/Modal";
 import FormInput from "../../components/Dashboard/FormInput";
 import "../../styles/admin/HeroManager.css";
+import { useConfirm, EmptyState } from "@/components/ui";
+import { AdminPanel, Pagination, SearchInput, SkeletonRows, Thumb, notify, errorMessage } from "@/components/ui/admin";
 
 const emptyForm = {
   name: "",
@@ -37,7 +39,10 @@ const ProductManager = () => {
   const [items, setItems] = useState([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-  const [limit] = useState(5);
+  const [limit] = useState(12);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [confirm, confirmDialog] = useConfirm();
   const [search, setSearch] = useState("");
 
   const [categories, setCategories] = useState([]);
@@ -55,12 +60,20 @@ const ProductManager = () => {
 
   // Fetch list
   const fetchProducts = async (p = 1, q = "") => {
-    const res = await axios.get(`${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/products/all`, {
-      params: { page: p, limit, search: q }
-    });
-    setItems(res.data.items);
-    setPage(res.data.page);
-    setTotalPages(res.data.totalPages);
+    setLoading(true);
+    setLoadError("");
+    try {
+      const res = await axios.get(`${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/products/all`, {
+        params: { page: p, limit, search: q }
+      });
+      setItems(res.data.items || []);
+      setPage(res.data.page || 1);
+      setTotalPages(res.data.totalPages || 1);
+    } catch (err) {
+      setLoadError(errorMessage(err));
+    } finally {
+      setLoading(false);
+    }
   };
 
   const fetchCategories = async () => {
@@ -96,7 +109,7 @@ const ProductManager = () => {
   const handleSave = async () => {
     // Quick validation
     if (!form.name || !form.slug || !form.price || !form.category) {
-      alert("Name, slug, price, and category are required.");
+      notify.error("Name, slug, price, and category are required.");
       return;
     }
 
@@ -115,16 +128,16 @@ const ProductManager = () => {
     try {
       if (editId) {
         await axios.put(`${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/products/update/${editId}`, payload);
-        alert("Product updated ✅");
+        notify.success("Product updated");
       } else {
         await axios.post(`${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/products/create`, payload);
-        alert("Product created ✅");
+        notify.success("Product created");
       }
       setIsModalOpen(false);
       fetchProducts(page, search);
     } catch (err) {
       console.error(err);
-      alert("Save failed ❌");
+      notify.error("Save failed");
     }
   };
 
@@ -167,15 +180,15 @@ const ProductManager = () => {
     setIsModalOpen(true);
   };
 
-  const handleDelete = async (id) => {
-    if (!confirm("Delete this product?")) return;
+  const handleDelete = async (product) => {
+    const ok = await confirm({ title: "Delete this product?", message: `“${product.name}” will be removed from the catalogue and its page will stop working. This cannot be undone.`, confirmLabel: "Delete product" });
+    if (!ok) return;
     try {
-      await axios.delete(`${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/products/delete/${id}`);
-      alert("Product deleted ✅");
-      fetchProducts(page, search);
+      await axios.delete(`${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/products/delete/${product._id}`);
+      notify.success("Product deleted");
+      fetchProducts(items.length === 1 && page > 1 ? page - 1 : page, search);
     } catch (err) {
-      console.error(err);
-      alert("Delete failed ❌");
+      notify.error(`Delete failed: ${errorMessage(err)}`);
     }
   };
 
@@ -200,10 +213,10 @@ const ProductManager = () => {
         urls.push({ url, altText: "", type });
       }
       setForm((prev) => ({ ...prev, images: [...prev.images, ...urls] }));
-      alert("Primary images uploaded ✅");
+      notify.success("Primary images uploaded");
     } catch (err) {
       console.error(err);
-      alert("Upload failed ❌");
+      notify.error("Upload failed");
     }
   };
 
@@ -218,10 +231,10 @@ const ProductManager = () => {
         urls.push({ url, altText: "", type });
       }
       setForm((prev) => ({ ...prev, subImages: [...prev.subImages, ...urls] }));
-      alert("Sub images uploaded ✅");
+      notify.success("Sub images uploaded");
     } catch (err) {
       console.error(err);
-      alert("Upload failed ❌");
+      notify.error("Upload failed");
     }
   };
 
@@ -275,111 +288,54 @@ const ProductManager = () => {
 
   return (
     <AdminLayout>
-      <div className="hm-wrapper">
-        <div className="hm-header">
-          <h3 className="hm-title"><Layers size={18} /> Product Manager</h3>
-
-          <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-            <form onSubmit={handleSearch} style={{ display: "flex", gap: 8 }}>
-              <input
-                placeholder="Search name/slug/sku/tags"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="hm-select"
-                style={{ width: 260 }}
-              />
-              <button className="hm-add-btn" type="submit"><Search size={16}/> Search</button>
-            </form>
-
-            <button className="hm-add-btn" onClick={openAdd}>
-              <Plus size={16}/> Add Product
-            </button>
-          </div>
+      <AdminPanel
+        title="All products"
+        description="Search, edit and publish catalogue products."
+        actions={<button type="button" className="ui-btn ui-btn--primary" onClick={openAdd}><Plus aria-hidden="true" /> Add product</button>}
+      >
+        <form className="ui-toolbar" role="search" onSubmit={handleSearch}>
+          <SearchInput value={search} onChange={setSearch} placeholder="Search by name, slug, SKU or tag" label="Search products" />
+          <button type="submit" className="ui-btn ui-btn--secondary"><Search aria-hidden="true" /> Search</button>
+          <span className="ui-toolbar__spacer" />
+          {!loading && <span className="ui-count">Page {page} of {totalPages || 1}</span>}
+        </form>
+        <div className="ui-table-wrap">
+          <table className="ui-table">
+            <thead><tr><th scope="col">Product</th><th scope="col">Category</th><th scope="col" className="is-num">Price</th><th scope="col">Status</th><th scope="col" className="is-actions"><span className="ds-sr-only">Actions</span></th></tr></thead>
+            <tbody>
+              {loading ? <SkeletonRows columns={5} /> : loadError ? (
+                <tr><td colSpan={5}><EmptyState compact icon={Layers} title="Products could not be loaded" action={<button type="button" className="ui-btn ui-btn--secondary" onClick={() => fetchProducts(page, search)}>Try again</button>}>{loadError}</EmptyState></td></tr>
+              ) : items.length === 0 ? (
+                <tr><td colSpan={5}><EmptyState compact icon={Search} title={search ? `No products match “${search}”` : "No products yet"} action={search ? <button type="button" className="ui-btn ui-btn--secondary" onClick={() => { setSearch(""); fetchProducts(1, ""); }}>Clear search</button> : <button type="button" className="ui-btn ui-btn--primary" onClick={openAdd}><Plus aria-hidden="true" /> Add product</button>} /></td></tr>
+              ) : items.map((p) => (
+                <tr key={p._id}>
+                  <td>
+                    <div className="ui-table__main">
+                      <Thumb src={p.images?.[0]?.url} />
+                      <div><span className="ui-table__title">{p.name}</span><span className="ui-table__sub">SKU {p.sku || "not set"}</span></div>
+                    </div>
+                  </td>
+                  <td><span className="ui-table__title" style={{ fontWeight: 500 }}>{p.category?.name || "—"}</span>{p.subcategory?.name && <span className="ui-table__sub">{p.subcategory.name}</span>}</td>
+                  <td className="is-num"><span className="adm-price">{p.salePrice ? <>₹{p.salePrice}<s>₹{p.price}</s></> : `₹${p.price}`}</span></td>
+                  <td>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                      <span className={`ui-status ${p.isActive === false ? "" : "ui-status--success"}`}>{p.isActive === false ? "Hidden" : "Active"}</span>
+                      {p.isFeatured && <span className="ui-status ui-status--info">Featured</span>}
+                      {p.isOfferProduct && <span className="ui-status ui-status--warning">Offer</span>}
+                    </div>
+                  </td>
+                  <td className="is-actions"><div>
+                    <button type="button" className="ui-btn ui-btn--secondary ui-btn--sm" onClick={() => handleEdit(p)}><Edit aria-hidden="true" /> Edit</button>
+                    <button type="button" className="ui-icon-btn ui-icon-btn--danger" onClick={() => handleDelete(p)} aria-label={`Delete ${p.name}`}><Trash2 aria-hidden="true" /></button>
+                  </div></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-
-        <p className="hm-description">Manage products, media, attributes, and SEO.</p>
-
-        {/* List */}
-        <ul className="hm-slide-list">
-          {items.length === 0 ? (
-            <li className="hm-empty">No products found.</li>
-          ) : items.map((p) => (
-            <li className="hm-slide-item" key={p._id}>
-              <div className="hm-slide-info">
-                <strong className="hm-slide-title">{p.name}</strong>
-                <div className="hm-slide-type">₹{p.price}{p.salePrice ? ` (Sale: ₹${p.salePrice})` : ""}</div>
-                <div className="hm-slide-sub">
-                  {p.category?.name} {p.subcategory ? `› ${p.subcategory?.name}` : ""} • SKU: {p.sku || "N/A"}
-                </div>
-              </div>
-
-              <div className="hm-slide-actions">
-                <button className="hm-edit-btn" onClick={() => handleEdit(p)}>
-                  <Edit size={16}/> Edit
-                </button>
-                <button className="hm-delete-btn" onClick={() => handleDelete(p._id)}>
-                  <Trash2 size={16}/> Delete
-                </button>
-              </div>
-            </li>
-          ))}
-        </ul>
-
-        {/* Pagination */}
-        {totalPages > 1 && (
-          <div className="pagination-container">
-
-            {/* Prev */}
-            <button className="pg-btn" onClick={() => goTo(page - 1)} disabled={page === 1}>
-              ◀ Prev
-            </button>
-
-            {/* Page Numbers with Ellipsis */}
-            {(() => {
-              const btns = [];
-              const total = totalPages;
-
-              const addBtn = (p) =>
-                btns.push(
-                  <button
-                    key={p}
-                    className={`pg-number ${page === p ? "active" : ""}`}
-                    onClick={() => goTo(p)}
-                  >
-                    {p}
-                  </button>
-                );
-
-              // Always show 1
-              if (page > 3) {
-                addBtn(1);
-                btns.push(<span key="dots-left" className="pg-dots">...</span>);
-              }
-
-              // Middle range (visible pages)
-              const start = Math.max(1, page - 1);
-              const end = Math.min(total, page + 1);
-
-              for (let p = start; p <= end; p++) {
-                addBtn(p);
-              }
-
-              // Always show last
-              if (page < total - 2) {
-                btns.push(<span key="dots-right" className="pg-dots">...</span>);
-                addBtn(total);
-              }
-
-              return btns;
-            })()}
-
-            {/* Next */}
-            <button className="pg-btn" onClick={() => goTo(page + 1)} disabled={page === totalPages}>
-              Next ▶
-            </button>
-          </div>
-        )}
-      </div>
+        <Pagination page={page} totalPages={totalPages} onPage={goTo} />
+      </AdminPanel>
+      {confirmDialog}
 
       {/* Editor Modal */}
       <Modal

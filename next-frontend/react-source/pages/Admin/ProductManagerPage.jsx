@@ -25,18 +25,4 @@ const ProductManagerPage = () => {
 };
 
 export default ProductManagerPage;
-
-const css =  `
-.dashboard-2 {
- 
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  flex-grow: 1;
-   background: linear-gradient(135deg, #f4f7fb 0%, #e6edf5 100%);
-}
-   ;`
-const style = document.createElement('style');
-style.appendChild(document.createTextNode(css));
-document.head.appendChild(style);
-  
+// Styles live in styles/admin.css (static, scoped to the admin layout).

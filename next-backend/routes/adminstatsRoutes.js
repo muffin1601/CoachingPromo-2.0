@@ -1,5 +1,6 @@
 const express = require("express");
 const router = express.Router();
+const { protect, admin } = require("../middleware/authMiddleware");
 
 const Product = require("../models/product");
 const Category = require("../models/category");
@@ -8,7 +9,7 @@ const Slide = require("../models/banner"); // your Slide model
 const Visitor = require("../models/Visitor");
 
 //  GET all admin stats
-router.get("/stats", async (req, res) => {
+router.get("/stats", protect, admin, async (req, res) => {
   try {
     const totalProducts = await Product.countDocuments();
     const totalCategories = await Category.countDocuments();

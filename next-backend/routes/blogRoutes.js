@@ -1,6 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const router = express.Router();
+const { protect, admin } = require("../middleware/authMiddleware");
 const Blog = require('../models/blog');
 const multer = require('multer');
 const Comment = require('../models/comment');
@@ -18,7 +19,7 @@ const storage = multer.diskStorage({
 const upload = multer({ storage });
 
 // Route to post blog with file upload
-router.post('/post-blogs', upload.single('media'), async (req, res) => {
+router.post('/post-blogs', protect, admin, upload.single('media'), async (req, res) => {
   try {
     const { title, content, author, excerpt, seoTitle, metaDescription, imageAlt, status, category, tags } = req.body;
     const media = req.file ? req.file.filename : ''; 
@@ -53,7 +54,7 @@ router.get("/home/fetch", async (req, res) => {
   }
 });
 
-router.post("/", async (req, res) => {
+router.post("/", protect, admin, async (req, res) => {
   try {
     const blog = new Blog(req.body);
     const saved = await blog.save();
@@ -94,7 +95,7 @@ router.post("/:id/comments", async (req, res) => {
 });
 
 // ➤ UPDATE BLOG
-router.put("/:id", upload.single('media'), async (req, res) => {
+router.put("/:id", protect, admin, upload.single('media'), async (req, res) => {
   try {
     const { title, content, author, excerpt, seoTitle, metaDescription, imageAlt, status, category, tags } = req.body;
     const updateData = { title, content, author, excerpt, seoTitle, metaDescription, imageAlt, status, category, tags };
@@ -114,7 +115,7 @@ router.put("/:id", upload.single('media'), async (req, res) => {
 });
 
 // ➤ DELETE BLOG
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", protect, admin, async (req, res) => {
   try {
     await Blog.findByIdAndDelete(req.params.id);
     res.json({ message: "Blog deleted successfully" });

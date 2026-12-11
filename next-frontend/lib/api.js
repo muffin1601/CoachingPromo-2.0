@@ -44,3 +44,40 @@ export async function getBlog(slug) { return get(`/api/blogs/${encodePathSegment
 export const productHref = (product) => product?.category?.slug && product?.subcategory?.slug
   ? `/${encodePathSegment(product.category.slug)}/${encodePathSegment(product.subcategory.slug)}/${encodePathSegment(product.slug)}`
   : `/product/${encodePathSegment(product?.slug)}`;
+
+// Homepage catalogue: real products flagged `isFeatured` in the admin panel, one
+// per product line so the grid stays varied, plus the current offer products.
+// Only the fields the cards render are sent to the client.
+const HOME_LINES = ['polo-t-shirts', 'hoodies-jackets', 'institute-backpacks', 'diary-set', 'water-bottle', 'trophy', 'notebook', 'lanyard-and-id-card'];
+const cardFields = (product) => ({
+  _id: product._id,
+  name: product.name,
+  slug: product.slug,
+  image: product.images?.find(item => item.type !== 'video')?.url || null,
+  imageAlt: product.images?.[0]?.altText || product.name,
+  colors: product.attributes?.color?.length || 0,
+  category: product.category ? { name: product.category.name, slug: product.category.slug } : null,
+  subcategory: product.subcategory ? { name: product.subcategory.name, slug: product.subcategory.slug } : null,
+});
+export async function getHomeCatalogue() {
+  const [all, offers] = await Promise.all([
+    get('/api/products/all?limit=400').catch(() => null),
+    get('/api/products/discounted').catch(() => null),
+  ]);
+  const usable = (all?.items || []).filter(item => item.isActive !== false && item.category?.slug && item.subcategory?.slug && item.images?.length);
+  const featuredPool = usable.filter(item => item.isFeatured);
+  const featured = [];
+  for (const line of HOME_LINES) {
+    const match = featuredPool.find(item => item.subcategory.slug === line);
+    if (match) featured.push(match);
+  }
+  for (const item of featuredPool) {
+    if (featured.length >= 8) break;
+    if (!featured.some(chosen => chosen.subcategory.slug === item.subcategory.slug)) featured.push(item);
+  }
+  return {
+    featured: featured.slice(0, 8).map(cardFields),
+    offers: (offers?.products || []).filter(item => item?.category?.slug && item?.subcategory?.slug).slice(0, 4).map(cardFields),
+    productCount: all?.total || 0,
+  };
+}

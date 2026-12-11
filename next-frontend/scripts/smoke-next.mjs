@@ -19,11 +19,11 @@ for (const path of ['/', '/about', '/contact', '/login', '/register', '/cart', '
       assert.equal(response.status, 200, `Stylesheet unavailable: ${href}`);
       return response.text();
     }))).join('\n');
-    assert(css.includes('.cp-store.cp-square.cp-square'), 'Square-corner override stylesheet missing');
-    assert(css.includes('--cp-gutter:'), 'Responsive spacing tokens missing');
-    assert(css.includes('--cp-radius:3px'), 'Site-wide 3px radius token missing');
-    assert(css.includes('DM Sans'), 'Shared DM Sans typography missing');
-    for (const designClass of ['cp-header', 'cp-hero', 'cp-collections', 'cp-solutions']) {
+    assert(css.includes('.cp-store.cp-square.cp-square'), 'Scoped storefront stylesheet missing');
+    assert(css.includes('--ds-gutter:'), 'Responsive spacing tokens missing');
+    assert(css.includes('--ds-r-md:10px'), 'Design-system radius tokens missing');
+    assert(css.includes('Plus Jakarta Sans'), 'Design-system heading typography missing');
+    for (const designClass of ['cp-header', 'ds-hero', 'ds-cat-grid', 'ds-need']) {
       assert(html.includes(designClass), `Next redesign missing: ${designClass}`);
     }
     assert(html.includes('Start with what you need to make.'), 'Original homepage copy missing');
@@ -32,7 +32,8 @@ for (const path of ['/', '/about', '/contact', '/login', '/register', '/cart', '
 }
 for (const [path, target] of [['/blog', '/blogs'], ['/account', '/profile']]) {
   const response = await request(path, 308);
-  assert.equal(response.headers.get('location'), target);
+  // Next may emit an absolute Location; the redirect target path is what matters.
+  assert.equal(new URL(response.headers.get('location'), base).pathname, target);
 }
 for (const path of ['/logo.webp', '/polo/front.svg', '/robots.txt']) await request(path);
 const categories = await (await request('/api/categories/all')).json();

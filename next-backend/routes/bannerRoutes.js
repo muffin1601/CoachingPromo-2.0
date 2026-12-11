@@ -1,6 +1,7 @@
 const express = require('express');
 const Slide = require('../models/banner');
 const router = express.Router();
+const { protect, admin } = require("../middleware/authMiddleware");
 
 const multer = require("multer");
 const fs = require("fs/promises");
@@ -15,7 +16,7 @@ try {
 const upload = multer({ storage: multer.memoryStorage() });
 
 //  Upload route
-router.post("/upload", upload.single("file"), async (req, res) => {
+router.post("/upload", protect, admin, upload.single("file"), async (req, res) => {
   if (!req.file) {
     return res.status(400).json({ message: "No file uploaded" });
   }
@@ -76,7 +77,7 @@ router.get("/get-all", async (req, res) => {
 });
 
 //  Add new slide
-router.post("/post-all", async (req, res) => {
+router.post("/post-all", protect, admin, async (req, res) => {
   try {
     const lastSlide = await Slide.findOne().sort({ id: -1 });
     const nextId = lastSlide ? lastSlide.id + 1 : 1;
@@ -97,7 +98,7 @@ router.post("/post-all", async (req, res) => {
 });
 
 //  Update a slide
-router.put("/update/:id", async (req, res) => {
+router.put("/update/:id", protect, admin, async (req, res) => {
   try {
     const slide = await Slide.findOne({ id: req.params.id });
     if (!slide) return res.status(404).json({ message: "Slide not found" });
@@ -115,7 +116,7 @@ router.put("/update/:id", async (req, res) => {
 });
 
 //  Delete a slide
-router.delete("/delete/:id", async (req, res) => {
+router.delete("/delete/:id", protect, admin, async (req, res) => {
   try {
     const slide = await Slide.findOneAndDelete({ id: req.params.id });
     if (!slide) return res.status(404).json({ message: "Slide not found" });

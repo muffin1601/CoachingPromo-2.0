@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import axios from "axios";
+import { submitLead, leadErrorMessage } from "../utils/submitLead";
 import { X, User, Mail, Phone, Loader2, Send } from "lucide-react";
 
 const LeadFormModal = ({ isOpen, onClose, onSuccess }) => {
@@ -24,28 +24,13 @@ const LeadFormModal = ({ isOpen, onClose, onSuccess }) => {
     setError("");
 
     try {
-      // 1. Send to CRM (Matching EnquiryModal logic)
-      await axios.post("/api/crm", formData, {
-        headers: {
-          "Content-Type": "application/json",
-          "x-api-key": "",
-        },
-      });
-
-      // 2. Send Email via our backend (Matching EnquiryModal logic)
-      await axios.post(`${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/send-email`, formData);
-
-      // 3. Save to our database for tracking
-      await axios.post(`${(process.env.NEXT_PUBLIC_API_BASE_URL || "") || ""}/api/leads`, {
-        ...formData,
-        mobile: formData.phone, // Map phone back to mobile for our DB
-        productInterest: "Special Offer Banner"
-      });
+      // Saved to our database first, then the CRM is notified (see submitLead).
+      await submitLead({ ...formData, productInterest: "Special Offer Banner", source: "Offer popup" });
 
       onSuccess();
     } catch (err) {
       console.error("Enquiry Error:", err);
-      setError("Something went wrong. Please try again.");
+      setError(leadErrorMessage(err));
     } finally {
       setLoading(false);
     }

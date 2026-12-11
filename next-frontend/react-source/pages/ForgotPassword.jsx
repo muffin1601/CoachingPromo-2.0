@@ -1,72 +1,52 @@
 import React, { useState } from "react";
-import { X, Mail, Loader2 } from "lucide-react";
-import { useNavigate } from "@/lib/react-router";
+import { Link } from "@/lib/react-router";
 import axios from "axios";
-import "../styles/Login.css";
+import { Alert, AuthShell, Field, SubmitButton } from "@/components/ui";
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("");
+  const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
-  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
-    setMessage("");
     setLoading(true);
 
     try {
       await axios.post(
-        `${(process.env.NEXT_PUBLIC_API_BASE_URL || "") || ""}/api/users/forgotpassword`,
-        { email }
+        `${process.env.NEXT_PUBLIC_API_BASE_URL || ""}/api/users/forgotpassword`,
+        { email: email.trim() }
       );
-      setMessage("Check your email for the reset link.");
+      setSent(true);
     } catch (err) {
-      setError(err.response?.data?.message || "Something went wrong");
+      setError(err.response?.data?.message || "We could not send the reset link. Please try again.");
     }
     setLoading(false);
   };
 
   return (
-    <div className="login-wrapper">
-      <div className="login-card">
-        <button className="login-close" onClick={() => navigate("/login")}>
-          <X />
-        </button>
-
-        <h2 className="login-title">Forgot Password</h2>
-        <p className="login-subtitle">Enter your email to receive a reset link</p>
-
-        <form onSubmit={handleSubmit}>
-          <div className="input-group">
-            <Mail className="input-icon" />
-            <input
-              type="email"
-              value={email}
-              required
-              placeholder="Email"
-              onChange={(e) => setEmail(e.target.value)}
-              disabled={loading}
-            />
-          </div>
-
-          {error && <p className="error">{error}</p>}
-          {message && <p className="success-message" style={{ color: "green", textAlign: "center", marginBottom: "15px" }}>{message}</p>}
-
-          <button className="login-button" disabled={loading}>
-            {loading ? (
-              <span className="loader-container">
-                <Loader2 className="spinner" /> Sending...
-              </span>
-            ) : (
-              "Send Reset Link"
-            )}
-          </button>
+    <AuthShell
+      eyebrow="Customer account"
+      title="Reset your password"
+      subtitle="Enter the email you signed up with and we will send you a link to choose a new password."
+      footer={<p>Remembered it? <Link to="/login">Back to sign in</Link></p>}
+    >
+      {sent ? (
+        <Alert tone="success" title="Check your inbox">
+          If an account exists for {email.trim()}, a reset link is on its way. The link expires after a short time, so use it soon.
+        </Alert>
+      ) : (
+        <form className="ui-form" onSubmit={handleSubmit}>
+          {error && <Alert tone="error">{error}</Alert>}
+          <Field label="Email address" required>
+            {(props) => <input {...props} className="ui-input" type="email" autoComplete="email" inputMode="email" value={email} required onChange={(e) => setEmail(e.target.value)} disabled={loading} />}
+          </Field>
+          <SubmitButton busy={loading} busyLabel="Sending…">Send reset link</SubmitButton>
         </form>
-      </div>
-    </div>
+      )}
+    </AuthShell>
   );
 };
 

@@ -39,10 +39,10 @@ const HomeFAQ = () => {
 
   return (
     <section className="homefaq-wrapper">
-      <h2 className="homefaq-title">Frequently Asked Questions</h2>
+      <div className="homefaq-head"><p className="ds-eyebrow">FAQ</p><h2 className="homefaq-title">Frequently Asked Questions</h2>
       <p className="homefaq-subtitle">
         Answers for Coaching institutes, schools & colleges looking for custom merchandise and branding solutions.
-      </p>
+      </p></div>
 
       <div className="faq-list">
         {faqs.map((item, index) => (

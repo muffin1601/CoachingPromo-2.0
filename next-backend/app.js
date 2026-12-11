@@ -3,7 +3,7 @@ const fs = require('node:fs');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 // Existing upload handlers resolve paths from cwd. Anchor them to this app.
 process.chdir(__dirname);
-for (const dir of ['products', 'blogs', 'categories', 'subcategories', 'slides']) {
+for (const dir of ['products', 'blogs', 'categories', 'subcategories', 'slides', 'institutes']) {
   fs.mkdirSync(path.join(__dirname, 'uploads', dir), { recursive: true });
 }
 const express = require('express');
@@ -13,7 +13,9 @@ const app = express();
 app.disable('x-powered-by');
 const allowedOrigins = new Set((process.env.CORS_ORIGINS || process.env.FRONTEND_URL || 'http://localhost:3000').split(',').map(value => value.trim()));
 app.use(cors({ origin(origin, callback) { callback(null, !origin || allowedOrigins.has(origin)); } }));
-app.use(express.json({ limit: '50mb' }));
+// Payment webhooks are verified against the exact bytes received, so keep the
+// raw body for that path only.
+app.use(express.json({ limit: '50mb', verify(req, res, buffer) { if (req.originalUrl.startsWith('/api/network/payments/')) req.rawBody = buffer; } }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
 app.get(['/health', '/api/health'], (req, res) => res.json({ service: 'coachingpromo-next-backend', status: 'ok' }));
 app.get('/ready', (req, res) => {
@@ -25,11 +27,13 @@ const routes = [
   ['/api/blogs', 'blogRoutes'], ['/api/visitors', 'visitor'], ['/api/users', 'userRoutes'],
   ['/api/orders', 'orderRoutes'], ['/api/payment', 'paymentRoutes'], ['/api/leads', 'leadRoutes'],
   ['/api/categories', 'categoryRoutes'], ['/api/subcategories', 'subcategoryRoutes'],
-  ['/api/products', 'productRoutes'], ['/api', 'emailRoutes'], ['/api', 'adminRoutes'],
+  ['/api/products', 'productRoutes'], ['/api', 'emailRoutes'],
   ['/api/slides', 'bannerRoutes'], ['/api/products-search', 'searchRoutes'],
   ['/api', 'instituteRoutes'], ['/api/admin', 'adminstatsRoutes'], ['/', 'sitemap'],
 ];
 for (const [prefix, module] of routes) app.use(prefix, require(`./routes/${module}`));
+// CoachingPromo Institute Network (registration, partner pages, wallet, ads).
+app.use('/api/network', require('./network'));
 // Next owns HTML rendering and public page routes. This service returns JSON errors.
 app.use((req, res) => res.status(404).json({ message: 'API endpoint not found' }));
 app.use((error, req, res, next) => {

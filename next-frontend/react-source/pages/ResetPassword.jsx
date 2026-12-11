@@ -1,109 +1,68 @@
 import React, { useState } from "react";
-import { X, Lock, Loader2, Eye, EyeOff } from "lucide-react";
-import { useNavigate, useParams } from "@/lib/react-router";
+import { Link, useNavigate, useParams } from "@/lib/react-router";
 import axios from "axios";
-import "../styles/Login.css";
+import { Alert, AuthShell, Field, PasswordInput, SubmitButton } from "@/components/ui";
+
+const MIN_PASSWORD = 8;
 
 const ResetPassword = () => {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+  const [checked, setChecked] = useState(false);
 
   const { token } = useParams();
   const navigate = useNavigate();
+  const lengthError = checked && password.length < MIN_PASSWORD ? `Use at least ${MIN_PASSWORD} characters.` : "";
+  const matchError = checked && confirmPassword && password !== confirmPassword ? "The passwords do not match." : "";
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setChecked(true);
     setError("");
-
-    if (password !== confirmPassword) {
-      setError("Passwords do not match");
-      return;
-    }
+    if (password.length < MIN_PASSWORD || password !== confirmPassword) return;
 
     setLoading(true);
-
     try {
       await axios.post(
-        `${(process.env.NEXT_PUBLIC_API_BASE_URL || "") || ""}/api/users/resetpassword/${token}`,
+        `${process.env.NEXT_PUBLIC_API_BASE_URL || ""}/api/users/resetpassword/${token}`,
         { password }
       );
       setSuccess(true);
-      setTimeout(() => {
-        navigate("/login");
-      }, 3000);
+      setTimeout(() => navigate("/login"), 3000);
     } catch (err) {
-      setError(err.response?.data?.message || "Something went wrong");
+      const message = err.response?.data?.message;
+      setError(message === "Invalid token" ? "This reset link is invalid or has expired. Request a new one." : message || "We could not reset your password. Please try again.");
     }
     setLoading(false);
   };
 
   return (
-    <div className="login-wrapper">
-      <div className="login-card">
-        <button className="login-close" onClick={() => navigate("/login")}>
-          <X />
-        </button>
-
-        <h2 className="login-title">Reset Password</h2>
-        <p className="login-subtitle">Enter your new password</p>
-
-        {success ? (
-          <div className="success-message" style={{ color: "green", textAlign: "center" }}>
-            Password reset successfully! Redirecting to login...
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit}>
-            <div className="input-group password-group">
-              <Lock className="input-icon" />
-              <input
-                type={showPassword ? "text" : "password"}
-                value={password}
-                required
-                placeholder="New Password"
-                onChange={(e) => setPassword(e.target.value)}
-                disabled={loading}
-              />
-              <button
-                type="button"
-                className="toggle-password-btn"
-                onClick={() => setShowPassword(!showPassword)}
-                tabIndex={-1}
-              >
-                {showPassword ? <EyeOff className="toggle-icon" /> : <Eye className="toggle-icon" />}
-              </button>
-            </div>
-
-            <div className="input-group">
-              <Lock className="input-icon" />
-              <input
-                type="password"
-                value={confirmPassword}
-                required
-                placeholder="Confirm New Password"
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                disabled={loading}
-              />
-            </div>
-
-            {error && <p className="error">{error}</p>}
-
-            <button className="login-button" disabled={loading}>
-              {loading ? (
-                <span className="loader-container">
-                  <Loader2 className="spinner" /> Resetting...
-                </span>
-              ) : (
-                "Reset Password"
-              )}
-            </button>
-          </form>
-        )}
-      </div>
-    </div>
+    <AuthShell
+      eyebrow="Customer account"
+      title="Choose a new password"
+      subtitle="Your new password replaces the old one straight away."
+      footer={<p><Link to="/forgot-password">Request a new link</Link> · <Link to="/login">Back to sign in</Link></p>}
+    >
+      {success ? (
+        <Alert tone="success" title="Password updated">
+          Taking you to the sign-in page… <Link to="/login">Sign in now</Link>
+        </Alert>
+      ) : (
+        <form className="ui-form" onSubmit={handleSubmit}>
+          {error && <Alert tone="error">{error}</Alert>}
+          <Field label="New password" required hint={`At least ${MIN_PASSWORD} characters.`} error={lengthError}>
+            {(props) => <PasswordInput {...props} autoComplete="new-password" value={password} required minLength={MIN_PASSWORD} onChange={(e) => setPassword(e.target.value)} disabled={loading} />}
+          </Field>
+          <Field label="Confirm new password" required error={matchError}>
+            {(props) => <PasswordInput {...props} autoComplete="new-password" value={confirmPassword} required onChange={(e) => setConfirmPassword(e.target.value)} disabled={loading} />}
+          </Field>
+          <SubmitButton busy={loading} busyLabel="Saving…">Update password</SubmitButton>
+        </form>
+      )}
+    </AuthShell>
   );
 };
 

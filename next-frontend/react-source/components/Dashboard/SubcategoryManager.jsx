@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { Plus, Edit, Trash2, Image as ImageIcon } from "lucide-react";
-import axios from "axios";
+import { AdminPanel, Pagination, SearchInput, SkeletonRows, Thumb, notify, errorMessage } from "@/components/ui/admin";
+import { EmptyState, useConfirm } from "@/components/ui";
+import { Plus, Edit, Trash2, ExternalLink, Layers } from "lucide-react";
+import axios from "./adminHttp";
 import Modal from "../../components/Dashboard/Modal";
 import FormInput from "../../components/Dashboard/FormInput";
 import AdminLayout from "../../components/Dashboard/AdminLayout";
@@ -29,13 +31,22 @@ const SubcategoryManager = () => {
 
   //  Pagination State
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 5;
+  const itemsPerPage = 12;
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [query, setQuery] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("");
+  const [confirm, confirmDialog] = useConfirm();
+  const needle = query.trim().toLowerCase();
+  const filtered = subcategories.filter((sub) =>
+    (!categoryFilter || sub.category?._id === categoryFilter) &&
+    (!needle || `${sub.name} ${sub.slug}`.toLowerCase().includes(needle)));
 
   //  Pagination calculations
   const indexOfLast = currentPage * itemsPerPage;
   const indexOfFirst = indexOfLast - itemsPerPage;
-  const currentSubs = subcategories.slice(indexOfFirst, indexOfLast);
-  const totalPages = Math.ceil(subcategories.length / itemsPerPage);
+  const currentSubs = filtered.slice(indexOfFirst, indexOfLast);
+  const totalPages = Math.ceil(filtered.length / itemsPerPage);
 
   const goToPage = (page) => {
     if (page < 1 || page > totalPages) return;
@@ -44,11 +55,15 @@ const SubcategoryManager = () => {
 
   //  Fetch subcategories
   const fetchSubcategories = async () => {
+    setLoading(true);
+    setLoadError("");
     try {
       const res = await axios.get(`${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/subcategories/all`);
-      setSubcategories(res.data);
+      setSubcategories(Array.isArray(res.data) ? res.data : []);
     } catch (err) {
-      console.error("Error fetching subcategories:", err);
+      setLoadError(errorMessage(err));
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -85,17 +100,17 @@ const SubcategoryManager = () => {
   //  Save Subcategory
   const handleSave = async () => {
     if (!form.name || !form.slug || !form.category) {
-      alert("Name, slug and category are required ❗");
+      notify.error("Name, slug and category are required");
       return;
     }
 
     try {
       if (editId) {
         await axios.put(`${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/subcategories/update/${editId}`, form);
-        alert("Subcategory updated successfully ✅");
+        notify.success("Subcategory updated");
       } else {
         await axios.post(`${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/subcategories/create`, form);
-        alert("Subcategory added successfully ✅");
+        notify.success("Subcategory added");
       }
 
       fetchSubcategories();
@@ -103,7 +118,7 @@ const SubcategoryManager = () => {
 
     } catch (err) {
       console.error("Error saving subcategory:", err);
-      alert("Failed to save ❌");
+      notify.error("Failed to save");
     }
   };
 
@@ -127,16 +142,17 @@ const SubcategoryManager = () => {
   };
 
   //  Delete Subcategory
-  const handleDelete = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this subcategory?")) return;
+  const handleDelete = async (sub) => {
+    const ok = await confirm({ title: "Delete this subcategory?", message: `“${sub.name}” and its listing page will be removed. Products in it will no longer appear there. This cannot be undone.`, confirmLabel: "Delete subcategory" });
+    if (!ok) return;
 
     try {
-      await axios.delete(`${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/subcategories/delete/${id}`);
-      alert("Subcategory deleted ✅");
+      await axios.delete(`${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/subcategories/delete/${sub._id}`);
+      notify.success("Subcategory deleted");
       fetchSubcategories();
     } catch (err) {
       console.error("Error:", err);
-      alert("Failed to delete ❌");
+      notify.error("Failed to delete");
     }
   };
 
@@ -156,121 +172,59 @@ const SubcategoryManager = () => {
       );
 
       setForm((prev) => ({ ...prev, image: res.data.url }));
-      alert("Image uploaded ✅");
+      notify.success("Image uploaded");
 
     } catch (err) {
       console.error("Upload error:", err);
-      alert("Upload failed ❌");
+      notify.error("Upload failed");
     }
   };
 
   return (
     <AdminLayout>
-      <div className="hm-wrapper">
-        <div className="hm-header">
-          <h3 className="hm-title">
-            <ImageIcon size={18} /> Subcategory Manager
-          </h3>
-
-          <button className="hm-add-btn" onClick={openAddModal}>
-            <Plus size={16} /> Add Subcategory
-          </button>
+      <AdminPanel
+        title="Subcategories"
+        description="Product lines inside each category. Each one has its own listing page."
+        actions={<button type="button" className="ui-btn ui-btn--primary" onClick={openAddModal}><Plus aria-hidden="true" /> Add subcategory</button>}
+      >
+        <div className="ui-toolbar">
+          <SearchInput value={query} onChange={(value) => { setQuery(value); setCurrentPage(1); }} placeholder="Filter by name or slug" label="Filter subcategories" />
+          <label><span className="ds-sr-only">Category</span>
+            <select className="ui-select" value={categoryFilter} onChange={(e) => { setCategoryFilter(e.target.value); setCurrentPage(1); }}>
+              <option value="">All categories</option>
+              {categories.map((cat) => <option key={cat._id} value={cat._id}>{cat.name}</option>)}
+            </select>
+          </label>
+          <span className="ui-toolbar__spacer" />
+          {!loading && <span className="ui-count">{filtered.length} of {subcategories.length}</span>}
         </div>
+        <div className="ui-table-wrap">
+          <table className="ui-table">
+            <thead><tr><th scope="col">Subcategory</th><th scope="col">Category</th><th scope="col">Description</th><th scope="col" className="is-actions"><span className="ds-sr-only">Actions</span></th></tr></thead>
+            <tbody>
+              {loading ? <SkeletonRows columns={4} /> : loadError ? (
+                <tr><td colSpan={4}><EmptyState compact icon={Layers} title="Subcategories could not be loaded" action={<button type="button" className="ui-btn ui-btn--secondary" onClick={fetchSubcategories}>Try again</button>}>{loadError}</EmptyState></td></tr>
+              ) : currentSubs.length === 0 ? (
+                <tr><td colSpan={4}><EmptyState compact icon={Layers} title={query || categoryFilter ? "No subcategories match these filters" : "No subcategories yet"} action={query || categoryFilter ? <button type="button" className="ui-btn ui-btn--secondary" onClick={() => { setQuery(""); setCategoryFilter(""); }}>Clear filters</button> : null} /></td></tr>
+              ) : currentSubs.map((sub) => (
+                <tr key={sub._id}>
+                  <td><div className="ui-table__main"><Thumb src={sub.image} /><div><span className="ui-table__title">{sub.name}</span><span className="ui-table__sub">/{sub.slug}</span></div></div></td>
+                  <td>{sub.category?.name || <span className="ui-status ui-status--warning">No category</span>}</td>
+                  <td><span className="ui-table__clamp">{sub.description || <span className="ui-table__sub">No description</span>}</span></td>
+                  <td className="is-actions"><div>
+                    {sub.category?.slug && <a className="ui-icon-btn" href={`/${sub.category.slug}/${sub.slug}`} target="_blank" rel="noopener noreferrer" aria-label={`View ${sub.name} on the site`}><ExternalLink aria-hidden="true" /></a>}
+                    <button type="button" className="ui-btn ui-btn--secondary ui-btn--sm" onClick={() => handleEdit(sub)}><Edit aria-hidden="true" /> Edit</button>
+                    <button type="button" className="ui-icon-btn ui-icon-btn--danger" onClick={() => handleDelete(sub)} aria-label={`Delete ${sub.name}`}><Trash2 aria-hidden="true" /></button>
+                  </div></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <Pagination page={currentPage} totalPages={totalPages} onPage={goToPage} summary={totalPages > 1 ? `Showing ${indexOfFirst + 1}–${Math.min(indexOfLast, filtered.length)} of ${filtered.length}` : undefined} />
+      </AdminPanel>
+      {confirmDialog}
 
-        <p className="hm-description">Manage all subcategories.</p>
-
-        {/*  List */}
-        <ul className="hm-slide-list">
-          {currentSubs.length === 0 ? (
-            <li className="hm-empty">No subcategories found.</li>
-          ) : (
-            currentSubs.map((sub) => (
-              <li key={sub._id} className="hm-slide-item">
-
-                <div className="hm-slide-info">
-                  <strong className="hm-slide-title">{sub.name}</strong>
-                  <div className="hm-slide-type">(slug: {sub.slug})</div>
-                  <div className="hm-slide-sub">
-                    Category: {sub.category?.name}
-                  </div>
-                </div>
-
-                <div className="hm-slide-actions">
-                  <button className="hm-edit-btn" onClick={() => handleEdit(sub)}>
-                    <Edit size={16} /> Edit
-                  </button>
-
-                  <button className="hm-delete-btn" onClick={() => handleDelete(sub._id)}>
-                    <Trash2 size={16} /> Delete
-                  </button>
-                </div>
-
-              </li>
-            ))
-          )}
-        </ul>
-
-        {/* Pagination UI */}
-        {totalPages > 1 && (
-          <div className="pagination-container">
-            {/* Prev */}
-            <button
-              className="pg-btn"
-              disabled={currentPage === 1}
-              onClick={() => goToPage(currentPage - 1)}
-            >
-              ◀ Prev
-            </button>
-
-            {/* Page Numbers with Ellipsis */}
-            {(() => {
-              const buttons = [];
-              const addButton = (p) => {
-                buttons.push(
-                  <button
-                    key={p}
-                    className={`pg-number ${currentPage === p ? "active" : ""}`}
-                    onClick={() => goToPage(p)}
-                  >
-                    {p}
-                  </button>
-                );
-              };
-
-              // Always show first page
-              if (currentPage > 3) {
-                addButton(1);
-                buttons.push(<span key="dots-left" className="pg-dots">...</span>);
-              }
-
-              // Middle pages
-              const start = Math.max(1, currentPage - 1);
-              const end = Math.min(totalPages, currentPage + 1);
-
-              for (let p = start; p <= end; p++) addButton(p);
-
-              // Always show last page
-              if (currentPage < totalPages - 2) {
-                buttons.push(<span key="dots-right" className="pg-dots">...</span>);
-                addButton(totalPages);
-              }
-
-              return buttons;
-            })()}
-
-            {/* Next */}
-            <button
-              className="pg-btn"
-              disabled={currentPage === totalPages}
-              onClick={() => goToPage(currentPage + 1)}
-            >
-              Next ▶
-            </button>
-          </div>
-        )}
-      </div>
-
-      {/*  Modal */}
       <Modal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}

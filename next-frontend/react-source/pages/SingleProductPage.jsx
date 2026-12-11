@@ -11,9 +11,15 @@ import {
   Minus,
   Plus,
   Sparkles,
-  Tag,
-  Info,
   Play,
+  ChevronRight,
+  MessageSquareQuote,
+  MessageCircle,
+  Phone,
+  Palette,
+  Boxes,
+  Truck,
+  BadgeCheck,
 } from "lucide-react";
 
 
@@ -103,7 +109,7 @@ const SingleProductPage = ({ initialData = null }) => {
     }
   }, [product, categorySlug, subSlug]);
 
-  if (!product) return <main className="search-loading" role="status">Loading product…</main>;
+  if (!product) return <div className="ds-container ds-section" role="status"><p className="ds-loading">Loading product…</p></div>;
 
 const {
   name,
@@ -133,8 +139,30 @@ const {
     subSlug === "round-neck-t-shirts" ||
     subSlug === "institute-backpacks";
 
+  const favourite = isFavorite(product._id || product.id);
+  const media = (subImages?.length ? subImages : images) || [];
+  const specRows = [
+    attributes?.material && ["Material", attributes.material],
+    attributes?.size?.length && ["Available sizes", attributes.size.join(", ")],
+    attributes?.color?.length && ["Available colours", attributes.color.join(", ")],
+    ...(specifications || []).map((spec) => [spec.key, spec.value]),
+    ...(additionalInfo || []).map((info) => [info.label, info.value]),
+  ].filter((row) => row && row[0] && row[1]);
+
+  const openCustomizer = () => {
+    if (subSlug === "polo-t-shirts") return (window.location.href = "/customize/polotshirt");
+    if (subSlug === "round-neck-t-shirts") return (window.location.href = "/customize/roundneck");
+    navigate("/customize/all", {
+      state: {
+        productImages: subImages?.map((i) => i.url) ?? images.map((i) => i.url),
+        productName: name,
+        subcategory: subSlug,
+      },
+    });
+  };
+
   return (
-    <div className="product-detail-page">
+    <div className="product-detail-page ds-pdp">
       {/* SEO (Not Lazy Loaded) */}
       <SEO
         title={
@@ -152,255 +180,163 @@ const {
         canonical={`${(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000")}/${categorySlug}/${subSlug}/${prodSlug}`}
       />
 
-      {/* ========== BREADCRUMBS ========== */}
-      <div className="product-breadcrumb">
-        <div className="breadcrumb-container">
-          <a href="/">Home</a>
-          <span className="breadcrumb-divider">/</span>
-          <a href={`/categories/${categorySlug}`}>{category?.name}</a>
-          <span className="breadcrumb-divider">/</span>
-          <a href={`/${categorySlug}/${subSlug}`}>{subcategory?.name}</a>
-          <span className="breadcrumb-divider">/</span>
-          <span className="breadcrumb-current">{product?.name}</span>
+      <div className="ds-container">
+        <nav className="ds-breadcrumb ds-pdp__crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a><ChevronRight aria-hidden="true" /></li>
+            <li><a href={`/categories/${categorySlug}`}>{category?.name}</a><ChevronRight aria-hidden="true" /></li>
+            <li><a href={`/${categorySlug}/${subSlug}`}>{subcategory?.name}</a><ChevronRight aria-hidden="true" /></li>
+            <li><span aria-current="page">{product?.name}</span></li>
+          </ol>
+        </nav>
+
+        <div className="ds-pdp__main">
+          {/* GALLERY */}
+          <div className="ds-pdp__gallery">
+            <div className="ds-pdp__stage">
+              {activeMedia?.type === "video" ? (
+                <video src={activeMedia.url} autoPlay loop muted playsInline className="product-main-img" />
+              ) : (
+                <img
+                  src={activeMedia?.url}
+                  loading="eager"
+                  alt={activeMedia?.altText || `${name} - main product`}
+                  className="product-main-img"
+                  width={800}
+                  height={800}
+                  decoding="async"
+                  fetchPriority="high"
+                />
+              )}
+            </div>
+            {media.length > 1 && (
+              <div className="ds-pdp__thumbs" role="group" aria-label="Product images">
+                {media.map((img, i) => (
+                  <button
+                    type="button"
+                    key={i}
+                    className={`ds-pdp__thumb${activeMedia?.url === img.url ? " is-active" : ""}`}
+                    onClick={() => setActiveMedia(img)}
+                    aria-label={`View ${name} media ${i + 1}`}
+                    aria-pressed={activeMedia?.url === img.url}
+                  >
+                    {img.type === "video" ? (
+                      <span className="ds-pdp__thumb-video">
+                        <video src={img.url} muted preload="metadata" />
+                        <Play size={14} fill="white" aria-hidden="true" />
+                      </span>
+                    ) : (
+                      <img src={img.url} alt="" loading="lazy" decoding="async" width={96} height={96} />
+                    )}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* DETAILS */}
+          <div className="ds-pdp__info">
+            <div className="ds-pdp__chips">
+              {subcategory?.name && <a className="ds-badge ds-badge--navy" href={`/${categorySlug}/${subSlug}`}>{subcategory.name}</a>}
+              {tags?.slice(0, 4).map((tag) => <span key={tag} className="ds-badge">{tag}</span>)}
+            </div>
+
+            <h1 className="ds-pdp__title">{name}</h1>
+
+            <p className="ds-pdp__summary">
+              {shortCopy || longCopy || cleanDescription(product?.seo?.metaDescription)}
+            </p>
+
+            <section className="ds-card ds-pdp__buy" aria-labelledby="pdp-order-heading">
+              <h2 id="pdp-order-heading" className="ds-pdp__buy-title">Bulk & custom orders</h2>
+              <dl className="ds-pdp__facts">
+                <div><dt><Boxes aria-hidden="true" /> Pricing</dt><dd>Quoted on quantity and branding</dd></div>
+                <div><dt><Palette aria-hidden="true" /> Branding</dt><dd>Your logo, printed or embroidered</dd></div>
+                <div><dt><BadgeCheck aria-hidden="true" /> Minimum order</dt><dd>Confirmed in your quotation</dd></div>
+                <div><dt><Truck aria-hidden="true" /> Delivery</dt><dd>Across India, usually 5–12 working days</dd></div>
+              </dl>
+
+              <div className="ds-pdp__actions">
+                <div className="ds-qty" role="group" aria-label="Quantity">
+                  <button type="button" aria-label="Decrease quantity" onClick={() => qty > 1 && setQty(qty - 1)} disabled={qty <= 1}>
+                    <Minus size={16} />
+                  </button>
+                  <span aria-live="polite">{qty}</span>
+                  <button type="button" aria-label="Increase quantity" onClick={() => setQty(qty + 1)}>
+                    <Plus size={16} />
+                  </button>
+                </div>
+                <button className="ds-btn ds-btn--primary ds-btn--lg ds-pdp__quote" onClick={() => setIsEnquiryOpen(true)} type="button">
+                  <MessageSquareQuote aria-hidden="true" /> Request a quote
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    addToCart(product, qty, attributes?.color?.[0] || "Default", attributes?.size?.[0] || "Default");
+                    navigate("/cart");
+                  }}
+                  className="ds-btn ds-btn--outline ds-btn--lg ds-pdp__cart"
+                >
+                  <ShoppingCart aria-hidden="true" /> Add to quote
+                </button>
+                <button
+                  className={`ds-icon-btn ds-pdp__fav${favourite ? " is-active" : ""}`}
+                  type="button"
+                  aria-label={favourite ? "Remove from favorites" : "Add to favorites"}
+                  aria-pressed={favourite}
+                  onClick={() => addToFavorites({ ...product, href: `/${categorySlug}/${subSlug}/${prodSlug}` })}
+                >
+                  <Heart size={20} fill={favourite ? "currentColor" : "none"} aria-hidden="true" />
+                </button>
+              </div>
+
+              {shouldShowCustomize && (
+                <button type="button" className="ds-btn ds-btn--dark ds-btn--block ds-pdp__customize" onClick={openCustomizer}>
+                  <Sparkles aria-hidden="true" /> Customise with your logo
+                </button>
+              )}
+
+              <p className="ds-pdp__help">
+                Need help choosing? <a href="tel:+918750708222"><Phone aria-hidden="true" /> +91 87507 08222</a>
+                <a href={`https://wa.me/918750708222?text=${encodeURIComponent(`Hi, I'd like a quote for ${name}`)}`} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" /> WhatsApp</a>
+              </p>
+            </section>
+
+            {(specRows.length > 0 || sku) && (
+              <section className="ds-pdp__specs" aria-labelledby="pdp-spec-heading">
+                <h2 id="pdp-spec-heading">Specifications</h2>
+                <table>
+                  <tbody>
+                    {specRows.map(([label, value], index) => (
+                      <tr key={`${label}-${index}`}><th scope="row">{label}</th><td>{value}</td></tr>
+                    ))}
+                    {sku && <tr><th scope="row">SKU</th><td>{sku}</td></tr>}
+                  </tbody>
+                </table>
+              </section>
+            )}
+          </div>
         </div>
       </div>
 
-      {/* ========== MAIN PRODUCT PAGE ========== */}
-      <div className="product-page-container">
-        {/* LEFT GALLERY */}
-        <div className="product-gallery">
-          <div className="product-thumb-list">
-            {(subImages?.length ? subImages : images)?.map((img, i) => (
-              <button
-                type="button"
-                key={i}
-                className={`thumb-item ${
-                  activeMedia?.url === img.url ? "thumb-active" : ""
-                }`}
-                onClick={() => setActiveMedia(img)}
-                aria-label={`View ${name} media ${i + 1}`}
-                aria-pressed={activeMedia?.url === img.url}
-              >
-                {img.type === "video" ? (
-                  <div className="thumb-video-wrapper">
-                    <video src={img.url} muted preload="metadata" className="thumb-img" />
-                    <div className="play-overlay">
-                      <Play size={12} fill="white" />
-                    </div>
-                  </div>
-                ) : (
-                  <img
-                    src={img.url}
-                    alt={img.altText || `${name} - product view`}
-                    className="thumb-img"
-                    loading="lazy"
-                    decoding="async"
-                    width={100}
-                    height={100}
-                  />
-                )}
-              </button>
-            ))}
+      {longCopy && longCopy !== shortCopy && (
+        <section className="ds-pdp__about" aria-labelledby="product-description-heading">
+          <div className="ds-container ds-pdp__prose">
+            <h2 id="product-description-heading">About {name}</h2>
+            {longParagraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
           </div>
+        </section>
+      )}
 
-          <div className="product-main-img-wrapper">
-            {activeMedia?.type === "video" ? (
-              <video
-                src={activeMedia.url}
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="product-main-img"
-              />
-            ) : (
-              <img
-                src={activeMedia?.url}
-                loading="eager"
-                alt={`${name} - main product`}
-                className="product-main-img"
-                width={600}
-                height={600}
-                decoding="async"
-                fetchPriority="high"
-              />
-            )}
-          </div>
-        </div>
-
-        {/* RIGHT DETAILS */}
-        <div className="product-info">
-          {/* META */}
-          <div className="product-meta-line">
-            {tags?.length > 0 && (
-              <span className="product-tag">
-                <Tag size={14} /> {tags.join(", ")}
-              </span>
-            )}
-
-            {/* {ratings?.average > 0 && (
-              <span className="product-rating">
-                <Star size={14} /> {ratings.average} ({ratings.count})
-              </span>
-            )} */}
-          </div>
-
-          <h1 className="product-title">{name}</h1>
-
-          <p className="product-desc">
-            {shortCopy || longCopy || cleanDescription(product?.seo?.metaDescription)}
-          </p>
-
-          {longCopy && longCopy !== shortCopy && (
-            <section className="product-long-description" aria-labelledby="product-description-heading">
-              <h2 id="product-description-heading">About {name}</h2>
-              {longParagraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-            </section>
-          )}
-
-          {/* CUSTOMIZATION CTA */}
-          {shouldShowCustomize && (
-            <button
-              className="btn-customize"
-              onClick={() => {
-                if (subSlug === "polo-t-shirts")
-                  return (window.location.href = "/customize/polotshirt");
-                if (subSlug === "round-neck-t-shirts")
-                  return (window.location.href = "/customize/roundneck");
-
-                navigate("/customize/all", {
-                  state: {
-                    productImages:
-                      subImages?.map((i) => i.url) ??
-                      images.map((i) => i.url),
-                    productName: name,
-                    subcategory: subSlug,
-                  },
-                });
-              }}
-            >
-              <Sparkles size={18} /> Customize with Logo
-            </button>
-          )}
-
-          {/* qty + quote */}
-          <div className="product-actions">
-            <div className="qty-box">
-              <button type="button" aria-label="Decrease quantity" onClick={() => qty > 1 && setQty(qty - 1)}>
-                <Minus size={16} />
-              </button>
-              <span>{qty}</span>
-              <button type="button" aria-label="Increase quantity" onClick={() => setQty(qty + 1)}>
-                <Plus size={16} />
-              </button>
-            </div>
-
-            <button className="btn-request-quote" onClick={() => setIsEnquiryOpen(true)} type="button">
-              Request a quote
-            </button>
-            <button
-              onClick={() => {
-                addToCart(product, qty, attributes?.color?.[0] || "Default", attributes?.size?.[0] || "Default");
-                navigate("/cart");
-              }}
-              className="btn-add-cart"
-            >
-              <ShoppingCart size={18} /> Add to Cart
-            </button>
-
-            <button 
-              className="btn-wishlist"
-              type="button"
-              aria-label={isFavorite(product._id || product.id) ? "Remove from favorites" : "Add to favorites"}
-              onClick={() => addToFavorites({ ...product, href: `/${categorySlug}/${subSlug}/${prodSlug}` })}
-              style={{ color: isFavorite(product._id || product.id) ? "#ff4d4f" : "var(--neutral-gray)" }}
-            >
-              <Heart size={18} fill={isFavorite(product._id || product.id) ? "#ff4d4f" : "none"} />
-            </button>
-          </div>
-
-          {/* EXTRA INFO */}
-          <div className="product-extra-box">
-            {sku && (
-              <p>
-                <Info size={16} /> <strong>SKU:</strong> {sku}
-              </p>
-            )}
-          </div>
-
-          {/* ATTRIBUTES */}
-          <div className="product-attributes">
-            {(attributes || specifications?.length || additionalInfo?.length) && (
-  <div className="product-specifications-box">
-    <h3 className="product-spec-heading">Product Specifications</h3>
-
-    <table className="product-spec-table">
-      <tbody>
-        {/* ATTRIBUTES */}
-        {attributes?.material && (
-          <tr>
-            <td>Material</td>
-            <td>{attributes.material}</td>
-          </tr>
-        )}
-
-        {!!attributes?.size?.length && (
-          <tr>
-            <td>Available Sizes</td>
-            <td>{attributes.size.join(", ")}</td>
-          </tr>
-        )}
-
-        {!!attributes?.color?.length && (
-          <tr>
-            <td>Available Colors</td>
-            <td>{attributes.color.join(", ")}</td>
-          </tr>
-        )}
-
-        {/* SPECIFICATIONS */}
-        {specifications?.map((spec, index) => (
-          <tr key={`spec-${index}`}>
-            <td>{spec.key}</td>
-            <td>{spec.value}</td>
-          </tr>
-        ))}
-
-        {/* ADDITIONAL INFO */}
-        {additionalInfo?.map((info, index) => (
-          <tr key={`info-${index}`}>
-            <td>{info.label}</td>
-            <td>{info.value}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-)}
-          </div>
-
-          {/* SHARE */}
-          {/* <div className="product-share">
-            <span>Share:</span>
-            <Facebook size={18} />
-            <Twitter size={18} />
-            <Linkedin size={18} />
-          </div> */}
-        </div>
+      {/* Mobile: keep the primary actions in reach while reading. */}
+      <div className="ds-pdp__sticky">
+        <button type="button" className="ds-btn ds-btn--primary" onClick={() => setIsEnquiryOpen(true)}><MessageSquareQuote aria-hidden="true" /> Request a quote</button>
+        <a className="ds-btn ds-btn--outline" href={`https://wa.me/918750708222?text=${encodeURIComponent(`Hi, I'd like a quote for ${name}`)}`} target="_blank" rel="noopener noreferrer" aria-label="Ask about this product on WhatsApp"><MessageCircle aria-hidden="true" /></a>
       </div>
 
       {/* ========= Lazy Loaded Page Extras ========= */}
 
-      <Suspense fallback={<div></div>}>
-      <SubcategoryStaticContent subSlug={subSlug} productName={product?.name} />
-
-        <WhyChooseUsProduct
-          productName={name}
-          subcategoryName={subcategory?.name}
-          categoryName={category?.name}
-        />
-        
-        <CatalogueCTA />
+      <Suspense fallback={null}>
         <RelatedProducts 
           categorySlug={categorySlug} 
           subSlug={subSlug} 
@@ -409,7 +345,17 @@ const {
           initialProducts={initialData?.relatedProducts || []}
         />
 
+        <SubcategoryStaticContent subSlug={subSlug} productName={product?.name} />
+
+        <WhyChooseUsProduct
+          productName={name}
+          subcategoryName={subcategory?.name}
+          categoryName={category?.name}
+        />
+
         <ProductFAQ productName={name} subcategoryName={subcategory?.name} />
+
+        <CatalogueCTA />
 
         <RecentlyViewedProducts 
           currentProdSlug={prodSlug} 

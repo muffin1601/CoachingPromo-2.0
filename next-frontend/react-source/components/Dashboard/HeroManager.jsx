@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
+import { AdminPanel, SkeletonRows, Thumb, notify, errorMessage } from "@/components/ui/admin";
+import { EmptyState, useConfirm } from "@/components/ui";
 import { Plus, Image as ImageIcon, Trash2, Edit } from "lucide-react";
-import axios from "axios";
+import axios from "./adminHttp";
 import Modal from "../../components/Dashboard/Modal";
 import FormInput from "../../components/Dashboard/FormInput";
 import AdminLayout from "../../components/Dashboard/AdminLayout";
@@ -16,15 +18,22 @@ const HeroManager = () => {
     src: "",
   });
   const [editId, setEditId] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [confirm, confirmDialog] = useConfirm();
 
   const fetchSlides = async () => {
+    setLoading(true);
+    setLoadError("");
     try {
       const res = await axios.get(
         `${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/slides/get-all`
       );
-      setSlides(res.data);
+      setSlides(Array.isArray(res.data) ? res.data : []);
     } catch (err) {
-      console.error("Error fetching slides:", err);
+      setLoadError(errorMessage(err));
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -40,7 +49,7 @@ const HeroManager = () => {
 
   const handleSave = async () => {
     if (!form.src || form.src.trim() === "") {
-      alert("Please upload an image/video or paste a valid URL.");
+      notify.error("Please upload an image/video or paste a valid URL.");
       return;
     }
 
@@ -50,13 +59,13 @@ const HeroManager = () => {
           `${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/slides/update/${editId}`,
           form
         );
-        alert("Slide updated successfully ✅");
+        notify.success("Slide updated");
       } else {
         await axios.post(
           `${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/slides/post-all`,
           form
         );
-        alert("Slide added successfully ✅");
+        notify.success("Slide added");
       }
 
       fetchSlides();
@@ -64,7 +73,7 @@ const HeroManager = () => {
 
     } catch (err) {
       console.error("Error saving slide:", err);
-      alert("Failed to save slide ❌ Check console for details.");
+      notify.error("Failed to save slide");
     }
   };
 
@@ -75,20 +84,21 @@ const HeroManager = () => {
     setIsModalOpen(true);
   };
 
-  const handleDelete = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this slide?")) return;
+  const handleDelete = async (slide) => {
+    const ok = await confirm({ title: "Delete this slide?", message: `“${slide.title || "Untitled slide"}” will be removed from the homepage banner. This cannot be undone.`, confirmLabel: "Delete slide" });
+    if (!ok) return;
 
     try {
       await axios.delete(
-        `${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/slides/delete/${id}`
+        `${(process.env.NEXT_PUBLIC_API_PATH || "/api")}/slides/delete/${slide.id}`
       );
 
-      alert("Slide deleted successfully ✅");
+      notify.success("Slide deleted");
       fetchSlides();
 
     } catch (err) {
       console.error("Error deleting slide:", err);
-      alert("Failed to delete slide ❌");
+      notify.error("Failed to delete slide");
     }
   };
 
@@ -112,65 +122,45 @@ const HeroManager = () => {
         src: uploadRes.data.url
       }));
 
-      alert("File uploaded successfully ✅");
+      notify.success("File uploaded");
 
     } catch (err) {
       console.error("Upload error:", err);
-      alert("Upload failed ❌ Check console for details.");
+      notify.error("Upload failed");
     }
   };
 
   return (
     <AdminLayout>
-      <div className="hm-wrapper">
-        <div className="hm-header">
-          <h3 className="hm-title">
-            <ImageIcon size={18} /> Hero Section Manager
-          </h3>
-
-          <button className="hm-add-btn" onClick={openAddModal}>
-            <Plus size={16} /> Add Slide
-          </button>
+      <AdminPanel
+        title="Homepage hero slides"
+        description="Images or videos that rotate in the homepage banner, in this order."
+        actions={<button type="button" className="ui-btn ui-btn--primary" onClick={openAddModal}><Plus aria-hidden="true" /> Add slide</button>}
+      >
+        <div className="ui-table-wrap">
+          <table className="ui-table">
+            <thead><tr><th scope="col">Slide</th><th scope="col">Type</th><th scope="col">Subtitle</th><th scope="col" className="is-actions"><span className="ds-sr-only">Actions</span></th></tr></thead>
+            <tbody>
+              {loading ? <SkeletonRows columns={4} rows={3} /> : loadError ? (
+                <tr><td colSpan={4}><EmptyState compact icon={ImageIcon} title="Slides could not be loaded" action={<button type="button" className="ui-btn ui-btn--secondary" onClick={fetchSlides}>Try again</button>}>{loadError}</EmptyState></td></tr>
+              ) : slides.length === 0 ? (
+                <tr><td colSpan={4}><EmptyState compact icon={ImageIcon} title="No slides yet" action={<button type="button" className="ui-btn ui-btn--primary" onClick={openAddModal}><Plus aria-hidden="true" /> Add slide</button>}>The homepage shows its default banner until you add one.</EmptyState></td></tr>
+              ) : slides.map((slide) => (
+                <tr key={slide.id || slide._id}>
+                  <td><div className="ui-table__main"><Thumb src={slide.type === "video" ? "" : slide.src} /><span className="ui-table__title ui-table__clamp">{slide.title || "Untitled slide"}</span></div></td>
+                  <td><span className="ui-status ui-status--info">{slide.type === "video" ? "Video" : "Image"}</span></td>
+                  <td><span className="ui-table__clamp">{slide.subtitle || <span className="ui-table__sub">No subtitle</span>}</span></td>
+                  <td className="is-actions"><div>
+                    <button type="button" className="ui-btn ui-btn--secondary ui-btn--sm" onClick={() => handleEdit(slide)}><Edit aria-hidden="true" /> Edit</button>
+                    <button type="button" className="ui-icon-btn ui-icon-btn--danger" onClick={() => handleDelete(slide)} aria-label={`Delete slide ${slide.title || ""}`}><Trash2 aria-hidden="true" /></button>
+                  </div></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-
-        <p className="hm-description">
-          Manage homepage banners (image or video).
-        </p>
-
-        <ul className="hm-slide-list">
-          {slides.length === 0 ? (
-            <li className="hm-empty">No banners available.</li>
-          ) : (
-            slides.map((slide) => (
-              <li key={slide.id} className="hm-slide-item">
-                <div className="hm-slide-info">
-                  <strong className="hm-slide-title">
-                    {slide.title || "Untitled"}
-                  </strong>
-                  <span className="hm-slide-type">({slide.type})</span>
-                  <div className="hm-slide-sub">{slide.subtitle}</div>
-                </div>
-
-                <div className="hm-slide-actions">
-                  <button
-                    className="hm-edit-btn"
-                    onClick={() => handleEdit(slide)}
-                  >
-                    <Edit size={16} /> Edit
-                  </button>
-
-                  <button
-                    className="hm-delete-btn"
-                    onClick={() => handleDelete(slide.id)}
-                  >
-                    <Trash2 size={16} /> Delete
-                  </button>
-                </div>
-              </li>
-            ))
-          )}
-        </ul>
-      </div>
+      </AdminPanel>
+      {confirmDialog}
 
       <Modal
         isOpen={isModalOpen}

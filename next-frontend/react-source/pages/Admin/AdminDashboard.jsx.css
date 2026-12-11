@@ -1,16 +1,5 @@
 
-:root {
-  --brand-blue: #0b4a8d;
-  --brand-orange: #d17504;
-  --neutral-gray: #555;
-  --light-border: #e4e4e4;
-  --light-bg: #fafafa;
-
-  --glass-bg: rgba(255, 255, 255, 0.25);
-  --glass-border: rgba(255, 255, 255, 0.3);
-  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.1);
-}
-
+/* Brand tokens come from styles/design-system.css; no :root overrides here. */
 .admin-dashboard-layout {
   display: flex;
   min-height: 100vh;
@@ -85,17 +74,7 @@
     padding-left: 0;
   }
 }
-:root {
-  --brand-blue: #0b4a8d;
-  --brand-orange: #d17504;
-  --neutral-gray: #555;
-  --light-border: #e4e4e4;
-  --light-bg: #fafafa;
-
-  --glass-bg: rgba(255, 255, 255, 0.25);
-  --glass-border: rgba(255, 255, 255, 0.3);
-  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.1);
-}
+/* removed global :root override; tokens come from design-system.css */
 
 .admin-dashboard-layout {
   display: flex;

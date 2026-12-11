@@ -406,7 +406,7 @@ const CustomizerSVG = () => {
         </aside>
 
         {/* MAIN CANVAS */}
-        <main className="canvas-area">
+        <div className="canvas-area">
           <div className="canvas-container">
             <Suspense fallback={<div className="loader" />}>
               <ProductCustomizer
@@ -418,7 +418,7 @@ const CustomizerSVG = () => {
               />
             </Suspense>
           </div>
-        </main>
+        </div>
       </div>
 
       {/* PREVIEW MODAL */}

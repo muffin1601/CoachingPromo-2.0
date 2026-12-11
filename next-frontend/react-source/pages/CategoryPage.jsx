@@ -3,12 +3,9 @@ import { useParams } from "@/lib/react-router";
 import axios from "axios";
 
 /*  Lazy-load heavy components */
-const CategoryBanner = lazy(() =>
-  import("../components/Category/CategoryBanner")
-);
-const SubcategoryGrid = lazy(() =>
-  import("../components/Category/SubcategoryGrid")
-);
+// Above-the-fold content renders with the server HTML (no Suspense fallback swap).
+import CategoryBanner from "../components/Category/CategoryBanner";
+import SubcategoryGrid from "../components/Category/SubcategoryGrid";
 const CatalogueCTA = lazy(() => import("../components/CatalogueCTA"));
 const WhyChooseUsCategory = lazy(() =>
   import("../components/Category/WhyChooseUsCategory")
@@ -65,10 +62,13 @@ const bannerImage =
   };
 
   useEffect(() => {
+    // The server already supplied this category: re-fetching would replace the
+    // rendered page with a loading state and shift the layout.
+    if (initialData?.category && initialData.category.slug === slug) return;
     loadCategory();
   }, [slug, page, sort]);
 
-  if (loading || !category) return <div>Loading...</div>;
+  if (loading || !category) return <div className="ds-container ds-section" role="status"><p className="ds-loading">Loading products…</p></div>;
 
   /** Breadcrumbs */
   const breadcrumbs = [
@@ -102,15 +102,16 @@ const bannerImage =
       />
 
       {/* Lazy-loaded content wrapper */}
-      <Suspense fallback={<div>Loading...</div>}>
-        <CategoryBanner
-          name={categoryTitles[category.name] || category.name}
-          image={bannerImage}
-          subtitle={category.description}
-          breadcrumbs={breadcrumbs}
-        />
+      <CategoryBanner
+        name={categoryTitles[category.name] || category.name}
+        image={bannerImage}
+        subtitle={category.description}
+        breadcrumbs={breadcrumbs}
+      />
 
-        <SubcategoryGrid subcategories={subcategories} catSlug={slug} />
+      <SubcategoryGrid subcategories={subcategories} catSlug={slug} />
+
+      <Suspense fallback={null}>
 
         <WhyChooseUsCategory categoryName={category.name} />
         <CatalogueCTA />

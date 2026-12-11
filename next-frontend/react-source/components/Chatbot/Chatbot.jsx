@@ -8,7 +8,7 @@ import TypingIndicator from "./TypingIndicator";
 import ChatLauncher from "./ChatLauncher";
 import "./chatbot.css";
 
-const sound = new Audio("/notify.mp3");
+
 
 const Chatbot = () => {
   const [open, setOpen] = useState(false);
@@ -62,7 +62,6 @@ const Chatbot = () => {
 
     setTimeout(() => {
       setTyping(false);
-      sound.play().catch(() => {});
 
       setMessages(prev => [
         ...prev,
@@ -105,7 +104,13 @@ const Chatbot = () => {
     setFormData(updatedData);
 
     if (step === chatSteps.length - 1) {
-      await submitLead({ ...updatedData, source: "Chatbot" });
+      try {
+        await submitLead({ ...updatedData, source: "Chatbot" });
+      } catch {
+        return botReply({
+          text: "Sorry, we couldn't save your request just now. Please call or WhatsApp us on +91 87507 08222 and we'll help right away."
+        });
+      }
       return botReply({
         text: "Thanks! Our team will contact you shortly."
       });

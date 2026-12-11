@@ -1,182 +1,57 @@
-import React from "react";
-import { NavLink } from "@/lib/react-router";
+import React, { useEffect, useState } from "react";
+import { NavLink, useLocation } from "@/lib/react-router";
 import {
-  LayoutDashboard,
-  Image,
-  Layers,
-  Package,
-  ShoppingBag,
-  ShoppingCart,
-  FileText
+  LayoutDashboard, Image, Layers, FolderTree, Package, ShoppingCart, FileText, Inbox, ExternalLink, Menu, X,
+  Building2, BadgeCheck, Megaphone, Wallet, Settings, BarChart3,
 } from "lucide-react";
 
+const groups = [
+  ["Overview", [["/admin", "Dashboard", LayoutDashboard, true], ["/admin/enquiries", "Enquiries", Inbox]]],
+  ["Catalogue", [["/admin/products", "Products", Package], ["/admin/categories", "Categories", Layers], ["/admin/subcategories", "Subcategories", FolderTree]]],
+  ["Sales", [["/admin/orders", "Orders", ShoppingCart]]],
+  ["Content", [["/admin/banners", "Hero banners", Image], ["/admin/blogs", "Blogs", FileText]]],
+  ["Institute Network", [["/admin/network", "Network overview", BarChart3, true], ["/admin/network/institutes", "Institutes", Building2], ["/admin/network/approvals", "Approvals", BadgeCheck], ["/admin/network/campaigns", "Advertising", Megaphone], ["/admin/network/wallets", "Wallets & payments", Wallet], ["/admin/network/settings", "Network settings", Settings]]],
+];
 
 const Sidebar = () => {
+  const [open, setOpen] = useState(false);
+  const location = useLocation();
+  useEffect(() => setOpen(false), [location.pathname]);
   return (
-    <aside className="admin-sidebar">
+    <aside className={`admin-sidebar${open ? " is-open" : ""}`} aria-label="Admin">
       <div className="admin-sidebar-header">
-        <NavLink to="/" end style={{ display: "inline-block" }}>
-          <img
-            src="/logo.webp"
-            alt="Logo"
-            className="admin-sidebar-logo"
-            width={180}
-            height={80}
-            decoding="async"
-            loading="lazy"
-            style={{ width: 180, height: 80, objectFit: "contain", borderRadius: 6, display: "flex",  justifyContent: "center", }}
-          />
+        <NavLink to="/admin" end className="admin-brand">
+          <img src="/logo.webp" alt="CoachingPromo" width={132} height={56} decoding="async" />
+          <span>Admin</span>
         </NavLink>
-        
+        <button type="button" className="admin-sidebar-toggle" aria-expanded={open} aria-controls="admin-sidebar-nav" onClick={() => setOpen((value) => !value)}>
+          {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          <span className="ds-sr-only">{open ? "Close menu" : "Open menu"}</span>
+        </button>
       </div>
 
-      <ul className="admin-sidebar-menu">
-        <li>
-          <NavLink to="/admin" end>
-            <LayoutDashboard className="icon" />
-            <span>Dashboard</span>
-          </NavLink>
-        </li>
-
-        <li>
-          <NavLink to="/admin/banners">
-            <Image className="icon" />
-            <span>Hero Banners</span>
-          </NavLink>
-        </li>
-
-        <li>
-          <NavLink to="/admin/categories">
-            <Layers className="icon" />
-            <span>Categories</span>
-          </NavLink>
-        </li>
-
-        <li>
-          <NavLink to="/admin/subcategories">
-            <Package className="icon" />
-            <span>Subcategories</span>
-          </NavLink>
-        </li>
-
-        <li>
-          <NavLink to="/admin/products">
-            <ShoppingBag className="icon" />
-            <span>Products</span>
-          </NavLink>
-        </li>
-
-        <li>
-          <NavLink to="/admin/orders">
-            <ShoppingCart className="icon" />
-            <span>Orders</span>
-          </NavLink>
-        </li>
-
-        <li>
-          <NavLink to="/admin/blogs">
-            <FileText className="icon" />
-            <span>Blogs</span>
-          </NavLink>
-        </li>
-      </ul>
+      <nav id="admin-sidebar-nav" className="admin-sidebar-nav">
+        {groups.map(([label, links]) => (
+          <div className="admin-sidebar-group" key={label}>
+            <p className="admin-sidebar-label">{label}</p>
+            <ul className="admin-sidebar-menu">
+              {links.map(([to, text, Icon, end]) => (
+                <li key={to}>
+                  <NavLink to={to} end={end}>
+                    <Icon className="icon" aria-hidden="true" />
+                    <span>{text}</span>
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <a className="admin-sidebar-site" href="/" target="_blank" rel="noopener noreferrer">
+          <ExternalLink size={16} aria-hidden="true" /> View storefront
+        </a>
+      </nav>
     </aside>
   );
 };
 
 export default Sidebar;
-
-const css = `
-:root {
-  --brand-blue: #0b4a8d;
-  --brand-orange: #d17504;
-  --neutral-gray: #555;
-  --light-border: #e4e4e4;
-  --light-bg: #fafafa;
-}
-
-/* SIDEBAR BASE */
-.admin-sidebar {
-  width: 260px;
-  height: 100vh;
-  position: fixed;
-  top: 0;
-  left: 0;
-  background: var(--light-bg);
-  font-family: "Outfit", sans-serif;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  padding: 25px 15px;
-
-  // box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
-  border-right: 1px solid var(--light-border);
-  transition: width 0.3s ease;
-}
-
-/* HEADER */
-.admin-sidebar-header {
-  text-align: center;
-  display: flex;
-  justify-content: flex-start;
-  margin-bottom: 10px;
-  margin-left: 10px;
-}
-
-/* MENU */
-.admin-sidebar-menu {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 0;
-  margin: 0;
-}
-
-.admin-sidebar-menu li {
-  display: flex;
-}
-
-.admin-sidebar-menu a {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 10px 14px;
-  text-decoration: none;
-  color: var(--neutral-gray);
-  font-size: 17px;
-
-  transition: all 0.3s ease;
-}
-
-/* ===== HOVER ===== */
-.admin-sidebar-menu a:hover {
-  background: rgba(11, 74, 141, 0.08);
-  color: var(--brand-blue);
-}
-
-/* ===== ACTIVE LINK ===== */
-.admin-sidebar-menu a.active {
-  background: var(--brand-orange);
-  color: #fff;
-}
-
-/* ===== ICONS ===== */
-.admin-sidebar-menu .icon {
-  width: 22px;
-  height: 22px;
-  stroke-width: 2px;
-  color: var(--brand-blue);
-  transition: color 0.3s ease;
-}
-
-
-.admin-sidebar-menu a.active .icon {
-  color: #fff;
-}
-;`
-
-  const style = document.createElement('style');
-style.appendChild(document.createTextNode(css));
-document.head.appendChild(style);
