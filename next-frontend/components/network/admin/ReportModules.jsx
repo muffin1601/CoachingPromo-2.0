@@ -102,7 +102,7 @@ export function SettingsModule({ me }) {
   const general = event => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    save({ promoDays: Number(form.get('promoDays')), homepageSlots: Number(form.get('homepageSlots')), registrationOpen: form.get('registrationOpen') === 'on', autoApprove: form.get('autoApprove') === 'on', foundingPartnerProgram: form.get('foundingPartnerProgram') === 'on', reminderDays: String(form.get('reminderDays')).split(',').map(Number).filter(Boolean) });
+    save({ promoDays: Number(form.get('promoDays')), homepageSlots: Number(form.get('homepageSlots')), instituteDiscountPct: Number(form.get('instituteDiscountPct')), registrationOpen: form.get('registrationOpen') === 'on', autoApprove: form.get('autoApprove') === 'on', foundingPartnerProgram: form.get('foundingPartnerProgram') === 'on', reminderDays: String(form.get('reminderDays')).split(',').map(Number).filter(Boolean) });
   };
   const money = async event => {
     event.preventDefault();
@@ -135,6 +135,7 @@ export function SettingsModule({ me }) {
           <label>Free promotional period (days) <input name="promoDays" type="number" min="0" max="730" defaultValue={settings.promoDays} /><small>Applies to institutes approved from now on. Existing dates are not changed.</small></label>
           <label>Reminder days before end <input name="reminderDays" defaultValue={(settings.reminderDays || []).join(', ')} /><small>Comma separated, e.g. 30, 14, 7, 1</small></label>
           <label>Homepage partner slots <input name="homepageSlots" type="number" min="0" max="48" defaultValue={settings.homepageSlots} /></label>
+          <label>Institute discount (%) <input name="instituteDiscountPct" type="number" min="0" max="90" step="1" required defaultValue={settings.instituteDiscountPct ?? 20} /><small>Off the sale price, approved institutes only. 0 = off.</small></label>
         </div>
         <div className="nwa-checks">
           <label><input type="checkbox" name="registrationOpen" defaultChecked={settings.registrationOpen} /> Registrations open</label>

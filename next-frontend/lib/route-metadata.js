@@ -39,7 +39,7 @@ const titles = {
   contact: 'Contact CoachingPromo for Bulk Merchandise Orders',
   blogs: 'Branding & Merchandise Ideas for Institutes | CoachingPromo',
   offers: 'Bulk Merchandise Offers | CoachingPromo', search: 'Search Products', login: 'Login',
-  register: 'Register', profile: 'My Profile', cart: 'Your Quote List', checkout: 'Checkout', favorites: 'Favorites',
+  register: 'Register', profile: 'My Profile', cart: 'Your Cart | CoachingPromo', checkout: 'Send Your Enquiry | CoachingPromo', catalogue: 'Product & Service Catalogue for Institutes | CoachingPromo', favorites: 'Favorites',
 };
 const descriptions = {
   '': 'Custom promotional products, apparel, student kits and stationery for coaching institutes, schools and colleges. Explore logo branding and bulk orders across India.',
@@ -47,6 +47,7 @@ const descriptions = {
   contact: 'Contact CoachingPromo in New Delhi about custom merchandise, logo branding and bulk orders for coaching institutes, schools and colleges.',
   blogs: 'Ideas and guides for institute branding, custom apparel, promotional products and student merchandise from CoachingPromo.',
   offers: 'Explore available promotional merchandise offers and bulk-order options for institutes, schools and education teams.',
+  catalogue: 'Browse every CoachingPromo product and service for institutes, add what you need to your cart and send one enquiry. No online payment.',
 };
 const categorySeo = {
   'apparel-accessories': {
@@ -71,7 +72,7 @@ export async function routeMetadata(route, params = {}) {
   let canonicalPath = pathname;
   let title = titles[route] || 'CoachingPromo';
   let description = descriptions[route] || descriptions[''];
-  const privateRoute = /^(admin|customize|login|register|profile|cart|checkout|favorites|search|forgot-password|resetpassword|blogs\/post)/.test(route);
+  const privateRoute = /^(admin|customize|login|register|profile|cart|checkout|catalogue|favorites|search|forgot-password|resetpassword|blogs\/post)/.test(route);
   let image = '/logo.webp';
   let publishedTime;
   let modifiedTime;

@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "@/lib/react-router";
 import "../styles/SingleProductPage.css";
 import SubcategoryStaticContent from "../components/Category/SubcategoryStaticContent";
 import { useCart } from "../context/CartContext";
+import { dashboardHref } from "../utils/enquiryApi";
 import { useFavorites } from "../context/FavoritesContext";
 
 import {
@@ -47,7 +48,7 @@ const SingleProductPage = ({ initialData = null }) => {
   const [activeMedia, setActiveMedia] = useState(initialData?.product?.images?.[0] || null);
   const [qty, setQty] = useState(1);
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
-  const { addToCart } = useCart();
+  const { addToCart, isInstitute } = useCart();
   const { addToFavorites, isFavorite } = useFavorites();
 
   const navigate = useNavigate();
@@ -256,7 +257,7 @@ const {
                 <div><dt><Truck aria-hidden="true" /> Delivery</dt><dd>Across India, usually 5–12 working days</dd></div>
               </dl>
 
-              <div className="ds-pdp__actions">
+              <div className={`ds-pdp__actions${isInstitute ? "" : " ds-pdp__actions--no-cart"}`}>
                 <div className="ds-qty" role="group" aria-label="Quantity">
                   <button type="button" aria-label="Decrease quantity" onClick={() => qty > 1 && setQty(qty - 1)} disabled={qty <= 1}>
                     <Minus size={16} />
@@ -269,16 +270,17 @@ const {
                 <button className="ds-btn ds-btn--primary ds-btn--lg ds-pdp__quote" onClick={() => setIsEnquiryOpen(true)} type="button">
                   <MessageSquareQuote aria-hidden="true" /> Request a quote
                 </button>
-                <button
+                {/* Cart enquiries are for registered institutes; visitors request a quote. */}
+                {isInstitute && <button
                   type="button"
                   onClick={() => {
                     addToCart(product, qty, attributes?.color?.[0] || "Default", attributes?.size?.[0] || "Default");
-                    navigate("/cart");
+                    navigate(dashboardHref("cart"));
                   }}
                   className="ds-btn ds-btn--outline ds-btn--lg ds-pdp__cart"
                 >
-                  <ShoppingCart aria-hidden="true" /> Add to quote
-                </button>
+                  <ShoppingCart aria-hidden="true" /> Add to cart
+                </button>}
                 <button
                   className={`ds-icon-btn ds-pdp__fav${favourite ? " is-active" : ""}`}
                   type="button"

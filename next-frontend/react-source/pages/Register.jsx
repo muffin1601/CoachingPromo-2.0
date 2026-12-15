@@ -38,13 +38,13 @@ const Register = () => {
     <AuthShell
       eyebrow="Customer account"
       title="Create your account"
-      subtitle="Save products and keep your quote list in one place."
+      subtitle="Save products you like and request quotes in one place."
       aside={<>
         <h2>Order branded merchandise with less back-and-forth</h2>
         <p>An account is free and optional. You can always request a quotation without one.</p>
         <ul className="ui-auth__benefits">
           <li><CheckCircle2 aria-hidden="true" />Save products to your favourites while you compare</li>
-          <li><CheckCircle2 aria-hidden="true" />Build one quote list for several products</li>
+          <li><CheckCircle2 aria-hidden="true" />Request quotes for the products you need</li>
           <li><CheckCircle2 aria-hidden="true" />Faster enquiries with your details remembered</li>
         </ul>
       </>}

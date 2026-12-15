@@ -30,9 +30,9 @@ test('login rejects an incorrect password', async t => {
   t.mock.method(User, 'findOne', async () => user);
   assert.equal((await post('/api/users/login', { email: user.email, password: 'incorrect' })).status, 401);
 });
-test('checkout rejects an empty cart for an authenticated user', async t => {
+test('online order creation is retired in favour of enquiries', async t => {
   t.mock.method(User, 'findById', () => ({ select: async () => user }));
-  assert.equal((await post('/api/orders', { orderItems: [] }, token())).status, 400);
+  assert.equal((await post('/api/orders', { orderItems: [] }, token())).status, 410);
 });
 test('non-admin users cannot read all orders', async t => {
   t.mock.method(User, 'findById', () => ({ select: async () => user }));

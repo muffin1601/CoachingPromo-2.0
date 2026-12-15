@@ -7,6 +7,53 @@ const fs = require("fs");
 
 const Product = require("../models/product");
 const OfferProduct = require("../models/offerProduct");
+const { INSTITUTE_TYPES } = require("../network/models/Institute");
+const { offerPct } = require("../utils/institutePricing");
+
+// Catalogue display fields (admin). Lists accept an array or one item per line.
+const catalogueList = (value, max) => (Array.isArray(value) ? value : String(value || "").split("\n"))
+  .map((item) => String(item || "").trim().slice(0, 200)).filter(Boolean).slice(0, max);
+function normaliseCatalogue(input = {}) {
+  const sortOrder = Number(input.sortOrder);
+  return {
+    features: catalogueList(input.features, 20),
+    included: catalogueList(input.included, 20),
+    suitableFor: catalogueList(input.suitableFor, INSTITUTE_TYPES.length).filter((type) => INSTITUTE_TYPES.includes(type)),
+    showPrice: input.showPrice === true,
+    priceNote: String(input.priceNote || "").trim().slice(0, 120),
+    quantityMode: input.quantityMode === "selection" ? "selection" : "quantity",
+    sortOrder: Number.isFinite(sortOrder) ? Math.max(-100000, Math.min(100000, Math.round(sortOrder))) : 0,
+  };
+}
+
+// Public catalogue card fields. Prices are included only where an admin has
+// chosen to show them; everything else is "Contact for pricing".
+const catalogueView = (product) => {
+  const catalogue = product.catalogue || {};
+  const image = (product.images || []).find((item) => item?.type !== "video") || product.images?.[0];
+  return {
+    _id: product._id,
+    name: product.name,
+    slug: product.slug,
+    description: { short: product.description?.short || "", long: product.description?.long || "" },
+    image: image ? { url: image.url, altText: image.altText || "" } : null,
+    images: (product.images || []).filter((item) => item?.type !== "video").slice(0, 6).map((item) => ({ url: item.url, altText: item.altText || "" })),
+    category: product.category ? { _id: product.category._id, name: product.category.name, slug: product.category.slug } : null,
+    subcategory: product.subcategory ? { _id: product.subcategory._id, name: product.subcategory.name, slug: product.subcategory.slug } : null,
+    attributes: { color: product.attributes?.color || [], size: product.attributes?.size || [], material: product.attributes?.material || "" },
+    specifications: (product.specifications || []).filter((spec) => spec?.key && spec?.value).slice(0, 12).map(({ key, value }) => ({ key, value })),
+    tags: product.tags || [],
+    isFeatured: !!product.isFeatured,
+    features: catalogue.features || [],
+    included: catalogue.included || [],
+    suitableFor: catalogue.suitableFor || [],
+    quantityMode: catalogue.quantityMode || "quantity",
+    sortOrder: catalogue.sortOrder || 0,
+    pricing: catalogue.showPrice
+      ? { show: true, price: product.price, salePrice: product.salePrice || null, note: catalogue.priceNote || "" }
+      : { show: false, note: catalogue.priceNote || "" },
+  };
+};
 
 
 // Auto-create folder
@@ -57,6 +104,27 @@ router.get("/discounted", async (req, res) => {
 });
 
 
+
+// ---- Institute catalogue: every active product, ordered for display ----
+// GET /api/products/catalogue
+router.get("/catalogue", async (req, res) => {
+  try {
+    const products = await Product.find({ isActive: true })
+      .select("name slug description images category subcategory attributes specifications tags isFeatured price salePrice catalogue")
+      .populate("category", "name slug")
+      .populate("subcategory", "name slug");
+    // toJSON applies the legacy media URL rewrite in the Product model.
+    const items = products
+      .map((product) => catalogueView(product.toJSON()))
+      .sort((a, b) => a.sortOrder - b.sortOrder || Number(b.isFeatured) - Number(a.isFeatured) || a.name.localeCompare(b.name));
+    // Short cache: the discount percentage is an admin setting.
+    res.set("Cache-Control", "public, max-age=30");
+    // Advertised to everyone; applied only to approved institutes' enquiries.
+    res.json({ items, total: items.length, instituteTypes: INSTITUTE_TYPES, instituteDiscountPct: await offerPct() });
+  } catch (err) {
+    res.status(500).json({ message: "Could not load the catalogue" });
+  }
+});
 
 // ---- List with pagination & search ----
 router.get("/all", async (req, res) => {
@@ -150,6 +218,7 @@ router.post("/create", protect, admin, async (req, res) => {
       hsnCode: b.hsnCode || "",
       discount: b.discount || 0,
       isOfferProduct: !!b.isOfferProduct,
+      ...(b.catalogue ? { catalogue: normaliseCatalogue(b.catalogue) } : {}),
     });
 
 
@@ -223,6 +292,8 @@ router.put("/update/:id", protect, admin, async (req, res) => {
       discount: b.discount || 0,
       isOfferProduct: !!b.isOfferProduct,
     };
+    // Older admin clients do not send catalogue fields: leave them unchanged.
+    if (b.catalogue) updates.catalogue = normaliseCatalogue(b.catalogue);
 
 
 

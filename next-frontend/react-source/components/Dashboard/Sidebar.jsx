@@ -7,8 +7,8 @@ import {
 
 const groups = [
   ["Overview", [["/admin", "Dashboard", LayoutDashboard, true], ["/admin/enquiries", "Enquiries", Inbox]]],
-  ["Catalogue", [["/admin/products", "Products", Package], ["/admin/categories", "Categories", Layers], ["/admin/subcategories", "Subcategories", FolderTree]]],
-  ["Sales", [["/admin/orders", "Orders", ShoppingCart]]],
+  ["Catalogue", [["/admin/products", "Products & services", Package], ["/admin/categories", "Categories", Layers], ["/admin/subcategories", "Subcategories", FolderTree]]],
+  ["Sales", [["/admin/orders", "Past orders", ShoppingCart]]],
   ["Content", [["/admin/banners", "Hero banners", Image], ["/admin/blogs", "Blogs", FileText]]],
   ["Institute Network", [["/admin/network", "Network overview", BarChart3, true], ["/admin/network/institutes", "Institutes", Building2], ["/admin/network/approvals", "Approvals", BadgeCheck], ["/admin/network/campaigns", "Advertising", Megaphone], ["/admin/network/wallets", "Wallets & payments", Wallet], ["/admin/network/settings", "Network settings", Settings]]],
 ];

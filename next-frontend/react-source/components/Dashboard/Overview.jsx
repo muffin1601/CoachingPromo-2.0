@@ -63,7 +63,7 @@ const Overview = () => {
                 <td><strong>{lead.name}</strong><span className="admin-sub">{lead.mobile}</span></td>
                 <td>{lead.productInterest || "—"}</td>
                 <td>{formatDate(lead.createdAt)}</td>
-                <td><span className={`admin-badge admin-badge--${(lead.status || "New").toLowerCase()}`}>{lead.status || "New"}</span></td>
+                <td><span className={`admin-badge admin-badge--${(lead.status || "New").toLowerCase().replace(/\s+/g, "-")}`}>{lead.status || "New"}</span></td>
               </tr>)}</tbody>
             </table></div>}
         </section>
@@ -73,7 +73,7 @@ const Overview = () => {
           <div className="admin-quick">
             <Link to="/admin/products" className="admin-quick__item"><Plus size={18} aria-hidden="true" /> Add or edit products</Link>
             <Link to="/admin/subcategories" className="admin-quick__item"><FolderTree size={18} aria-hidden="true" /> Manage product lines</Link>
-            <Link to="/admin/orders" className="admin-quick__item"><Package size={18} aria-hidden="true" /> Review orders</Link>
+            <Link to="/admin/enquiries" className="admin-quick__item"><Package size={18} aria-hidden="true" /> Follow up enquiries</Link>
             <Link to="/admin/banners" className="admin-quick__item"><Image size={18} aria-hidden="true" /> Update hero banners</Link>
             <Link to="/admin/blogs" className="admin-quick__item"><Layers size={18} aria-hidden="true" /> Publish a blog post</Link>
           </div>

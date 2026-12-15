@@ -16,7 +16,7 @@ const SORTS = {
 // Listing grid for subcategory, offers and favourites pages. Pricing is quote-led,
 // so cards lead with branding and a quick quote instead of a price.
 const ProductGrid = ({ products, catSlug, subSlug, onRemove, isFavoritesPage = false, showToolbar = !isFavoritesPage }) => {
-  const { addToCart } = useCart();
+  const { addToCart, isInstitute } = useCart();
   const navigate = useNavigate();
   const [sort, setSort] = useState("recommended");
   const [filter, setFilter] = useState("");
@@ -67,10 +67,10 @@ const ProductGrid = ({ products, catSlug, subSlug, onRemove, isFavoritesPage = f
             const card = { ...item, image: productImage(item) };
             const favouriteActions = isFavoritesPage ? (
               <span className="ds-card-actions">
-                <button type="button" className="ds-btn ds-btn--dark ds-btn--sm" onClick={() => {
-                  addToCart({ _id: itemId, name: item.name, images: [{ url: card.image }], price: item.salePrice || item.price }, 1, "Default", "Default");
-                  navigate("/cart");
-                }}><ShoppingCart aria-hidden="true" /> Add to quote</button>
+                {isInstitute && <button type="button" className="ds-btn ds-btn--dark ds-btn--sm" onClick={() => {
+                  addToCart({ _id: itemId, name: item.name, slug: item.slug, images: [{ url: card.image }] }, 1, "Default", "Default");
+                  navigate("/institute-dashboard?tab=catalogue&view=cart");
+                }}><ShoppingCart aria-hidden="true" /> Add to cart</button>}
                 {onRemove && <button type="button" className="ds-btn ds-btn--outline ds-btn--sm" aria-label={`Remove ${item.name} from favourites`} onClick={() => onRemove(itemId)}><Trash2 aria-hidden="true" /></button>}
               </span>
             ) : null;

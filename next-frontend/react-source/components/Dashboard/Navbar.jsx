@@ -6,11 +6,11 @@ import "./Navbar.jsx.css";
 
 const titles = {
   "/admin": ["Dashboard", "Catalogue, enquiries and site activity at a glance"],
-  "/admin/enquiries": ["Enquiries", "Quote requests and leads submitted on the website"],
-  "/admin/products": ["Products", "Manage products, media, attributes and SEO"],
+  "/admin/enquiries": ["Enquiries", "Cart enquiries and website leads: follow up, assign and track"],
+  "/admin/products": ["Products & services", "Manage the catalogue: media, descriptions, display order and pricing visibility"],
   "/admin/categories": ["Categories", "Top-level catalogue categories"],
   "/admin/subcategories": ["Subcategories", "Product lines within each category"],
-  "/admin/orders": ["Orders", "Online orders and delivery status"],
+  "/admin/orders": ["Past orders", "Archive of orders placed before enquiry-based checkout"],
   "/admin/banners": ["Hero banners", "Homepage slides and media"],
   "/admin/blogs": ["Blogs", "Articles, guides and branding tips"],
 };

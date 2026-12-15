@@ -8,6 +8,7 @@ import '@/styles/design-system.css';
 import '@/styles/admin.css';
 import '@/styles/network.css';
 import '@/styles/ui.css';
+import '@/styles/enquiry.css';
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import { siteUrl } from '@/lib/api';
 // Self-hosted at build time: no runtime Google request and size-adjusted fallbacks (no CLS).

@@ -90,6 +90,8 @@ const settingSchema = new Schema({
   foundingPartnerProgram: { type: Boolean, default: true }, // new sign-ups get the Founding Partner badge/discounts
   reminderDays: { type: [Number], default: [30, 14, 7, 1] },
   homepageSlots: { type: Number, min: 0, max: 48, default: 12 },
+  // Discount for approved institutes on catalogue enquiries (percent off the sale price).
+  instituteDiscountPct: { type: Number, min: 0, max: 90, default: 20 },
   // Money switches: default to fully off. "live" also requires server env approval.
   walletMode: { type: String, enum: ['disabled', 'test', 'live'], default: 'disabled' },
   monetizationEnabled: { type: Boolean, default: false },

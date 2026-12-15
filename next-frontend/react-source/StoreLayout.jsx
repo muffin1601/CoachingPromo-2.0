@@ -14,7 +14,7 @@ const LayoutWrapper = ({ children }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const isAdmin = location.pathname.startsWith("/admin");
-  // Task-focused screens (sign-in, dashboards, quote list, designer) keep the
+  // Task-focused screens (sign-in, dashboards, cart, enquiry, designer) keep the
   // store header and footer but skip the long city list and the chat widget.
   const isAppScreen = APP_SCREENS.some((prefix) => location.pathname === prefix || location.pathname.startsWith(`${prefix}/`));
   const [isLeadFormOpen, setIsLeadFormOpen] = useState(false);

@@ -38,6 +38,7 @@ function publicSettings(settings) {
   const mode = effectiveWalletMode(settings);
   return {
     promoDays: settings.promoDays,
+    instituteDiscountPct: settings.instituteDiscountPct ?? 20,
     registrationOpen: settings.registrationOpen,
     walletMode: mode,
     walletModeConfigured: settings.walletMode,

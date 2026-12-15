@@ -85,6 +85,21 @@ const productSchema = new mongoose.Schema(
     hsnCode: { type: String, default: "" },
     discount: { type: Number, default: 0 },
     isOfferProduct: { type: Boolean, default: false },
+
+    // How the product appears in the institute catalogue (/catalogue).
+    // All optional: products without it show their existing description and
+    // "Contact for pricing".
+    catalogue: {
+      features: { type: [{ type: String, maxlength: 200 }], default: undefined },
+      included: { type: [{ type: String, maxlength: 200 }], default: undefined },
+      suitableFor: { type: [{ type: String, maxlength: 40 }], default: undefined },
+      // Prices are shown to institutes only when an admin turns this on.
+      showPrice: { type: Boolean, default: false },
+      priceNote: { type: String, maxlength: 120, default: "" },
+      // "selection" items are picked or not; "quantity" items take a number of units.
+      quantityMode: { type: String, enum: ["quantity", "selection"], default: "quantity" },
+      sortOrder: { type: Number, default: 0 },
+    },
   },
   { timestamps: true }
 );

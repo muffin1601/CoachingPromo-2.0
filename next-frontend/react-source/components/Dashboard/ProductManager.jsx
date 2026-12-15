@@ -7,6 +7,28 @@ import FormInput from "../../components/Dashboard/FormInput";
 import "../../styles/admin/HeroManager.css";
 import { useConfirm, EmptyState } from "@/components/ui";
 import { AdminPanel, Pagination, SearchInput, SkeletonRows, Thumb, notify, errorMessage } from "@/components/ui/admin";
+import { CatalogueCard, ProductDetail } from "../Enquiry/CatalogueBrowser";
+import { INSTITUTE_TYPE_LABELS } from "../../utils/enquiryApi";
+
+const emptyCatalogue = { features: "", included: "", suitableFor: [], showPrice: false, priceNote: "", quantityMode: "quantity", sortOrder: 0 };
+const lines = (value) => String(value || "").split("\n").map((line) => line.trim()).filter(Boolean);
+
+// The product as institutes will see it in /catalogue, built from the unsaved form.
+function previewProduct(form, categories, subs) {
+  const category = categories.find((item) => item._id === form.category);
+  const subcategory = subs.find((item) => item._id === form.subcategory);
+  const images = (form.images || []).filter((item) => item.type !== "video").map((item) => ({ url: item.url, altText: item.altText }));
+  return {
+    _id: "preview", name: form.name || "Product name", slug: form.slug,
+    description: form.description, image: images[0] || null, images,
+    category: category ? { name: category.name, slug: category.slug } : null,
+    subcategory: subcategory ? { name: subcategory.name, slug: subcategory.slug } : null,
+    attributes: form.attributes, specifications: (form.specifications || []).filter((spec) => spec.key && spec.value),
+    isFeatured: form.isFeatured, features: lines(form.catalogue.features), included: lines(form.catalogue.included),
+    suitableFor: form.catalogue.suitableFor, quantityMode: form.catalogue.quantityMode,
+    pricing: form.catalogue.showPrice ? { show: true, price: Number(form.price) || 0, salePrice: form.salePrice ? Number(form.salePrice) : null, note: form.catalogue.priceNote } : { show: false, note: form.catalogue.priceNote },
+  };
+}
 
 const emptyForm = {
   name: "",
@@ -31,6 +53,7 @@ const emptyForm = {
   hsnCode: "",
   discount: 0,
   isOfferProduct: false,
+  catalogue: emptyCatalogue,
 };
 
 
@@ -51,6 +74,8 @@ const ProductManager = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [form, setForm] = useState(emptyForm);
   const [editId, setEditId] = useState(null);
+  const [preview, setPreview] = useState(false);
+  const setCatalogue = (key, value) => setForm((current) => ({ ...current, catalogue: { ...current.catalogue, [key]: value } }));
 
   // Dependent subs filter by category
   const filteredSubs = useMemo(
@@ -123,6 +148,12 @@ const ProductManager = () => {
         ...form.seo,
         keywords: form.seo.keywords,
       },
+      catalogue: {
+        ...form.catalogue,
+        features: lines(form.catalogue.features),
+        included: lines(form.catalogue.included),
+        sortOrder: Number(form.catalogue.sortOrder) || 0,
+      },
     };
 
     try {
@@ -137,7 +168,7 @@ const ProductManager = () => {
       fetchProducts(page, search);
     } catch (err) {
       console.error(err);
-      notify.error("Save failed");
+      notify.error(`Save failed: ${errorMessage(err)}`);
     }
   };
 
@@ -174,6 +205,15 @@ const ProductManager = () => {
       hsnCode: p.hsnCode || "",
       discount: p.discount || 0,
       isOfferProduct: !!p.isOfferProduct,
+      catalogue: {
+        features: (p.catalogue?.features || []).join("\n"),
+        included: (p.catalogue?.included || []).join("\n"),
+        suitableFor: p.catalogue?.suitableFor || [],
+        showPrice: !!p.catalogue?.showPrice,
+        priceNote: p.catalogue?.priceNote || "",
+        quantityMode: p.catalogue?.quantityMode || "quantity",
+        sortOrder: p.catalogue?.sortOrder ?? 0,
+      },
     });
 
 
@@ -316,13 +356,15 @@ const ProductManager = () => {
                     </div>
                   </td>
                   <td><span className="ui-table__title" style={{ fontWeight: 500 }}>{p.category?.name || "—"}</span>{p.subcategory?.name && <span className="ui-table__sub">{p.subcategory.name}</span>}</td>
-                  <td className="is-num"><span className="adm-price">{p.salePrice ? <>₹{p.salePrice}<s>₹{p.price}</s></> : `₹${p.price}`}</span></td>
+                  <td className="is-num"><span className="adm-price">{p.salePrice ? <>₹{p.salePrice}<s>₹{p.price}</s></> : `₹${p.price}`}</span><span className="ui-table__sub">{p.catalogue?.showPrice ? "Shown to institutes" : "Contact for pricing"}</span></td>
                   <td>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                       <span className={`ui-status ${p.isActive === false ? "" : "ui-status--success"}`}>{p.isActive === false ? "Hidden" : "Active"}</span>
                       {p.isFeatured && <span className="ui-status ui-status--info">Featured</span>}
                       {p.isOfferProduct && <span className="ui-status ui-status--warning">Offer</span>}
+                      {p.catalogue?.quantityMode === "selection" && <span className="ui-status">Select only</span>}
                     </div>
+                    {Number(p.catalogue?.sortOrder) !== 0 && p.catalogue?.sortOrder !== undefined && <span className="ui-table__sub">Display order {p.catalogue.sortOrder}</span>}
                   </td>
                   <td className="is-actions"><div>
                     <button type="button" className="ui-btn ui-btn--secondary ui-btn--sm" onClick={() => handleEdit(p)}><Edit aria-hidden="true" /> Edit</button>
@@ -438,6 +480,36 @@ const ProductManager = () => {
           <label><input type="checkbox" checked={form.isFeatured} onChange={(e) => setForm({ ...form, isFeatured: e.target.checked })}/> Featured</label>
         </div>
 
+        {/* INSTITUTE CATALOGUE */}
+        <h4 style={{ marginTop: 16 }}>Institute catalogue display</h4>
+        <p className="enq-admin-hint">How this item appears in the catalogue at /catalogue. Leave lists empty if you have nothing to add: the product's description and specifications are shown instead.</p>
+        <div className="hm-form-group">
+          <label className="hm-input-label" htmlFor="pm-features">Benefits &amp; features (one per line)</label>
+          <textarea id="pm-features" rows={3} className="hm-select" value={form.catalogue.features} onChange={(e) => setCatalogue("features", e.target.value)} placeholder={"Logo printing or embroidery\nBulk sizes S–XXL"} />
+        </div>
+        <div className="hm-form-group">
+          <label className="hm-input-label" htmlFor="pm-included">What's included (one per line)</label>
+          <textarea id="pm-included" rows={3} className="hm-select" value={form.catalogue.included} onChange={(e) => setCatalogue("included", e.target.value)} />
+        </div>
+        <fieldset className="enq-admin-types">
+          <legend className="hm-input-label">Suitable for</legend>
+          {Object.entries(INSTITUTE_TYPE_LABELS).map(([value, label]) => <label key={value}><input type="checkbox" checked={form.catalogue.suitableFor.includes(value)} onChange={(e) => setCatalogue("suitableFor", e.target.checked ? [...form.catalogue.suitableFor, value] : form.catalogue.suitableFor.filter((item) => item !== value))} /> {label}</label>)}
+        </fieldset>
+        <div className="hm-form-group">
+          <label className="hm-input-label" htmlFor="pm-qmode">Selection type</label>
+          <select id="pm-qmode" className="hm-select" value={form.catalogue.quantityMode} onChange={(e) => setCatalogue("quantityMode", e.target.value)}>
+            <option value="quantity">Quantity (institutes choose how many units)</option>
+            <option value="selection">Select only (a service: selected or not)</option>
+          </select>
+        </div>
+        <label style={{ display: "flex", gap: 8, alignItems: "center", margin: "8px 0" }}><input type="checkbox" checked={form.catalogue.showPrice} onChange={(e) => setCatalogue("showPrice", e.target.checked)} /> Show the price to institutes as an indicative price (otherwise "Contact for pricing")</label>
+        <FormInput label="Price note (optional, e.g. 'per piece, min. 50')" value={form.catalogue.priceNote} onChange={(e) => setCatalogue("priceNote", e.target.value)} />
+        <FormInput label="Display order (lower numbers appear first)" type="number" value={form.catalogue.sortOrder} onChange={(e) => setCatalogue("sortOrder", e.target.value)} />
+        <div className="enq-admin-preview">
+          <div><p className="hm-input-label">Card preview</p><CatalogueCard product={previewProduct(form, categories, subs)} inCart={false} onDetails={() => setPreview(true)} onAdd={() => notify.success("Preview only: nothing was added")} /></div>
+          <button type="button" className="hm-add-btn" onClick={() => setPreview(true)}>Preview detail view</button>
+        </div>
+
         {/* PROMOTION */}
         <h4 style={{ marginTop: 16 }}>Promotion</h4>
         <div style={{ padding: '10px', background: '#fff4e6', border: '1px solid #ffd8a8', borderRadius: '6px' }}>
@@ -493,6 +565,7 @@ const ProductManager = () => {
           {editId ? "Update" : "Save"}
         </button>
       </Modal>
+      {preview && <ProductDetail product={previewProduct(form, categories, subs)} inCart={false} onClose={() => setPreview(false)} onAdd={() => notify.success("Preview only: nothing was added")} />}
     </AdminLayout>
   );
 };

@@ -563,6 +563,12 @@ router.put('/settings', handle(async (req, res) => {
   for (const key of ['registrationOpen', 'autoApprove', 'foundingPartnerProgram']) if (body[key] !== undefined) update[key] = bool(body[key]);
   if (body.reminderDays !== undefined) update.reminderDays = [...new Set((Array.isArray(body.reminderDays) ? body.reminderDays : []).map(value => int(value, { min: 1, max: 120 })).filter(Boolean))].sort((a, b) => b - a).slice(0, 6);
   if (body.homepageSlots !== undefined) update.homepageSlots = int(body.homepageSlots, { min: 0, max: 48 }) ?? fail(400, 'Homepage slots must be 0–48');
+  // Promised to approved institutes on catalogue enquiries; every change is in the audit log.
+  if (body.instituteDiscountPct !== undefined) {
+    const pct = int(body.instituteDiscountPct); // no clamping: an out-of-range value is refused, not silently changed
+    if (pct === undefined || pct < 0 || pct > 90) fail(400, 'Institute discount must be a whole number from 0 to 90');
+    update.instituteDiscountPct = pct;
+  }
   const touchesMoney = MONEY_KEYS.some(key => body[key] !== undefined);
   if (touchesMoney) {
     if (!isSuperAdmin(req.adminUser)) fail(403, 'Only a super admin can change wallet and monetisation settings', 'super_admin_required');

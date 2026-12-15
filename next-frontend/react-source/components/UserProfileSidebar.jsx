@@ -99,7 +99,6 @@ const UserProfileSidebar = ({ isOpen, onClose }) => {
               )}
               {/* <Link to="/profile" onClick={onClose} style={linkStyle}>MY PROFILE</Link> */}
               <Link to="/favorites" onClick={onClose} style={linkStyle}>WISHLIST</Link>
-              <Link to="/cart" onClick={onClose} style={linkStyle}>MY CART</Link>
             </div>
           </div>
 

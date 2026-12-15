@@ -6,7 +6,8 @@ import { instituteApi, setSession } from '@/lib/network-client';
 
 const safeNext = () => {
   const next = new URLSearchParams(window.location.search).get('next') || '';
-  return next.startsWith('/institute-dashboard') ? next : '/institute-dashboard';
+  // Only same-site paths we expect: the dashboard, or back to the enquiry journey.
+  return /^\/(institute-dashboard|checkout|cart|catalogue)(?=$|[/?#])/.test(next) ? next : '/institute-dashboard';
 };
 
 export default function LoginForm() {

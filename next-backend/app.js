@@ -25,7 +25,7 @@ app.get('/ready', (req, res) => {
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 const routes = [
   ['/api/blogs', 'blogRoutes'], ['/api/visitors', 'visitor'], ['/api/users', 'userRoutes'],
-  ['/api/orders', 'orderRoutes'], ['/api/payment', 'paymentRoutes'], ['/api/leads', 'leadRoutes'],
+  ['/api/orders', 'orderRoutes'], ['/api/leads', 'leadRoutes'], ['/api/enquiries', 'enquiryRoutes'],
   ['/api/categories', 'categoryRoutes'], ['/api/subcategories', 'subcategoryRoutes'],
   ['/api/products', 'productRoutes'], ['/api', 'emailRoutes'],
   ['/api/slides', 'bannerRoutes'], ['/api/products-search', 'searchRoutes'],

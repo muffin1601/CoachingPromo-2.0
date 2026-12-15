@@ -3,47 +3,11 @@ const router = express.Router();
 const Order = require("../models/order");
 const { protect, admin } = require("../middleware/authMiddleware");
 
-// @desc    Create new order
+// Online ordering and payment were replaced by enquiry-based checkout
+// (POST /api/enquiries). Existing orders stay readable for admins and owners.
 // @route   POST /api/orders
-// @access  Private
-router.post("/", protect, async (req, res) => {
-  const {
-    orderItems,
-    shippingAddress,
-    billingDetails,
-    gstNumber,
-    paymentMethod,
-    itemsPrice,
-    taxPrice,
-    shippingPrice,
-    totalPrice,
-  } = req.body;
-
-  if (orderItems && orderItems.length === 0) {
-    res.status(400).json({ message: "No order items" });
-    return;
-  } else {
-    try {
-      const order = new Order({
-        orderItems,
-        user: req.user._id,
-        shippingAddress,
-        billingDetails,
-        gstNumber,
-        paymentMethod,
-        itemsPrice,
-        taxPrice,
-        shippingPrice,
-        totalPrice,
-      });
-
-
-      const createdOrder = await order.save();
-      res.status(201).json(createdOrder);
-    } catch (err) {
-      res.status(500).json({ message: err.message });
-    }
-  }
+router.post("/", (req, res) => {
+  res.status(410).json({ message: "Online ordering is no longer available. Please send an enquiry from your cart and our team will contact you.", code: "orders_replaced_by_enquiries" });
 });
 
 // @desc    Get logged in user orders

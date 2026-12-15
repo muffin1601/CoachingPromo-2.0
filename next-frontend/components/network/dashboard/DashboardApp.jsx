@@ -1,13 +1,19 @@
 "use client";
 import { useCallback, useEffect, useState } from 'react';
-import { AlertTriangle, BadgeCheck, Bell, Building2, ClipboardList, Crown, ExternalLink, Eye, Inbox, LayoutDashboard, LogOut, Megaphone, Package, QrCode, Share2, Tag, TrendingUp, Wallet, Clock, Download, MousePointerClick } from 'lucide-react';
+import { AlertTriangle, BadgeCheck, Bell, Building2, ClipboardList, ClipboardCheck, Crown, ShoppingBag, ExternalLink, Eye, Inbox, LayoutDashboard, LogOut, Megaphone, Package, QrCode, Share2, Tag, TrendingUp, Wallet, Clock, Download, MousePointerClick } from 'lucide-react';
 import { getSession, clearSession, instituteApi, downloadFile, formatDate, inr } from '@/lib/network-client';
 import { ProfileTab, ShareTab, OffersTab } from './ProfileTabs';
 import { ProductsTab, RequirementsTab, EnquiriesTab, StatsTab } from './PlanningTabs';
 import { WalletTab, AdsTab, MembershipTab } from './MoneyTabs';
+import InstituteServices from '@/react-source/components/Enquiry/InstituteServices';
+import MyRequests from '@/react-source/components/Enquiry/MyRequests';
+import { useCart } from '@/react-source/context/CartContext';
 
 const TABS = [
-  ['overview', 'Overview', LayoutDashboard], ['profile', 'Profile & page', Building2], ['share', 'Share & QR', QrCode],
+  ['overview', 'Overview', LayoutDashboard],
+  // Ordering from CoachingPromo: catalogue + cart + enquiry, and request status.
+  ['catalogue', 'CoachingPromo catalogue', ShoppingBag], ['requests', 'My requests', ClipboardCheck],
+  ['profile', 'Profile & page', Building2], ['share', 'Share & QR', QrCode],
   ['products', 'Products', Package], ['requirements', 'Requirement planner', ClipboardList], ['offers', 'Offers', Tag],
   ['enquiries', 'Enquiries', Inbox], ['stats', 'Visitor statistics', TrendingUp], ['wallet', 'Wallet', Wallet],
   ['ads', 'Advertising', Megaphone], ['membership', 'Membership', Crown], ['notifications', 'Notifications', Bell],
@@ -17,6 +23,7 @@ export default function DashboardApp() {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [tab, setTabState] = useState('overview');
+  const { cartCount } = useCart();
 
   const load = useCallback(async () => {
     try { setData(await instituteApi('/me')); setError(''); } catch (loadError) { setError(loadError.message); }
@@ -29,7 +36,8 @@ export default function DashboardApp() {
   }, [load]);
   const setTab = key => {
     setTabState(key);
-    const url = new URL(window.location.href); url.searchParams.set('tab', key); window.history.replaceState(null, '', url);
+    // Only the tab survives a tab change: drop the catalogue's own view/filter parameters.
+    const url = new URL(window.location.pathname, window.location.origin); url.searchParams.set('tab', key); window.history.replaceState(null, '', url);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
   const logout = () => { clearSession(); window.location.href = '/institutes/login'; };
@@ -46,7 +54,7 @@ export default function DashboardApp() {
         <span className="nw-logo">{inst.logo ? <img src={inst.logo} alt="" width="44" height="44" /> : <span aria-hidden="true">{inst.name.slice(0, 1)}</span>}</span>
         <span><strong>{inst.name}</strong><small>{inst.city}</small></span>
       </div>
-      <nav aria-label="Dashboard"><ul>{TABS.map(([key, label, Icon]) => <li key={key}><button type="button" className={tab === key ? 'is-active' : ''} aria-current={tab === key ? 'page' : undefined} onClick={() => setTab(key)}><Icon aria-hidden="true" /><span>{label}</span>{key === 'enquiries' && data.counts.enquiriesNew > 0 && <em>{data.counts.enquiriesNew}</em>}{key === 'notifications' && data.counts.unreadNotifications > 0 && <em>{data.counts.unreadNotifications}</em>}</button></li>)}</ul></nav>
+      <nav aria-label="Dashboard"><ul>{TABS.map(([key, label, Icon]) => <li key={key}><button type="button" className={tab === key ? 'is-active' : ''} aria-current={tab === key ? 'page' : undefined} onClick={() => setTab(key)}><Icon aria-hidden="true" /><span>{label}</span>{key === 'enquiries' && data.counts.enquiriesNew > 0 && <em>{data.counts.enquiriesNew}</em>}{key === 'notifications' && data.counts.unreadNotifications > 0 && <em>{data.counts.unreadNotifications}</em>}{key === 'catalogue' && cartCount > 0 && <em aria-label={`${cartCount} in cart`}>{cartCount}</em>}</button></li>)}</ul></nav>
       <div className="nw-dash__side-foot">
         {inst.status === 'approved' && <a href={data.publicUrl} target="_blank" rel="noopener noreferrer" className="ds-btn ds-btn--outline ds-btn--sm ds-btn--block"><ExternalLink aria-hidden="true" /> View public page</a>}
         <button type="button" className="ds-btn ds-btn--ghost ds-btn--sm" onClick={logout}><LogOut aria-hidden="true" /> Sign out</button>
@@ -55,6 +63,8 @@ export default function DashboardApp() {
     <main className="nw-dash__main">
       <StatusBanner data={data} reload={load} />
       {tab === 'overview' && <Overview {...ctx} />}
+      {tab === 'catalogue' && <InstituteServices readOnly={readOnly} onViewRequests={() => setTab('requests')} />}
+      {tab === 'requests' && <section aria-labelledby="rq-title"><header className="nw-dash__head"><h1 id="rq-title">My requests to CoachingPromo</h1><p className="nw-muted">Enquiries you sent from your cart, with their latest status.</p></header><MyRequests onBrowse={() => setTab('catalogue')} /></section>}
       {tab === 'profile' && <ProfileTab {...ctx} />}
       {tab === 'share' && <ShareTab {...ctx} />}
       {tab === 'products' && <ProductsTab {...ctx} />}
@@ -119,6 +129,11 @@ function Overview({ data, setTab }) {
         <h2>Make your page stand out <small className="nw-muted">{done}/{checklist.length}</small></h2>
         <ul className="nw-checklist">{checklist.map(([label, ok, target]) => <li key={label} className={ok ? 'is-done' : ''}><BadgeCheck aria-hidden="true" /><button type="button" className="nw-link" onClick={() => setTab(target)}>{label}</button></li>)}</ul>
       </div>
+    </div>
+    <div className="nw-card nw-cta-card">
+      <ShoppingBag aria-hidden="true" />
+      <div><h2>Need promotional products for your institute?</h2><p className="nw-muted">Browse T-shirts, bags, diaries and more, add what you need to your cart and send us one enquiry. No online payment.</p></div>
+      <button type="button" className="ds-btn ds-btn--primary" onClick={() => setTab('catalogue')}>Browse the catalogue</button>
     </div>
     <div className="nw-card nw-cta-card">
       <Share2 aria-hidden="true" />

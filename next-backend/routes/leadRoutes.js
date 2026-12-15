@@ -117,8 +117,14 @@ router.patch("/:id/status", protect, admin, async (req, res) => {
   if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ message: "Invalid enquiry id" });
   if (!LEAD_STATUSES.includes(status)) return res.status(400).json({ message: `Status must be one of: ${LEAD_STATUSES.join(", ")}` });
   try {
-    const lead = await Lead.findByIdAndUpdate(req.params.id, { $set: { status } }, { new: true, runValidators: true });
+    const lead = await Lead.findById(req.params.id);
     if (!lead) return res.status(404).json({ message: "Enquiry not found" });
+    const previous = lead.status || "New";
+    if (previous !== status) {
+      lead.status = status;
+      lead.history.push({ action: "status", from: previous, to: status, by: req.user._id, byName: req.user.name || req.user.email || "Admin" });
+      await lead.save();
+    }
     res.json({ _id: lead._id, status: lead.status });
   } catch (err) {
     res.status(500).json({ message: "Server error" });

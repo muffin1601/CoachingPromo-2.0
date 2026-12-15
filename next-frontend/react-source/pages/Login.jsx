@@ -41,7 +41,7 @@ const Login = ({ onLoginSuccess }) => {
     <AuthShell
       eyebrow="Customer account"
       title="Sign in to CoachingPromo"
-      subtitle="Track your quote list and saved products."
+      subtitle="Keep your saved products and quote requests in one place."
       footer={<>
         <p>New to CoachingPromo? <Link to="/register">Create an account</Link></p>
         <p>Run an institute? <Link to="/institutes/login">Institute partner sign in</Link></p>

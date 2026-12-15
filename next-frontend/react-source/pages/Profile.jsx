@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { Heart, KeyRound, LayoutDashboard, LogOut, MessageSquareText, Pencil, ShoppingBag, UserRound } from "lucide-react";
+import { Heart, KeyRound, LayoutDashboard, LogOut, MessageSquareText, Pencil, UserRound } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { Link, useNavigate } from "@/lib/react-router";
 import { Alert, EmptyState, Field, PasswordInput, SubmitButton } from "@/components/ui";
@@ -83,7 +83,7 @@ const Profile = () => {
                 <Link to="/register" className="ds-btn ds-btn--outline">Create an account</Link>
               </div>}
             >
-              Your account keeps your quote list and saved products together.
+              Your account keeps your saved products together.
             </EmptyState>
           </div>
         </div>
@@ -111,7 +111,6 @@ const Profile = () => {
           <p>Pick up where you left off.</p>
           <div className="ui-tiles">
             {isAdmin && <Link to="/admin" className="ui-tile"><LayoutDashboard aria-hidden="true" /><span><strong>Admin panel</strong><small>Catalogue, enquiries and the institute network</small></span></Link>}
-            <Link to="/cart" className="ui-tile"><ShoppingBag aria-hidden="true" /><span><strong>Quote list</strong><small>Products you want priced together</small></span></Link>
             <Link to="/favorites" className="ui-tile"><Heart aria-hidden="true" /><span><strong>Favourites</strong><small>Products you saved for later</small></span></Link>
             {!isAdmin && <Link to="/contact" className="ui-tile"><MessageSquareText aria-hidden="true" /><span><strong>Request a quotation</strong><small>Tell us the product, quantity and city</small></span></Link>}
           </div>
