@@ -339,6 +339,8 @@ test('admins can change the discount; past enquiries keep the % they were sent w
   assert.equal(saved.status, 200);
   assert.equal((await saved.json()).instituteDiscountPct, 15);
   assert.equal((await (await call('GET', '/api/products/catalogue')).json()).instituteDiscountPct, 15);
+  // The homepage registration announcement reads the same live figure.
+  assert.equal((await (await call('GET', '/api/network/public/settings')).json()).instituteDiscountPct, 15);
   const second = await (await submit(valid({ items: [{ product: String(onSale._id), qty: 1 }] }))).json();
   assert.equal(second.discountPct, 15);
   assert.equal((await Lead.findById(second.id).lean()).items[0].unitPrice, 340);

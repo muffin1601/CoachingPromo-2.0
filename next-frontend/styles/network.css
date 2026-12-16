@@ -479,3 +479,42 @@
 .cp-store.cp-square .nwa-nav a:hover { border-color:var(--ds-line-2); background:var(--ds-bg-2); }
 .cp-store.cp-square .nwa-nav a.is-active { border-color:var(--ds-navy-900); }
 @media (max-width:760px) { .cp-store.cp-square .nwa-nav { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:thin; } }
+
+/* ---------- Homepage: "Register your institute free" announcement ---------- */
+.cp-store.cp-square .cp-announce { background:linear-gradient(90deg,var(--ds-accent-600),#d9480f); color:#fff; }
+.cp-store.cp-square .cp-announce__inner { display:flex; align-items:center; justify-content:center; gap:12px; min-height:46px; padding-block:6px; text-align:center; }
+.cp-store.cp-square .cp-announce__icon { flex:none; width:18px; height:18px; }
+.cp-store.cp-square .cp-announce p { margin:0; color:#fff; font-size:15px; line-height:1.4; }
+.cp-store.cp-square .cp-announce p :is(strong,b) { color:#fff; font-weight:700; }
+.cp-store.cp-square .cp-announce__cta { display:inline-flex; flex:none; align-items:center; gap:6px; min-height:32px; padding:0 14px; border-radius:var(--ds-r-pill) !important; background:#fff; color:var(--ds-accent-700); font-size:14px; font-weight:700; text-decoration:none; transition:background 160ms var(--ds-ease); }
+.cp-store.cp-square .cp-announce__cta:hover { background:var(--ds-accent-50); color:var(--ds-accent-700); }
+.cp-store.cp-square .cp-announce__cta svg { width:15px; height:15px; }
+
+.cp-store.cp-square .cp-register-band { padding-block:clamp(36px,5vw,60px); background:var(--ds-navy-900); color:#fff; }
+.cp-store.cp-square .cp-register-band__inner { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(28px,5vw,64px); align-items:center; }
+.cp-store.cp-square .cp-register-band__eyebrow { display:inline-flex; align-items:center; gap:8px; margin:0 0 12px; padding:4px 12px; border-radius:var(--ds-r-pill) !important; background:rgba(234,88,12,.18); color:#fdba8c; font-size:13px; font-weight:700; letter-spacing:.02em; }
+.cp-store.cp-square .cp-register-band__eyebrow svg { width:15px; height:15px; }
+.cp-store.cp-square .cp-register-band h2 { margin:0 0 12px; color:#fff; font-size:clamp(26px,3.4vw,40px); line-height:1.15; }
+.cp-store.cp-square .cp-register-band h2 em { color:#fdba8c; font-style:normal; }
+.cp-store.cp-square .cp-register-band__copy > p:not([class]) { max-width:56ch; margin:0 0 22px; color:var(--ds-navy-100); font-size:16.5px; line-height:1.6; }
+.cp-store.cp-square .cp-register-band__actions { display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px; }
+.cp-store.cp-square .cp-register-band__signin { color:#fff; font-size:15px; font-weight:600; text-decoration:underline; text-underline-offset:4px; }
+.cp-store.cp-square .cp-register-band__signin:hover { color:#fdba8c; }
+.cp-store.cp-square .cp-register-band__fine { display:flex; align-items:center; gap:8px; margin:16px 0 0; color:var(--ds-navy-100); font-size:13.5px; }
+.cp-store.cp-square .cp-register-band__fine svg { width:16px; height:16px; color:#86efac; }
+.cp-store.cp-square .cp-register-band__list { display:grid; gap:10px; margin:0; padding:0; list-style:none; }
+.cp-store.cp-square .cp-register-band__list li { display:flex; align-items:flex-start; gap:14px; padding:14px 16px; border:1px solid rgba(255,255,255,.12); border-radius:var(--ds-r-lg) !important; background:rgba(255,255,255,.05); }
+.cp-store.cp-square .cp-register-band__list svg { flex:none; width:22px; height:22px; margin-top:2px; color:#fdba8c; }
+.cp-store.cp-square .cp-register-band__list strong { display:block; color:#fff; font-size:15.5px; }
+.cp-store.cp-square .cp-register-band__list small { display:block; color:var(--ds-navy-100); font-size:13.5px; line-height:1.5; }
+@media (max-width: 900px) {
+  .cp-store.cp-square .cp-register-band__inner { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width: 600px) {
+  .cp-store.cp-square .cp-announce__extra { display:none; } /* keep the bar to one line on phones */
+  .cp-store.cp-square .cp-announce__inner { justify-content:space-between; text-align:left; }
+  .cp-store.cp-square .cp-announce__icon { display:none; }
+  .cp-store.cp-square .cp-announce p { font-size:14px; white-space:nowrap; }
+  .cp-store.cp-square .cp-announce__cta { padding:0 12px; font-size:13.5px; }
+  .cp-store.cp-square .cp-register-band__actions .ds-btn { width:100%; justify-content:center; }
+}

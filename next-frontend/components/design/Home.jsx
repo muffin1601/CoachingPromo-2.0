@@ -6,6 +6,7 @@ import {
   Headphones, Layers, MessageCircle, Palette, PenTool, Phone, School, Shirt, Star, Tag, Truck, Users, Wallet,
 } from 'lucide-react';
 import Hero from './Hero';
+import HeroSlider from './HeroSlider';
 import Categories from './Categories';
 import ProductCard from './ProductCard';
 import PageMeta from '@/react-source/components/PageMeta';
@@ -13,6 +14,7 @@ import CatalogueCTA from '@/react-source/components/CatalogueCTA';
 import BlogSection from '@/react-source/components/BlogSection';
 import HomeFAQ from '@/react-source/components/HomeFAQ';
 import EducationPartners from '@/components/network/EducationPartners';
+import RegisterAnnouncement, { RegisterAnnouncementBar } from '@/components/network/RegisterAnnouncement';
 const EnquiryModal = lazy(() => import('@/react-source/components/EnquiryModal'));
 
 const values = [
@@ -106,14 +108,17 @@ function SectionHead({ eyebrow, title, lead, id, action, center }) {
   </div>;
 }
 
-export default function Home({ catalogue = {}, partners = null }) {
+export default function Home({ catalogue = {}, partners = null, offer = null, slides = [] }) {
   const { featured = [], offers = [], productCount = 0 } = catalogue;
   const [quote, setQuote] = useState(null);
   const openQuote = (product) => setQuote({ productName: product?.name, image: product?.image || '/assets/enquiry.webp' });
   return <div className="cp-home">
     <PageMeta title="Promotional Products for Coaching Institutes - CoachingPromo" description="Custom T-shirts, Bags, Stationery & Gifts for Coaching Institutes. Fast delivery, bulk orders & logo branding. Boost your Coaching brand today!" canonical={process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'} />
 
-    <Hero productCount={productCount} />
+    <RegisterAnnouncementBar offer={offer} />
+    {/* Admin-managed slides when there are any; otherwise the built-in hero. */}
+    {slides.length ? <HeroSlider slides={slides} /> : <Hero productCount={productCount} />}
+    <RegisterAnnouncement offer={offer} />
 
     <section className="ds-values" aria-label="Why institutes order from us">
       <div className="ds-container"><ul>{values.map(([Icon, title, text]) => <li key={title}><Icon aria-hidden="true" /><span><strong>{title}</strong><small>{text}</small></span></li>)}</ul></div>

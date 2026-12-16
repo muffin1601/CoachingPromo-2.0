@@ -15,6 +15,40 @@ try {
 
 const upload = multer({ storage: multer.memoryStorage() });
 
+// Optional slide fields. A button link must be a site path or an http(s) URL
+// (never javascript: or similar).
+const clean = (value, max) => (typeof value === "string" ? value.trim().slice(0, max) : "");
+function slideExtras(body = {}) {
+  const extras = {};
+  if (body.alt !== undefined) extras.alt = clean(body.alt, 160);
+  if (body.buttonText !== undefined) extras.buttonText = clean(body.buttonText, 40);
+  if (body.link !== undefined) {
+    const link = clean(body.link, 300);
+    if (link && !/^\/(?!\/)/.test(link) && !/^https?:\/\//i.test(link)) {
+      const error = new Error("Button link must start with / (a page on this site) or https://");
+      error.status = 400;
+      throw error;
+    }
+    extras.link = link;
+  }
+  if (body.isActive !== undefined) extras.isActive = body.isActive !== false && body.isActive !== "false";
+  return extras;
+}
+
+// Public homepage slider: active slides only, in order.
+router.get("/active", async (req, res) => {
+  try {
+    const slides = await Slide.find({ isActive: { $ne: false } }).sort({ id: 1 });
+    res.set("Cache-Control", "public, max-age=60");
+    res.json(slides.map((slide) => {
+      const { id, type, title, subtitle, src, alt, buttonText, link } = slide.toJSON();
+      return { id, type: type || "image", title: title || "", subtitle: subtitle || "", src, alt: alt || "", buttonText: buttonText || "", link: link || "" };
+    }));
+  } catch (err) {
+    res.status(500).json({ message: "Could not load slides" });
+  }
+});
+
 //  Upload route
 router.post("/upload", protect, admin, upload.single("file"), async (req, res) => {
   if (!req.file) {
@@ -88,12 +122,13 @@ router.post("/post-all", protect, admin, async (req, res) => {
       title: req.body.title,
       subtitle: req.body.subtitle,
       src: req.body.src,
+      ...slideExtras(req.body),
     });
 
     const newSlide = await slide.save();
     res.status(201).json(newSlide);
   } catch (err) {
-    res.status(400).json({ message: err.message });
+    res.status(err.status || 400).json({ message: err.message });
   }
 });
 
@@ -107,11 +142,13 @@ router.put("/update/:id", protect, admin, async (req, res) => {
     slide.subtitle = req.body.subtitle || slide.subtitle;
     slide.type = req.body.type || slide.type;
     slide.src = req.body.src || slide.src;
+    // Optional fields can be cleared, so they are set whenever they are sent.
+    Object.assign(slide, slideExtras(req.body));
 
     const updatedSlide = await slide.save();
     res.json(updatedSlide);
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    res.status(err.status || 500).json({ message: err.message });
   }
 });
 

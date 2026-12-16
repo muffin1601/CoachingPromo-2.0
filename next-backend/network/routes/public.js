@@ -19,8 +19,8 @@ const cacheFor = seconds => (req, res, next) => { res.setHeader('Cache-Control',
 
 router.get('/settings', handle(async (req, res) => {
   const settings = await getSettings();
-  const { promoDays, registrationOpen } = publicSettings(settings);
-  res.json({ promoDays, registrationOpen });
+  const { promoDays, registrationOpen, instituteDiscountPct } = publicSettings(settings);
+  res.json({ promoDays, registrationOpen, instituteDiscountPct });
 }));
 
 router.get('/directory', cacheFor(120), handle(async (req, res) => {

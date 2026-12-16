@@ -81,3 +81,10 @@ export async function getHomeCatalogue() {
     productCount: all?.total || 0,
   };
 }
+
+// Homepage hero slides (Admin → Hero banners). Optional: on any failure the
+// homepage falls back to its built-in hero.
+export async function getHeroSlides() {
+  const slides = await get('/api/slides/active', { next: { revalidate: 60 } }).catch(() => null);
+  return Array.isArray(slides) ? slides.filter(slide => slide?.src) : [];
+}

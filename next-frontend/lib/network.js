@@ -22,6 +22,9 @@ export const listInstitutes = ({ city, type, q, page } = {}) => {
 export const getHomepagePartners = () => get('/homepage-partners', { revalidate: 60 }).catch(() => null);
 export const getPublicPlans = () => get('/plans', { revalidate: 300 }).catch(() => []);
 export const getNetworkSettings = () => get('/settings', { revalidate: 300 }).catch(() => ({ promoDays: 120, registrationOpen: true }));
+// Homepage offer: refreshed every minute so a changed discount shows quickly.
+// On failure, return null so the page never advertises figures it could not confirm.
+export const getRegistrationOffer = () => get('/settings', { revalidate: 60 }).catch(() => null);
 
 export const TYPE_OPTIONS = [
   ['coaching-institute', 'Coaching Institute'], ['school', 'School'], ['college', 'College / University'],
