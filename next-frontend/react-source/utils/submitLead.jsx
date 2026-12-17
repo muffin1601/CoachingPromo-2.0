@@ -10,11 +10,10 @@ const EXTRA_FIELDS = [
 ];
 
 // Every website lead goes through here.
-// 1. It is saved to CoachingPromo's database first (Admin → Enquiries), and the
-//    sales team is emailed from there. If this fails, the error is thrown so
-//    the form can tell the visitor; nothing is silently lost.
-// 2. The external CRM is then notified. A CRM outage never blocks the visitor:
-//    the lead is already saved.
+// 1. It is saved to CoachingPromo's database (Admin → Enquiries), and the sales
+//    team is emailed from there.
+// 2. It is sent to the central CRM (source "CoachingPromo") — also when step 1
+//    has a server outage. The form only reports failure when neither stored it.
 // Pass `notify: false` when the caller sends its own email (e.g. with a PDF).
 export async function submitLead(data, { notify = true } = {}) {
   const phone = String(data.phone || data.mobile || "").trim();
@@ -23,20 +22,46 @@ export async function submitLead(data, { notify = true } = {}) {
   const message = [data.message, ...extras].filter(Boolean).join("\n");
   const name = String(data.name || "").trim() || String(data.companyname || "").trim() || `${data.source || "Website"} visitor`;
 
-  await axios.post(`${apiPath}/leads`, {
-    name, email, mobile: phone,
-    companyname: data.companyname || "",
-    location: data.location || "",
-    message,
-    productInterest: data.productInterest || data.requirement || data.productType || data.source || "Website enquiry",
-    source: data.source || "Website",
-    items: data.items,
-    notify,
-  });
+  const source = data.source || "Website";
+  let saved = null;
+  let saveError = null;
+  try {
+    const { data: result } = await axios.post(`${apiPath}/leads`, {
+      name, email, mobile: phone,
+      companyname: data.companyname || "",
+      location: data.location || "",
+      message,
+      productInterest: data.productInterest || data.requirement || data.productType || data.source || "Website enquiry",
+      source,
+      items: data.items,
+      notify,
+    });
+    saved = result;
+  } catch (error) {
+    saveError = error;
+  }
+  // A validation error from our own backend is the visitor's to fix: show it and send nothing.
+  const status = saveError?.response?.status;
+  if (saveError && status && status < 500 && status !== 429) throw saveError;
 
-  // Same payload shape the CRM has always received.
-  const crmPayload = { name, email, phone, companyname: data.companyname || "", location: data.location || "", message, source: data.source || "Website" };
-  await Promise.allSettled([axios.post("/api/crm", crmPayload, { headers: { "Content-Type": "application/json" } })]);
+  // The central CRM receives every lead, including when our own backend is down.
+  const crmPayload = {
+    name, email, phone, companyname: data.companyname || "", location: data.location || "", message, source,
+    formName: source,
+    productName: data.productInterest || data.productType || undefined,
+    quantity: data.quantity || undefined,
+    pageUrl: typeof window !== "undefined" ? window.location.href : undefined,
+    externalId: saved?.lead?._id ? `lead-${saved.lead._id}` : undefined,
+  };
+  let crmOk = false;
+  try {
+    const res = await axios.post("/api/crm", crmPayload, { headers: { "Content-Type": "application/json" } });
+    crmOk = res.status >= 200 && res.status < 300;
+  } catch (error) {
+    console.error("CRM lead submission failed", error?.response?.status ?? error?.message);
+  }
+  // Only fail the form if the lead reached neither our database nor the CRM.
+  if (saveError && !crmOk) throw saveError;
 }
 
 export const leadErrorMessage = (error) => error?.response?.data?.message || "Something went wrong. Please try again, or call us on +91 87507 08222.";

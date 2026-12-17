@@ -122,7 +122,9 @@ export default function EnquiryForm({ onEditCart, onBrowse, onViewRequests, onDo
       setResult({ ...data, email: form.email.trim() });
       // Best-effort copy to the external CRM, as the earlier quote form did.
       const message = [`Enquiry ${data.referenceNo}`, ...cartItems.map((item) => `- ${item.quantityMode === "selection" ? "Selected" : `${item.qty} x`} ${item.name}${variantText(item) ? ` (${variantText(item)})` : ""}`), form.message && `Notes: ${form.message}`].filter(Boolean).join("\n");
-      fetch("/api/crm", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: form.contactName, email: form.email, phone: form.mobile, companyname: form.instituteName, location: form.city, message, source: "cart-enquiry" }), keepalive: true }).catch(() => {});
+      fetch("/api/crm", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: form.contactName, email: form.email, phone: form.mobile, companyname: form.instituteName, location: form.city, message, formName: "Institute cart enquiry", pageUrl: window.location.href, externalId: data.referenceNo ? `enquiry-${data.referenceNo}` : undefined }), keepalive: true })
+        .then((res) => { if (!res.ok) console.error("CRM enquiry copy failed", res.status); })
+        .catch((err) => console.error("CRM enquiry copy failed", err?.message));
       window.gtag?.("event", "generate_lead", { source: "cart-enquiry", items: cartItems.length });
       clearCart(); // only after the enquiry is saved
       attemptKey.current = null;
