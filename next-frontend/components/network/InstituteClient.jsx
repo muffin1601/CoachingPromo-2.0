@@ -64,15 +64,26 @@ export function EnquiryForm({ slug, name, offers = [] }) {
   const [error, setError] = useState('');
   const submit = async event => {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    const fields = Object.fromEntries(new FormData(event.currentTarget));
+    const source = new URLSearchParams(window.location.search).get('ref') || 'direct';
     setState('sending'); setError('');
     try {
       const response = await fetch(`/api/network/public/institutes/${encodeURIComponent(slug)}/enquiries`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...Object.fromEntries(form), source: new URLSearchParams(window.location.search).get('ref') || 'direct' }),
+        body: JSON.stringify({ ...fields, source }),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.message || 'Could not send your enquiry.');
+      // Best-effort copy to the central CRM, tagged with the institute it was sent to.
+      // Only for enquiries the backend stored (it returns no id for spam-trap hits).
+      if (data.id) {
+        const message = [`Institute: ${name} (${slug})`, fields.interest && `Interested in: ${fields.interest}`, `Referral source: ${source}`, fields.message && `Message: ${fields.message}`].filter(Boolean).join('\n');
+        fetch('/api/crm', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+          body: JSON.stringify({ name: fields.name, phone: fields.phone, email: fields.email, message, productName: fields.interest || undefined, category: `Institute: ${name}`, formName: 'Institute page enquiry', pageUrl: window.location.href, externalId: `institute-enquiry-${data.id}` }),
+        }).then(res => { if (!res.ok) console.error('CRM institute enquiry copy failed', res.status); })
+          .catch(err => console.error('CRM institute enquiry copy failed', err?.message));
+      }
       setState('sent');
     } catch (submitError) { setError(submitError.message); setState('idle'); }
   };

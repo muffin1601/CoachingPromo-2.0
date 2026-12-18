@@ -150,7 +150,8 @@ router.post('/institutes/:slug/enquiries', rateLimit({ key: 'inst-enquiry', wind
   const enquiry = await InstituteEnquiry.create({ institute: institute._id, name, phone, email, message: str(req.body.message, 1500), interest: str(req.body.interest, 120), source });
   await tracking.record(institute._id, 'enquiry', source);
   await notify({ institute: institute._id, type: 'enquiry.new', title: 'New enquiry from your CoachingPromo page', body: `${name} (${phone}) sent an enquiry${enquiry.interest ? ` about ${enquiry.interest}` : ''}.`, link: '/institute-dashboard?tab=enquiries', emailTo: institute.email });
-  res.status(201).json({ success: true });
+  // The id lets the page copy this enquiry to the central CRM (honeypot hits above get none).
+  res.status(201).json({ success: true, id: enquiry._id });
 }));
 
 // Beacon endpoint for page views, shares, catalogue clicks and ad/homepage stats.
