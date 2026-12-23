@@ -76,7 +76,7 @@ router.post('/register', rateLimit({ key: 'inst-register', windowMs: 60 * 60000,
   await institute.save();
   await sendOtpEmail(institute, code, 'verify');
   await audit({ kind: 'institute', id: String(institute._id), label: email }, 'institute.registered', { entity: { kind: 'Institute', id: String(institute._id) }, institute: institute._id, details: { referredBy: referredBy ? String(referredBy) : undefined, duplicates: institute.possibleDuplicateOf.length } });
-  await notify({ audience: 'admin', type: 'institute.registered', title: 'New institute registration', body: `${institute.name}, ${institute.city} is waiting for approval.${institute.possibleDuplicateOf.length ? ' Possible duplicate — please review.' : ''}`, link: '/admin/network/approvals' });
+  await notify({ audience: 'admin', type: 'institute.registered', title: 'New institute registration', body: `${institute.name}, ${institute.city} is waiting for approval.${institute.possibleDuplicateOf.length ? ' Possible duplicate — please review.' : ''}\n\nContact: ${institute.ownerName}\nEmail: ${institute.email}\nPhone: ${institute.phone}${institute.whatsapp && institute.whatsapp !== institute.phone ? `\nWhatsApp: ${institute.whatsapp}` : ''}`, link: '/admin/network/approvals' });
   res.status(201).json({ ...session(institute), needsVerification: true, ...devOtp(code) });
 }));
 
