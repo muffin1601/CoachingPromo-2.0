@@ -7,7 +7,7 @@ const VerticalToolbarPNG = ({ onSelectTool, activeTool }) => {
   const tools = [
     { id: "upload", icon: <FaUpload />, label: "Upload" },
     { id: "text", icon: <FaFont />, label: "Text" },
-    // { id: "export", icon: <FaSave />, label: "Save" },
+    { id: "export", icon: <FaSave />, label: "Save" },
     { id: "preview", icon: <FaEye />, label: "Preview" },
   ];
 
@@ -19,6 +19,7 @@ const VerticalToolbarPNG = ({ onSelectTool, activeTool }) => {
           className={`vt-btn ${activeTool === id ? "vt-active" : ""}`}
           onClick={() => onSelectTool(id)}
           aria-label={`Select ${label} tool`}
+          aria-pressed={activeTool === id}
         >
           <span className="vt-icon" aria-hidden="true">
             {icon}

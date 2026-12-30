@@ -1,21 +1,16 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { submitLead, leadErrorMessage } from "../utils/submitLead";
+import useFormReady from "../utils/useFormReady";
+import FormStatus from "./FormStatus";
 import { toast } from "react-toastify";
 import "../styles/CatalogueCTA.css";
 import { ArrowRight } from "lucide-react";
 
 const CatalogueCTA = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    companyname: "",
-    location: "",
-  });
-
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const busyRef = useRef(false); // a quick double click can beat the disabled button
+  const [error, setError] = useState("");
+  const ready = useFormReady();
 
   const handleDownload = () => {
     const link = document.createElement("a");
@@ -26,24 +21,26 @@ const CatalogueCTA = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (busyRef.current) return;
+    busyRef.current = true;
+    const form = e.currentTarget;
+    setIsSubmitting(true);
+    setError("");
 
     try {
-      await submitLead({ ...formData, productInterest: "Catalogue download", source: "Catalogue download" });
+      await submitLead({ ...Object.fromEntries(new FormData(form)), productInterest: "Catalogue download", source: "Catalogue download" });
 
       toast.success("Thanks! Catalogue is downloading now…");
 
       handleDownload();
 
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        companyname: "",
-        location: "",
-      });
+      form.reset();
     } catch (error) {
       console.error("Submission failed:", error);
-      toast.error(leadErrorMessage(error));
+      setError(leadErrorMessage(error));
+    } finally {
+      busyRef.current = false;
+      setIsSubmitting(false);
     }
   };
 
@@ -58,7 +55,7 @@ const CatalogueCTA = () => {
             Get the full product catalogue as a PDF. Share your number and city so our team can help with pricing.
           </p>
 
-          <form onSubmit={handleSubmit} className="cta-form">
+          <form method="post" onSubmit={handleSubmit} className="cta-form">
             <div className="form-grid">
               <div className="ui-field">
                 <label className="ui-field__label" htmlFor="catalogue-phone">Mobile number<span className="ui-field__req" aria-hidden="true"> *</span></label>
@@ -69,8 +66,6 @@ const CatalogueCTA = () => {
                   inputMode="numeric"
                   autoComplete="tel"
                   placeholder="10-digit mobile number"
-                  value={formData.phone}
-                  onChange={handleChange}
                   required
                   pattern="\d{10}"
                   title="Enter a 10-digit mobile number"
@@ -84,15 +79,14 @@ const CatalogueCTA = () => {
                   name="location"
                   autoComplete="address-level2"
                   placeholder="e.g. Kota"
-                  value={formData.location}
-                  onChange={handleChange}
                   required
                 />
               </div>
             </div>
-            <button type="submit" className="cta-btn">
-              Download catalogue (PDF) <ArrowRight aria-hidden="true" />
+            <button type="submit" className="cta-btn" autoComplete="off" disabled={!ready || isSubmitting}>
+              {isSubmitting ? "Sending…" : "Download catalogue (PDF)"} <ArrowRight aria-hidden="true" />
             </button>
+            <FormStatus ready={ready} error={error} />
           </form>
         </div>
 

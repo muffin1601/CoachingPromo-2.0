@@ -158,3 +158,50 @@
     grid-template-columns: 1fr;
   }
 }
+
+.preview-card img.preview-canvas {
+  max-width: min(300px, 100%);
+}
+
+@media (max-width: 700px) {
+  .preview-overlay {
+    padding: 12px;
+  }
+
+  .preview-modal {
+    width: 100%;
+    max-width: 100%;
+    padding: 20px 16px;
+  }
+
+  .preview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .preview-card {
+    min-width: 0;
+  }
+}
+
+.preview-details {
+  display: grid;
+  gap: 6px;
+  margin: 22px 0 0;
+  font-size: 14px;
+}
+
+.preview-details > div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.preview-details dt {
+  color: var(--neutral-gray);
+}
+
+.preview-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}

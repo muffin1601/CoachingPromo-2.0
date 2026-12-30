@@ -1,18 +1,14 @@
-import React, { useEffect, useState, lazy, Suspense } from "react";
+import React, { useEffect, useState } from "react";
 import { useParams } from "@/lib/react-router";
 import axios from "axios";
 
-/*  Lazy-load heavy components */
 // Above-the-fold content renders with the server HTML (no Suspense fallback swap).
 import CategoryBanner from "../components/Category/CategoryBanner";
 import SubcategoryGrid from "../components/Category/SubcategoryGrid";
-const CatalogueCTA = lazy(() => import("../components/CatalogueCTA"));
-const WhyChooseUsCategory = lazy(() =>
-  import("../components/Category/WhyChooseUsCategory")
-);
-const CategoryFAQ = lazy(() =>
-  import("../components/Category/CategoryFAQ")
-);
+// Not lazy: the form and what is above it must stay in place while the page loads.
+import WhyChooseUsCategory from "../components/Category/WhyChooseUsCategory";
+import CatalogueCTA from "../components/CatalogueCTA";
+import CategoryFAQ from "../components/Category/CategoryFAQ";
 
 /*  Keep SEO immediate (should NOT be lazy) */
 import SEO from "../components/Category/SEO";
@@ -111,13 +107,9 @@ const bannerImage =
 
       <SubcategoryGrid subcategories={subcategories} catSlug={slug} />
 
-      <Suspense fallback={null}>
-
-        <WhyChooseUsCategory categoryName={category.name} />
-        <CatalogueCTA />
-        <CategoryFAQ categoryName={category.name} />
-
-      </Suspense>
+      <WhyChooseUsCategory categoryName={category.name} />
+      <CatalogueCTA />
+      <CategoryFAQ categoryName={category.name} />
     </>
   );
 };

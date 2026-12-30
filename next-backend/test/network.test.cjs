@@ -649,11 +649,12 @@ test('signed-in customers can update their name and email and change their passw
 
 test('send-email accepts the design PDF as multipart and rejects other files', async () => {
   const pdf = new FormData();
-  pdf.append('pdf', new Blob(['%PDF-1.4 test'], { type: 'application/pdf' }), 'customized-design.pdf');
+  pdf.append('pdf', new Blob(['%PDF-1.3\n3 0 obj\n<</Type /Page>>\nendobj\n4 0 obj\n<</Subtype /Image /Filter /DCTDecode>>\nstream\n\xFF\xD8\xFF', 'x'.repeat(50), '\nendstream\nendobj\n%%EOF'].map(part => Buffer.from(part, 'latin1')), { type: 'application/pdf' }), 'customized-design.pdf');
   pdf.append('companyname', 'Test Co'); pdf.append('phone', '9876512345'); pdf.append('sizes', JSON.stringify({ M: 10, L: 0 }));
   const ok = await fetch(`${base}/api/send-email`, { method: 'POST', body: pdf });
-  // The upload is accepted; the email provider is blocked in tests, so the honest answer is a failure (not a fake success).
-  assert.equal(ok.status, 502);
+  // Stored for delivery. The email provider is blocked in tests, so it must be waiting, not reported as sent.
+  assert.equal(ok.status, 202);
+  assert.equal((await ok.json()).status, 'queued');
   const exe = new FormData();
   exe.append('pdf', new Blob(['MZ'], { type: 'application/x-msdownload' }), 'evil.exe');
   exe.append('phone', '9876512345');

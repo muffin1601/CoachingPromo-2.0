@@ -1,7 +1,6 @@
 "use client";
-import dynamic from 'next/dynamic';
+import CategoryPage from '@/react-source/pages/CategoryPage';
 
-const Page = dynamic(() => import('@/react-source/pages/CategoryPage'), {
-  ssr: true, loading: () => <p role="status">Loading…</p>
-});
-export default function ReactPage({ initialData }) { return <Page initialData={initialData} />; }
+// Imported directly, like the homepage: behind a dynamic boundary the page was
+// removed and drawn again while loading, with everything typed in its form.
+export default function ReactPage({ initialData }) { return <CategoryPage initialData={initialData} />; }

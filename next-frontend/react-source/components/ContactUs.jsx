@@ -1,38 +1,34 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import "../styles/ContactUs.css";
 import { ArrowRight, Clock3, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { submitLead, leadErrorMessage } from "../utils/submitLead";
+import useFormReady from "../utils/useFormReady";
+import FormStatus from "./FormStatus";
 import { toast } from "react-toastify";
 
-const emptyForm = {
-  name: "",
-  email: "",
-  phone: "",
-  companyname: "",
-  location: "",
-  message: "",
-};
-
 const ContactUs = () => {
-  const [formData, setFormData] = useState(emptyForm);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleChange = (event) => {
-    setFormData((current) => ({ ...current, [event.target.name]: event.target.value }));
-  };
+  const busyRef = useRef(false); // a quick double click can beat the disabled button
+  const [error, setError] = useState("");
+  const ready = useFormReady();
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (busyRef.current) return;
+    busyRef.current = true;
+    const form = event.currentTarget;
     setIsSubmitting(true);
+    setError("");
 
     try {
-      await submitLead({ ...formData, source: "Contact page" });
+      await submitLead({ ...Object.fromEntries(new FormData(form)), source: "Contact page" });
       toast.success("Thank you! Our team will be in touch with you shortly.");
-      setFormData(emptyForm);
+      form.reset();
     } catch (error) {
       console.error("Submission failed:", error);
-      toast.error(leadErrorMessage(error));
+      setError(leadErrorMessage(error));
     } finally {
+      busyRef.current = false;
       setIsSubmitting(false);
     }
   };
@@ -77,42 +73,43 @@ const ContactUs = () => {
           <p>Fields marked with an asterisk are required.</p>
         </div>
 
-        <form className="contact-form" onSubmit={handleSubmit}>
+        <form className="contact-form" method="post" onSubmit={handleSubmit}>
           <div className="contact-form-grid">
             <label>
               <span>Full name *</span>
-              <input name="name" type="text" autoComplete="name" placeholder="Your name" value={formData.name} onChange={handleChange} required />
+              <input name="name" type="text" autoComplete="name" placeholder="Your name" required />
             </label>
             <label>
               <span>Institute / company</span>
-              <input name="companyname" type="text" autoComplete="organization" placeholder="Organisation name" value={formData.companyname} onChange={handleChange} />
+              <input name="companyname" type="text" autoComplete="organization" placeholder="Organisation name" />
             </label>
             <label>
               <span>Email address *</span>
-              <input name="email" type="email" autoComplete="email" placeholder="you@institute.com" value={formData.email} onChange={handleChange} required />
+              <input name="email" type="email" autoComplete="email" placeholder="you@institute.com" required />
             </label>
             <label>
               <span>Phone number *</span>
-              <input name="phone" type="tel" inputMode="numeric" autoComplete="tel" placeholder="10-digit mobile number" value={formData.phone} onChange={handleChange} required pattern="[0-9]{10}" title="Phone number must be 10 digits" />
+              <input name="phone" type="tel" inputMode="numeric" autoComplete="tel" placeholder="10-digit mobile number" required pattern="[0-9]{10}" title="Phone number must be 10 digits" />
             </label>
           </div>
 
           <label>
             <span>Delivery city / location *</span>
-            <input name="location" type="text" autoComplete="address-level2" placeholder="City or delivery location" value={formData.location} onChange={handleChange} required />
+            <input name="location" type="text" autoComplete="address-level2" placeholder="City or delivery location" required />
           </label>
 
           <label>
             <span>What do you need?</span>
-            <textarea name="message" placeholder="Product, quantity, branding, budget or required delivery date" value={formData.message} onChange={handleChange} rows={5} />
+            <textarea name="message" placeholder="Product, quantity, branding, budget or required delivery date" rows={5} />
           </label>
 
           <div className="contact-form-footer">
-            <button type="submit" disabled={isSubmitting}>
+            <button type="submit" autoComplete="off" disabled={!ready || isSubmitting}>
               {isSubmitting ? "Sending…" : "Request a callback"} <ArrowRight size={17} aria-hidden="true" />
             </button>
             <p>We only use your details to respond to this enquiry.</p>
           </div>
+          <FormStatus ready={ready} error={error} />
         </form>
       </div>
     </section>

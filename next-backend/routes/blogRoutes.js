@@ -5,6 +5,7 @@ const { protect, admin } = require("../middleware/authMiddleware");
 const Blog = require('../models/blog');
 const multer = require('multer');
 const Comment = require('../models/comment');
+const rateLimit = require('../network/services/rateLimit');
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
@@ -78,7 +79,7 @@ router.get("/:id", async (req, res) => {
 });
 
 // ➤ ADD COMMENT
-router.post("/:id/comments", async (req, res) => {
+router.post("/:id/comments", rateLimit({ key: "blog-comment", windowMs: 10 * 60 * 1000, max: 10 }), async (req, res) => {
   try {
     const { name, comment } = req.body;
 

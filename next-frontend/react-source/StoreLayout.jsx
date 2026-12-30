@@ -10,6 +10,12 @@ const LeadFormModal = lazy(() => import("./components/LeadFormModal"));
 const FloatingButtons = lazy(() => import("./components/FloatingButtons"));
 const APP_SCREENS = ["/login", "/register", "/forgot-password", "/resetpassword", "/profile", "/favorites", "/cart", "/checkout", "/customize", "/institute-dashboard", "/institutes/login", "/institutes/register"];
 
+// Holds the page inside <main>. Keep it: the page can arrive a moment after the
+// scripts start, and when an HTML element waits for it directly, React matches
+// that element twice, gives up (error #418) and rebuilds the whole page, losing
+// anything already typed. A component in between is safe to wait in.
+const PageContent = ({ children }) => children;
+
 const LayoutWrapper = ({ children }) => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -77,7 +83,7 @@ const LayoutWrapper = ({ children }) => {
       )}
 
       <main id="main-content" role="main">
-        {children}
+        <PageContent>{children}</PageContent>
       </main>
 
       {!isAdmin && !isAppScreen && <SupplyCities />}

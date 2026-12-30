@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { CheckCircle2, ChevronDown, ImagePlus, Loader2, MailCheck } from 'lucide-react';
 import { instituteApi, setSession, ApiError } from '@/lib/network-client';
 import { TYPE_OPTIONS } from '@/lib/network';
+import useFormReady from '@/react-source/utils/useFormReady';
+import FormStatus from '@/react-source/components/FormStatus';
 
 const STATES = ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal', 'Andaman and Nicobar Islands', 'Chandigarh', 'Dadra and Nagar Haveli and Daman and Diu', 'Delhi', 'Jammu and Kashmir', 'Ladakh', 'Lakshadweep', 'Puducherry'];
 
@@ -12,6 +14,9 @@ function Field({ label, hint, children, error }) {
 }
 
 export default function RegisterForm() {
+  // The form holds a password: it must never be sent by the browser itself.
+  const ready = useFormReady();
+  const sending = useRef(false); // a quick double click can beat the disabled button
   const [step, setStep] = useState('form');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -38,6 +43,7 @@ export default function RegisterForm() {
 
   const submit = async event => {
     event.preventDefault();
+    if (sending.current) return;
     setError('');
     const form = new FormData(event.currentTarget);
     if (form.get('password') !== form.get('confirmPassword')) { setError('Passwords do not match'); return; }
@@ -49,6 +55,7 @@ export default function RegisterForm() {
     form.set('acceptTerms', form.get('acceptTerms') ? 'true' : 'false');
     form.set('referralCode', refInfo.current.referralCode);
     form.set('source', refInfo.current.source);
+    sending.current = true;
     setBusy(true);
     try {
       const result = await instituteApi('/auth/register', { method: 'POST', auth: false, body: form });
@@ -62,7 +69,7 @@ export default function RegisterForm() {
       setError(submitError.message);
       if (submitError instanceof ApiError && submitError.code === 'email_taken') setTaken(current => ({ ...current, email: true }));
       if (submitError instanceof ApiError && submitError.code === 'phone_taken') setTaken(current => ({ ...current, phone: true }));
-    } finally { setBusy(false); }
+    } finally { sending.current = false; setBusy(false); }
   };
 
   const verify = async event => {
@@ -100,7 +107,7 @@ export default function RegisterForm() {
     <Link href="/institute-dashboard" className="ds-btn ds-btn--primary ds-btn--lg">Go to your dashboard</Link>
   </div>;
 
-  return <form className="nw-card nw-register" onSubmit={submit} encType="multipart/form-data" noValidate={false}>
+  return <form className="nw-card nw-register" method="post" onSubmit={submit} encType="multipart/form-data" noValidate={false}>
     <h2>Register your institute</h2>
     <p className="nw-muted">Takes about 2 minutes. Fields marked optional can be added later.</p>
     <div className="nw-form-grid">
@@ -137,7 +144,8 @@ export default function RegisterForm() {
     <input type="text" name="website_url" tabIndex={-1} autoComplete="off" className="nw-hp" aria-hidden="true" />
     <label className="nw-check"><input type="checkbox" name="acceptTerms" required /> <span>I confirm these details are correct and agree to be listed on CoachingPromo. My basic listing stays free; paid services are optional and never charged automatically.</span></label>
     {error && <p className="nw-error" role="alert">{error}</p>}
-    <button type="submit" className="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" disabled={busy}>{busy ? <><Loader2 className="nw-spin" aria-hidden="true" /> Registering…</> : 'Register for free'}</button>
+    <button type="submit" className="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" autoComplete="off" disabled={!ready || busy}>{busy ? <><Loader2 className="nw-spin" aria-hidden="true" /> Registering…</> : 'Register for free'}</button>
+    <FormStatus ready={ready} />
     <p className="nw-muted nw-center">Already registered? <Link href="/institutes/login">Sign in</Link></p>
   </form>;
 }

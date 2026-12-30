@@ -120,9 +120,9 @@ export default function EnquiryForm({ onEditCart, onBrowse, onViewRequests, onDo
         body: { ...form, items: cartItems.map(({ product, qty, color, size }) => ({ product, qty, color, size })) },
       });
       setResult({ ...data, email: form.email.trim() });
-      // Best-effort copy to the external CRM, as the earlier quote form did.
+      // The backend normally sends the CRM copy; otherwise send it from here.
       const message = [`Enquiry ${data.referenceNo}`, ...cartItems.map((item) => `- ${item.quantityMode === "selection" ? "Selected" : `${item.qty} x`} ${item.name}${variantText(item) ? ` (${variantText(item)})` : ""}`), form.message && `Notes: ${form.message}`].filter(Boolean).join("\n");
-      fetch("/api/crm", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: form.contactName, email: form.email, phone: form.mobile, companyname: form.instituteName, location: form.city, message, formName: "Institute cart enquiry", pageUrl: window.location.href, externalId: data.referenceNo ? `enquiry-${data.referenceNo}` : undefined }), keepalive: true })
+      if (data.crm !== "queued") fetch("/api/crm", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: form.contactName, email: form.email, phone: form.mobile, companyname: form.instituteName, location: form.city, message, formName: "Institute cart enquiry", pageUrl: window.location.href, externalId: data.referenceNo ? `enquiry-${data.referenceNo}` : undefined }), keepalive: true })
         .then((res) => { if (!res.ok) console.error("CRM enquiry copy failed", res.status); })
         .catch((err) => console.error("CRM enquiry copy failed", err?.message));
       window.gtag?.("event", "generate_lead", { source: "cart-enquiry", items: cartItems.length });

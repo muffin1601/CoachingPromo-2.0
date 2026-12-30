@@ -4,48 +4,32 @@ import {
   Shirt,
   RotateCcw,
   ArrowLeftCircle,
-  ArrowRightCircle
+  ArrowRightCircle,
+  Image
 } from "lucide-react";
 
-const ThumbnailGallery = ({ activeIndex, onThumbnailClick }) => {
-  const sideLabels = [
-    {
-      label: "Front View",
-      aria: "Switch to front view",
-      icon: <Shirt size={18} className="tg-icon" aria-hidden="true" />
-    },
-    {
-      label: "Back View",
-      aria: "Switch to back view",
-      icon: <RotateCcw size={18} className="tg-icon" aria-hidden="true" />
-    },
-    {
-      label: "Left View",
-      aria: "Switch to left view",
-      icon: <ArrowLeftCircle size={18} className="tg-icon" aria-hidden="true" />
-    },
-    {
-      label: "Right View",
-      aria: "Switch to right view",
-      icon: <ArrowRightCircle size={18} className="tg-icon" aria-hidden="true" />
-    }
-  ];
+const GARMENT_ICONS = [Shirt, RotateCcw, ArrowLeftCircle, ArrowRightCircle];
 
+const ThumbnailGallery = ({ labels, isGarment, activeIndex, onThumbnailClick }) => {
   return (
     <div className="tg-container">
       <div className="tg-buttons">
 
-        {sideLabels.map((item, index) => (
+        {labels.map((label, index) => {
+          const Icon = isGarment ? GARMENT_ICONS[index] : Image;
+          return (
           <button
-            key={index}
+            key={label}
             className={`tg-btn ${index === activeIndex ? "tg-active" : ""}`}
             onClick={() => onThumbnailClick(index)}
-            aria-label={item.aria}
+            aria-label={`Switch to ${label.toLowerCase()}`}
+            aria-pressed={index === activeIndex}
           >
-            {item.icon}
-            {item.label}
+            <Icon size={18} className="tg-icon" aria-hidden="true" />
+            {label}
           </button>
-        ))}
+          );
+        })}
 
       </div>
     </div>

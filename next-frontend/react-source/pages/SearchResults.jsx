@@ -3,10 +3,10 @@ import { useSearchParams } from "@/lib/react-router";
 import axios from "axios";
 import { Search, SearchX, ChevronRight } from "lucide-react";
 import ProductGrid from "../components/Category/ProductGrid";
+import CatalogueCTA from "../components/CatalogueCTA";
 /* DO NOT lazy-load SEO for Google */
 import SEO from "../components/Category/SEO";
 
-const CatalogueCTA = lazy(() => import("../components/CatalogueCTA"));
 const BlogSection = lazy(() => import("../components/BlogSection"));
 
 const SUGGESTIONS = [
@@ -18,23 +18,28 @@ const SUGGESTIONS = [
   ["Notebooks", "/stationery/notebook"],
 ];
 
-const SearchPage = () => {
+// The server supplies the results, so they do not push the form down later.
+const SearchPage = ({ initialData = null }) => {
   const [params] = useSearchParams();
   const query = (params.get("q") || "").trim();
-  const [products, setProducts] = useState([]);
-  const [status, setStatus] = useState(query ? "loading" : "idle");
+  const supplied = initialData?.query === query ? initialData.products : null;
+  const [found, setProducts] = useState([]);
+  const [progress, setStatus] = useState(query ? "loading" : "idle");
+  const products = supplied || found;
+  const status = supplied ? "done" : progress;
   const [draft, setDraft] = useState(query);
 
   useEffect(() => {
     setDraft(query);
     if (!query) { setProducts([]); setStatus("idle"); return undefined; }
+    if (supplied) return undefined;
     const controller = new AbortController();
     setStatus("loading");
     axios.get(`${process.env.NEXT_PUBLIC_API_PATH || "/api"}/products-search/search`, { params: { q: query }, signal: controller.signal })
       .then((res) => { setProducts(res.data?.results || []); setStatus("done"); })
       .catch((err) => { if (!axios.isCancel(err)) { console.error("Search error", err); setStatus("error"); } });
     return () => controller.abort();
-  }, [query]);
+  }, [query, supplied]);
 
   return (
     <>
@@ -70,8 +75,8 @@ const SearchPage = () => {
         </div>
       )}
 
+      <CatalogueCTA />
       <Suspense fallback={null}>
-        <CatalogueCTA />
         <BlogSection />
       </Suspense>
     </>

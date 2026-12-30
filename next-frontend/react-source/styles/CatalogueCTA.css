@@ -8,8 +8,6 @@
   background: #fff;
   display: flex;
   justify-content: center;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 560px;
 }
 
 .cta-wrapper {
@@ -104,6 +102,11 @@
   opacity: 0.85;
 }
 
+.cta-btn:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
 /* =============================== */
 /*  RESPONSIVE FIXES             */
 /* =============================== */
@@ -120,10 +123,6 @@
 
 /* Tablet landscape */
 @media (max-width: 992px) {
-  .catalogue-cta {
-    contain-intrinsic-size: auto 620px;
-  }
-
   .cta-right {
     padding: 32px;
   }
@@ -187,7 +186,6 @@
   .catalogue-cta {
     width: 100%;
     padding: 0 10px;
-    contain-intrinsic-size: auto 380px;
   }
 
   .cta-wrapper {

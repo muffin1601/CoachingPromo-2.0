@@ -1,4 +1,5 @@
 const { NetworkNotification } = require('../models/engagement');
+const { scrub } = require('./util');
 
 let resendClient;
 function mailer() {
@@ -10,8 +11,13 @@ function mailer() {
 async function sendEmail({ to, subject, text }) {
   const client = mailer();
   if (!client || !to) return false;
-  try { await client.emails.send({ from: process.env.EMAIL_FROM, to, subject, text }); return true; } catch (error) {
-    console.error('[network] email failed:', error.message);
+  try {
+    // Resend reports failures in the result instead of throwing.
+    const { error } = await client.emails.send({ from: process.env.EMAIL_FROM, to, subject, text });
+    if (error) throw new Error(error.message);
+    return true;
+  } catch (error) {
+    console.error('[network] email failed:', scrub(error.message));
     return false;
   }
 }

@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import axios from "./adminHttp";
 import { Search, Phone, Mail, MessageCircle, RefreshCw, Inbox, AlertCircle, X, ExternalLink, Send, AlertTriangle, CheckCircle2, Clock, UserRound, Eye } from "lucide-react";
 import { apiPath, formatDate } from "./adminApi";
+import DeliveryProblems from "./DeliveryProblems";
 import { notify, errorMessage, Pagination } from "@/components/ui/admin";
 
 // Enquiries (GET /api/enquiries): cart enquiries plus every other website
@@ -33,6 +34,8 @@ const HISTORY_TEXT = {
   assigned: (entry) => `Assigned: ${entry.from || "Unassigned"} → ${entry.to}`,
   note: () => "Internal note added",
   contacted: (entry) => `Contacted via ${entry.to}`,
+  "delivery-retry": (entry) => `Message sent again (${entry.to})`,
+  "delivery-dismiss": (entry) => `Undelivered message closed (${entry.to})`,
   "email-retry": (entry) => `Emails re-sent (${entry.to})`,
 };
 
@@ -223,6 +226,8 @@ const EnquiryManager = () => {
   const filtered = search || Object.values(filters).some(Boolean);
 
   return (
+    <>
+    <DeliveryProblems onOpen={setOpenId} />
     <section className="admin-card admin-panel enq-admin">
       <div className="admin-tabs enq-admin__tabs" role="tablist" aria-label="Filter by status">
         {[["", "All", allCount], ...STATUSES.map((status) => [status, status, counts[status] || 0])].map(([value, label, count]) => <button key={label} type="button" role="tab" aria-selected={filters.status === value} className={`admin-tab${filters.status === value ? " is-active" : ""}`} onClick={() => setFilter("status", value)}>{label}<span>{count}</span></button>)}
@@ -279,6 +284,7 @@ const EnquiryManager = () => {
       <Pagination page={data.page || page} totalPages={data.totalPages} onPage={(next) => { if (next >= 1 && next <= data.totalPages) setPage(next); }} summary={`${data.total || 0} enquir${data.total === 1 ? "y" : "ies"}`} />
       {openId && <EnquiryDrawer id={openId} team={team} onClose={() => { setOpenId(null); load(); }} onChanged={replaceRow} />}
     </section>
+    </>
   );
 };
 

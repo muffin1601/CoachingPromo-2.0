@@ -53,6 +53,7 @@ const VerticalToolbar = ({ onSelectTool, activeTool, flag, productType }) => {
           className={`vt-btn ${activeTool === id ? "vt-active" : ""}`}
           onClick={() => onSelectTool(id)}
           aria-label={`Select ${label} tool`}
+          aria-pressed={activeTool === id}
         >
           <span className="vt-icon" aria-hidden="true">{icon}</span>
           <span className="vt-label">{label}</span>

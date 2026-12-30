@@ -1,8 +1,9 @@
 const express = require('express');
 const InstituteData = require('../models/institutedata');
+const rateLimit = require('../network/services/rateLimit');
 const router = express.Router();
 
-router.post("/register-institute", async (req, res) => {
+router.post("/register-institute", rateLimit({ key: "register-institute", windowMs: 10 * 60 * 1000, max: 10 }), async (req, res) => {
   try {
     const { name, email, phone, address, category, description } = req.body;
 

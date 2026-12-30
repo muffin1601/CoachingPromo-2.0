@@ -28,7 +28,10 @@ const enquirySchema = new Schema({
   interest: { type: String, maxlength: 120, default: '' },
   source: { type: String, maxlength: 40, default: 'direct' },
   status: { type: String, enum: ['new', 'contacted', 'closed'], default: 'new' },
+  // Messages not yet moved to the delivery queue (services/deliveries.js).
+  outbox: { type: [Schema.Types.Mixed], default: undefined, select: false },
 }, { timestamps: true });
+enquirySchema.index({ createdAt: 1 }, { partialFilterExpression: { outbox: { $exists: true } } });
 enquirySchema.index({ institute: 1, createdAt: -1 });
 enquirySchema.index({ createdAt: -1 });
 

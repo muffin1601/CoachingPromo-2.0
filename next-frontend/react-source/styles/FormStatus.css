@@ -1,0 +1,26 @@
+.form-status {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Takes no room until it is shown, so a normal load does not move the page. */
+.form-status--wait {
+  max-height: 0;
+  margin: 0;
+  overflow: hidden;
+  visibility: hidden;
+  animation: form-status-show 0s 3s forwards;
+}
+
+.form-status--error {
+  scroll-margin-bottom: 120px; /* clear of the chat button */
+  padding: 10px 14px;
+  border: 1px solid #d81212;
+  background: #fdf1f1;
+  color: #a30f0f;
+}
+
+@keyframes form-status-show {
+  to { max-height: 8em; margin-top: 12px; visibility: visible; }
+}

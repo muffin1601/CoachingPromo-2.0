@@ -84,6 +84,10 @@ const leadSchema = new mongoose.Schema(
     },
     // Same key from a retried or double-clicked submit returns the first enquiry.
     idempotencyKey: { type: String, maxlength: 80, select: false },
+    // Messages not yet moved to the delivery queue (services/deliveries.js).
+    outbox: { type: [mongoose.Schema.Types.Mixed], default: undefined, select: false },
+    // Cart enquiries: when to try unsent emails again.
+    emailRetryAt: { type: Date, select: false },
     assignedTo: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
     notes: [{
       text: { type: String, required: true, maxlength: 2000 },
@@ -113,6 +117,8 @@ const leadSchema = new mongoose.Schema(
 leadSchema.index({ referenceNo: 1 }, { unique: true, partialFilterExpression: { referenceNo: { $type: "string" } } });
 leadSchema.index({ idempotencyKey: 1 }, { unique: true, partialFilterExpression: { idempotencyKey: { $type: "string" } } });
 leadSchema.index({ createdAt: -1 });
+leadSchema.index({ createdAt: 1 }, { partialFilterExpression: { outbox: { $exists: true } } });
+leadSchema.index({ emailRetryAt: 1 }, { partialFilterExpression: { emailRetryAt: { $exists: true } } });
 leadSchema.index({ status: 1, createdAt: -1 });
 leadSchema.index({ assignedTo: 1, createdAt: -1 });
 

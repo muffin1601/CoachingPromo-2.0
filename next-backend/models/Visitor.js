@@ -7,8 +7,6 @@ const visitorSchema = new mongoose.Schema({
     {
       visitorId: String,
       ip: String,
-      city: String,
-      region: String,
       device: String,
       timestamp: { type: Date, default: Date.now },
     },

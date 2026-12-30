@@ -35,7 +35,10 @@ export async function resolveProduct(slug) {
   const collapsed = decoded.replace(/\s+/g, '');
   return collapsed && collapsed !== decoded ? getProduct(collapsed) : data;
 }
-export async function searchProducts(query) { return get(`/api/products-search/search?q=${encodeURIComponent(query)}`); }
+// These return null when the answer is late or fails; the page then asks again itself.
+const optional = (path, options) => get(path, { signal: AbortSignal.timeout(4000), ...options }).catch(() => null);
+export async function searchProducts(query) { return (await optional(`/api/products-search/search?q=${encodeURIComponent(query)}`, { next: undefined, cache: 'no-store' }))?.results || null; }
+export async function getOffers() { return (await optional('/api/products/discounted'))?.products || null; }
 export async function getBlogs() {
   try { return (await get("/api/blogs")) || []; }
   catch { return []; }

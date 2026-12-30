@@ -1,5 +1,7 @@
 import React from "react";
 import "../styles/SubmitForm.css";
+import { normalizePhone, parseQuantity } from "../utils/designRules.mjs";
+import useEscape from "../utils/useEscape";
 
 const SubmitForm = ({
   onSubmit,
@@ -10,8 +12,14 @@ const SubmitForm = ({
   phone,
   setPhoneNumber,
   message,
-  setMessage
+  setMessage,
+  quantity,
+  setQuantity,
+  error,
+  submitLabel = "Submit & Download"
 }) => {
+  const dialogRef = useEscape(() => { if (!loading) onCancel(); });
+
   const handleSubmit = (e) => {
     e.preventDefault();
     onSubmit();
@@ -19,9 +27,9 @@ const SubmitForm = ({
 
   return (
     <div className="sf-overlay">
-      <div className="sf-modal">
+      <div ref={dialogRef} className="sf-modal" role="dialog" aria-modal="true" aria-labelledby="sf-title">
 
-        <h3 className="sf-title">Enter Your Details</h3>
+        <h3 id="sf-title" className="sf-title">Enter Your Details</h3>
 
         <form onSubmit={handleSubmit} className="sf-form">
 
@@ -31,6 +39,7 @@ const SubmitForm = ({
               id="sf-company"
               type="text"
               placeholder="Company Name"
+              maxLength={160}
               value={companyname}
               onChange={(e) => setCompanyName(e.target.value)}
               aria-label="Enter company name"
@@ -44,13 +53,29 @@ const SubmitForm = ({
               type="tel"
               placeholder="10-digit Mobile Number"
               value={phone}
-              onChange={(e) => setPhoneNumber(e.target.value)}
+              onChange={(e) => setPhoneNumber(normalizePhone(e.target.value))}
               pattern="[0-9]{10}"
-              maxLength="10"
+              autoComplete="tel-national"
+              autoFocus
               required
               aria-label="Enter your 10 digit phone number"
             />
           </div>
+
+          {/* Garments collect a quantity per size in the Save panel instead. */}
+          {setQuantity && (
+            <div className="sf-field">
+              <label htmlFor="sf-quantity">Quantity</label>
+              <input
+                id="sf-quantity"
+                type="number"
+                min="0"
+                placeholder="How many do you need?"
+                value={quantity || ""}
+                onChange={(e) => setQuantity(parseQuantity(e.target.value))}
+              />
+            </div>
+          )}
 
           <div className="sf-field">
             <label htmlFor="sf-message">Requirement</label>
@@ -58,25 +83,27 @@ const SubmitForm = ({
               id="sf-message"
               type="text"
               placeholder="Tell us what you need"
+              maxLength={2000}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               aria-label="Enter your requirement"
             />
           </div>
 
+          {error && <p className="sf-error" role="alert">{error}</p>}
+
           <div className="sf-buttons">
             <button
               type="submit"
               className="sf-submit"
               disabled={loading}
-              aria-label="Submit details and download design"
             >
               {loading ? (
                 <>
                   <span className="sf-loader" /> Processing...
                 </>
               ) : (
-                "Submit & Download"
+                submitLabel
               )}
             </button>
 

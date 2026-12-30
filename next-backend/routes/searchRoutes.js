@@ -5,13 +5,13 @@ const Product = require("../models/product");
 // SEARCH PRODUCTS
 router.get("/search", async (req, res) => {
   try {
-    const query = req.query.q || "";
+    const query = String(req.query.q || "").slice(0, 200);
     if (!query.trim()) {
       return res.status(400).json({ message: "Search query required" });
     }
 
-    // Case-insensitive regex
-    const regex = { $regex: query, $options: "i" };
+    // Case-insensitive; the text is matched as typed, so "(" is not an error.
+    const regex = { $regex: query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), $options: "i" };
 
     const products = await Product.find({
       $or: [

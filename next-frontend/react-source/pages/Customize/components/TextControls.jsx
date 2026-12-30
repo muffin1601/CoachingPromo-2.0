@@ -1,83 +1,25 @@
 import React, { useState } from "react";
 import { fabric } from "fabric";
 import "../styles/TextControls.css";
-import { Type, PaintBucket } from "lucide-react";
+import { Type } from "lucide-react";
+import { toast } from "react-toastify";
 
-const TextControls = ({ canvasRef, updateThumbnail, saveCurrentViewState, activeIndex }) => {
+const TextControls = ({ addObjects }) => {
   const [text, setText] = useState("");
   const [font, setFont] = useState("Arial");
   const [color, setColor] = useState("#000000");
 
-  /* ---------------- DELETE CONTROL ---------------- */
-  const deleteObject = (eventData, transform) => {
-    const target = transform.target;
-    const canvas = target.canvas;
-    canvas.remove(target);
-    canvas.requestRenderAll();
-    updateThumbnail(activeIndex);
-  };
-
-  const renderDeleteIcon = (ctx, left, top) => {
-    const size = 20;
-    ctx.save();
-    ctx.translate(left, top);
-
-    ctx.beginPath();
-    ctx.arc(0, 0, size / 2, 0, Math.PI * 2, true);
-    ctx.fillStyle = "#d81212";
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.moveTo(-6, -6);
-    ctx.lineTo(6, 6);
-    ctx.moveTo(6, -6);
-    ctx.lineTo(-6, 6);
-    ctx.strokeStyle = "white";
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    ctx.restore();
-  };
-
   /* ---------------- ADD TEXT ---------------- */
   const addText = () => {
-    if (!text.trim()) return;
-
-    const canvas = canvasRef.current?.fabricCanvas;
-    if (!canvas) return;
-
-    const textbox = new fabric.Textbox(text, {
-      left: 150,
-      top: 150,
-      fontFamily: font,
-      fill: color,
-      fontSize: 24,
-      hasControls: true,
-      cornerStyle: "circle",
-    });
-
-    textbox.isUserObject = true;
-
-    textbox.controls.deleteControl = new fabric.Control({
-      x: 0.5,
-      y: -0.5,
-      offsetY: -10,
-      offsetX: 10,
-      cursorStyle: "pointer",
-      mouseUpHandler: deleteObject,
-      render: renderDeleteIcon,
-      cornerSize: 24,
-    });
-
-    canvas.add(textbox);
-    canvas.setActiveObject(textbox);
-    canvas.requestRenderAll();
-
-    saveCurrentViewState();
-    updateThumbnail(activeIndex);
-    setText("");
-
-    setTimeout(() => updateThumbnail(activeIndex), 150);
+    const value = text.trim();
+    if (!value) {
+      toast.info("Please enter some text first.");
+      return;
+    }
+    const style = { left: 150, top: 150, fontFamily: font, fill: color, fontSize: 24 };
+    // A Textbox without a width breaks after every word.
+    const width = Math.min(new fabric.Text(value, style).width + 2, 300);
+    if (addObjects([new fabric.Textbox(value, { ...style, width })])) setText("");
   };
 
   /* ---------------- UI ---------------- */
@@ -99,6 +41,7 @@ const TextControls = ({ canvasRef, updateThumbnail, saveCurrentViewState, active
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Enter text..."
+            maxLength={200}
             style={{ fontFamily: font }}
             aria-label="Enter custom text"
           />

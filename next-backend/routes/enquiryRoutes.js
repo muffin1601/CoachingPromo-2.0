@@ -6,7 +6,9 @@ const Product = require("../models/product");
 const User = require("../models/user");
 const { protect, admin } = require("../middleware/authMiddleware");
 const rateLimit = require("../network/services/rateLimit");
-const { sendEnquiryEmails } = require("../utils/enquiryEmails");
+const { sendEnquiryEmails, EMAIL_RETRY_DELAY } = require("../utils/enquiryEmails");
+const deliveries = require("../services/deliveries");
+const { scrub } = require("../network/services/util");
 const { protectInstitute, writableInstitute } = require("../network/services/auth");
 const { discountFor, basePrice, applyDiscount } = require("../utils/institutePricing");
 
@@ -72,6 +74,7 @@ const publicResult = (lead, extra = {}) => ({
   referenceNo: lead.referenceNo,
   emails: { institute: lead.emails?.institute?.status || "pending", admin: lead.emails?.admin?.status || "pending" },
   discountPct: lead.discount?.pct || 0,
+  crm: "queued", // the page need not send the CRM copy itself
   ...extra,
 });
 
@@ -198,9 +201,14 @@ router.post("/", rateLimit({ key: "enquiry-submit", windowMs: 10 * 60 * 1000, ma
     const units = items.reduce((sum, item) => sum + (item.quantityMode === "selection" ? 0 : item.qty), 0);
     let lead;
     for (let attempt = 0; attempt < 5 && !lead; attempt += 1) {
+      const referenceNo = newReference();
+      const crmLines = [`Enquiry ${referenceNo}`, ...items.map((item) => { const variant = [item.color, item.size].filter((value) => value && value !== "Default").join(", "); return `- ${item.quantityMode === "selection" ? "Selected" : `${item.qty} x`} ${item.name}${variant ? ` (${variant})` : ""}`; }), message && `Notes: ${message}`];
       try {
         lead = await Lead.create({
-          referenceNo: newReference(),
+          referenceNo,
+          // The CRM copy, saved with the enquiry and sent in the background.
+          outbox: [deliveries.crmMessage({ name: contactName, email, phone: mobile, companyname: instituteName, location: city, message: crmLines.filter(Boolean).join("\n").slice(0, 5000), formName: "Institute cart enquiry", externalId: `enquiry-${referenceNo}` })],
+          emailRetryAt: new Date(Date.now() + EMAIL_RETRY_DELAY),
           source: SOURCE,
           name: contactName,
           companyname: instituteName,
@@ -230,11 +238,12 @@ router.post("/", rateLimit({ key: "enquiry-submit", windowMs: 10 * 60 * 1000, ma
     }
     if (!lead) return res.status(500).json({ message: "Could not save your enquiry. Please try again." });
 
-    // The enquiry is saved. Email failures are recorded, never lost.
+    // The enquiry is saved. Email failures are recorded and retried.
+    deliveries.sendOutbox(lead);
     try { await sendEnquiryEmails(lead); } catch (error) { console.error(`[enquiry ${lead.referenceNo}] email step failed:`, error.message); }
     return res.status(201).json(publicResult(lead));
   } catch (error) {
-    console.error("Enquiry submission failed:", error);
+    console.error("Enquiry submission failed:", scrub(error.message));
     return res.status(500).json({ message: "Could not save your enquiry. Please try again, or call us on +91 87507 08222." });
   }
 });
@@ -287,7 +296,7 @@ router.get("/", protect, admin, async (req, res) => {
       page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)), counts, statuses: Lead.STATUSES,
     });
   } catch (error) {
-    console.error("Enquiry list failed:", error);
+    console.error("Enquiry list failed:", scrub(error.message));
     res.status(500).json({ message: "Could not load enquiries" });
   }
 });
@@ -337,7 +346,7 @@ router.patch("/:id", protect, admin, validId, async (req, res) => {
     if (changed) await lead.save();
     res.json({ enquiry: await loadDetail(lead._id) });
   } catch (error) {
-    console.error("Enquiry update failed:", error);
+    console.error("Enquiry update failed:", scrub(error.message));
     res.status(500).json({ message: "Could not update the enquiry" });
   }
 });
@@ -372,8 +381,9 @@ router.post("/:id/resend-email", protect, admin, validId, rateLimit({ key: "enqu
   const targets = requested.length ? requested : ["institute", "admin"].filter((target) => lead.emails?.[target]?.status !== "sent");
   if (!targets.length) return res.json({ results: {}, enquiry: await loadDetail(lead._id), message: "Both emails have already been sent" });
   // A retry may send again even if the previous attempt was recorded as sent, when explicitly requested.
+  const again = requested.some((target) => lead.emails?.[target]?.status === "sent") ? `:${Date.now()}` : "";
   for (const target of requested) if (lead.emails?.[target]) lead.emails[target].status = "pending";
-  const results = await sendEnquiryEmails(lead, targets);
+  const results = await sendEnquiryEmails(lead, targets, again);
   lead.history.push({ action: "email-retry", to: Object.entries(results).map(([target, status]) => `${target}: ${status}`).join(", "), by: req.user._id, byName: adminName(req.user) });
   await lead.save();
   res.json({ results, enquiry: await loadDetail(lead._id) });

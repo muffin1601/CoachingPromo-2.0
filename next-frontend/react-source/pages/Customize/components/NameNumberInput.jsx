@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { fabric } from "fabric";
 import "../styles/NameNumberInput.css";
 import { Type, Hash } from "lucide-react";
+import { toast } from "react-toastify";
 
 const fonts = [
   "Arial",
@@ -16,119 +17,27 @@ const fonts = [
   "Lucida Console",
 ];
 
-const NameNumberInput = ({ canvasRef, updateThumbnail, saveCurrentViewState, activeIndex }) => {
+const NameNumberInput = ({ addObjects }) => {
   const [name, setName] = useState("");
   const [number, setNumber] = useState("");
   const [color, setColor] = useState("#000000");
   const [font, setFont] = useState(fonts[0]);
-  const [nameObj, setNameObj] = useState(null);
-  const [numberObj, setNumberObj] = useState(null);
-
-  /* ---------------- DELETE CONTROL ---------------- */
-  const deleteObject = (eventData, transform) => {
-    const target = transform.target;
-    const canvas = target.canvas;
-    canvas.remove(target);
-    canvas.requestRenderAll();
-    updateThumbnail(activeIndex);
-  };
-
-  const renderDeleteIcon = (ctx, left, top) => {
-    const size = 20;
-    ctx.save();
-    ctx.translate(left, top);
-    ctx.beginPath();
-    ctx.arc(0, 0, size / 2, 0, Math.PI * 2, true);
-    ctx.fillStyle = "#e41d1d";
-    ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(-6, -6);
-    ctx.lineTo(6, 6);
-    ctx.moveTo(6, -6);
-    ctx.lineTo(-6, 6);
-    ctx.strokeStyle = "white";
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.restore();
-  };
 
   /* ---------------- ADD NAME + NUMBER ---------------- */
+  // `designRole` makes a new name or number replace the previous one.
   const addNameAndNumber = () => {
-    const canvas = canvasRef.current?.fabricCanvas;
-    if (!canvas || (!name && !number)) return;
-
-    if (nameObj) canvas.remove(nameObj);
-    if (numberObj) canvas.remove(numberObj);
-
-    let newNameObject = null;
-    let newNumberObject = null;
-
-    if (name) {
-      newNameObject = new fabric.Text(name, {
-        top: 400,
-        left: 250,
-        fontSize: 20,
-        fill: color,
-        fontWeight: "bold",
-        fontFamily: font,
-        selectable: true,
-        cornerStyle: "circle",
-      });
-
-      newNameObject.isUserObject = true;
-
-      newNameObject.controls.deleteControl = new fabric.Control({
-        x: 0.5,
-        y: -0.5,
-        offsetY: -10,
-        offsetX: 10,
-        cursorStyle: "pointer",
-        mouseUpHandler: deleteObject,
-        render: renderDeleteIcon,
-        cornerSize: 24,
-      });
-
-      canvas.add(newNameObject);
-      setNameObj(newNameObject);
+    const style = { left: 250, fill: color, fontWeight: "bold", fontFamily: font };
+    const objects = [];
+    if (name.trim()) objects.push(new fabric.Text(name.trim(), { ...style, top: 400, fontSize: 20, designRole: "name" }));
+    if (number.trim()) objects.push(new fabric.Text(number.trim(), { ...style, top: 430, fontSize: 28, designRole: "number" }));
+    if (!objects.length) {
+      toast.info("Please enter a name or number first.");
+      return;
     }
-
-    if (number) {
-      newNumberObject = new fabric.Text(number, {
-        top: 430,
-        left: 250,
-        fontSize: 28,
-        fill: color,
-        fontWeight: "bold",
-        fontFamily: font,
-        selectable: true,
-        cornerStyle: "circle",
-      });
-
-      newNumberObject.isUserObject = true;
-
-      newNumberObject.controls.deleteControl = new fabric.Control({
-        x: 0.5,
-        y: -0.5,
-        offsetY: -10,
-        offsetX: 10,
-        cursorStyle: "pointer",
-        mouseUpHandler: deleteObject,
-        render: renderDeleteIcon,
-        cornerSize: 24,
-      });
-
-      canvas.add(newNumberObject);
-      setNumberObj(newNumberObject);
+    if (addObjects(objects)) {
+      setName("");
+      setNumber("");
     }
-
-    canvas.requestRenderAll();
-    saveCurrentViewState();
-    updateThumbnail(activeIndex);
-
-    setName("");
-    setNumber("");
-
-    setTimeout(() => updateThumbnail(activeIndex), 150);
   };
 
   /* ---------------- UI ---------------- */
@@ -150,6 +59,7 @@ const NameNumberInput = ({ canvasRef, updateThumbnail, saveCurrentViewState, act
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Enter name"
+            maxLength={60}
             aria-label="Enter name to add to design"
           />
         </div>
@@ -165,6 +75,7 @@ const NameNumberInput = ({ canvasRef, updateThumbnail, saveCurrentViewState, act
             value={number}
             onChange={(e) => setNumber(e.target.value)}
             placeholder="Enter number"
+            maxLength={20}
             aria-label="Enter number to add to design"
           />
         </div>

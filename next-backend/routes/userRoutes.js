@@ -5,6 +5,8 @@ const jwt = require("jsonwebtoken");
 const { protect } = require("../middleware/authMiddleware");
 
 const crypto = require("crypto");
+const rateLimit = require("../network/services/rateLimit");
+const { scrub } = require("../network/services/util");
 const { Resend } = require('resend');
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -14,6 +16,11 @@ const generateToken = (id) => {
     expiresIn: "30d",
   });
 };
+
+// Password guessing and bulk sign-ups. Many people can share one office address.
+const limited = (key, max) => rateLimit({ key: `user-${key}`, windowMs: 15 * 60 * 1000, max, message: "Too many attempts. Please try again in a few minutes." });
+// Objects here would reach MongoDB as query operators.
+const textOnly = (...fields) => (req, res, next) => (fields.every((field) => typeof req.body?.[field] === "string") ? next() : res.status(400).json({ message: "Please fill in all required fields" }));
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_PASSWORD = 8;
@@ -70,7 +77,7 @@ router.put("/password", protect, async (req, res) => {
 // @desc    Register a new user
 // @route   POST /api/users/register
 // @access  Public
-router.post("/register", async (req, res) => {
+router.post("/register", limited("register", 20), textOnly("email", "password"), async (req, res) => {
   try {
     const { 
       name, email, password, 
@@ -111,7 +118,7 @@ router.post("/register", async (req, res) => {
 // @desc    Auth user & get token
 // @route   POST /api/users/login
 // @access  Public
-router.post("/login", async (req, res) => {
+router.post("/login", limited("login", 30), textOnly("email", "password"), async (req, res) => {
   try {
     const { email, password } = req.body;
     const user = await User.findOne({ email });
@@ -139,7 +146,7 @@ router.post("/login", async (req, res) => {
 // @desc    Forgot password
 // @route   POST /api/users/forgotpassword
 // @access  Public
-router.post("/forgotpassword", async (req, res) => {
+router.post("/forgotpassword", limited("forgot", 10), textOnly("email"), async (req, res) => {
   const { email } = req.body;
   try {
     const user = await User.findOne({ email });
@@ -179,7 +186,7 @@ router.post("/forgotpassword", async (req, res) => {
 
       res.status(200).json({ success: true, data: "Email sent" });
     } catch (err) {
-      console.log(err);
+      console.error("Password reset email failed:", scrub(err.message));
       user.resetPasswordToken = undefined;
       user.resetPasswordExpire = undefined;
 
@@ -195,7 +202,7 @@ router.post("/forgotpassword", async (req, res) => {
 // @desc    Reset password
 // @route   PUT /api/users/resetpassword/:resettoken
 // @access  Public
-router.post("/resetpassword/:resettoken", async (req, res) => {
+router.post("/resetpassword/:resettoken", limited("reset", 20), textOnly("password"), async (req, res) => {
   const resetPasswordToken = crypto
     .createHash("sha256")
     .update(req.params.resettoken)

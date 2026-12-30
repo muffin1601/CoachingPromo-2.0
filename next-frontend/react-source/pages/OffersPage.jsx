@@ -1,16 +1,18 @@
-import React, { useEffect, useState, Suspense, lazy } from "react";
+import React, { useEffect, useState } from "react";
 import axios from "axios";
 import PageBanner from "../components/PageBanner";
+import CatalogueCTA from "../components/CatalogueCTA";
+import ProductGrid from "../components/Category/ProductGrid";
 
-const ProductGrid = lazy(() => import("../components/Category/ProductGrid"));
-const CatalogueCTA = lazy(() => import("../components/CatalogueCTA"));
 
-const OffersPage = () => {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
+// The server supplies the products, so they do not push the form down later.
+const OffersPage = ({ initialProducts = null }) => {
+  const [products, setProducts] = useState(initialProducts || []);
+  const [loading, setLoading] = useState(!initialProducts);
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    if (initialProducts) return;
     const fetchDiscountedProducts = async () => {
       try {
         const { data } = await axios.get(`${(process.env.NEXT_PUBLIC_API_BASE_URL || "") || ""}/api/products/discounted`);
@@ -23,7 +25,7 @@ const OffersPage = () => {
     };
 
     fetchDiscountedProducts();
-  }, []);
+  }, [initialProducts]);
 
   const breadcrumbs = [{ label: "Home", href: "/" }, { label: "Special Offers" }];
 
@@ -47,19 +49,17 @@ const OffersPage = () => {
             <p>Check back later or contact us for custom bulk pricing.</p>
           </div>
         ) : (
-          <Suspense fallback={<div>Loading grid...</div>}>
+          <>
              <div style={gridHeaderStyle}>
                 <h2>Limited Time Deals</h2>
                 <p>Flat discounts on our most popular promotional items for institutes.</p>
              </div>
              <ProductGrid products={products} />
-          </Suspense>
+          </>
         )}
       </div>
 
-      <Suspense fallback={null}>
-        <CatalogueCTA />
-      </Suspense>
+      <CatalogueCTA />
     </div>
   );
 };

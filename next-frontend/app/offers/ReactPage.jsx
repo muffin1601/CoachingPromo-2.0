@@ -1,7 +1,6 @@
 "use client";
-import dynamic from 'next/dynamic';
+import OffersPage from '@/react-source/pages/OffersPage';
 
-const Page = dynamic(() => import('@/react-source/pages/OffersPage'), {
-  ssr: true, loading: () => <p role="status">Loading…</p>
-});
-export default function ReactPage() { return <Page />; }
+// Imported directly, like the homepage: behind a dynamic boundary the page was
+// removed and drawn again while loading, with everything typed in its form.
+export default function ReactPage({ initialProducts }) { return <OffersPage initialProducts={initialProducts} />; }

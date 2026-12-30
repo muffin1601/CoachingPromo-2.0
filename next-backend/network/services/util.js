@@ -17,6 +17,8 @@ const handle = fn => async (req, res, next) => {
 };
 
 const str = (value, max = 500) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
+// Error text for logs and stored records, without customers' addresses and numbers.
+const scrub = value => String(value ?? '').replace(/[^\s@"'<>]+@[^\s@"'<>]+/g, '[email]').replace(/\+?\d[\d\s-]{8,}\d/g, '[number]').slice(0, 300);
 const bool = value => value === true || value === 'true' || value === 1 || value === '1';
 const int = (value, { min = -Infinity, max = Infinity, fallback = undefined } = {}) => {
   const number = Number(value);
@@ -58,7 +60,19 @@ function parseRange(query, defaultDays = 30) {
   return { from, to, fromDay: istDay(from), toDay: istDay(to) };
 }
 
-const clientIp = req => String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket?.remoteAddress || '';
+// Visitor's address for rate limits and the audit log. Forwarding headers can be
+// written by anyone, so they count only when the connection comes from our own
+// proxy (loopback, or TRUSTED_PROXIES: comma-separated IPs). nginx appends the
+// address it saw to X-Forwarded-For, so the last entry that is not one of our
+// proxies is the visitor; anything before it was sent by the visitor.
+const plainIp = value => String(value || '').trim().replace(/^::ffff:/i, '');
+const isTrustedProxy = ip => ip === '::1' || /^127\./.test(ip) || (process.env.TRUSTED_PROXIES || '').split(',').map(plainIp).filter(Boolean).includes(ip);
+const clientIp = req => {
+  const peer = plainIp(req.socket?.remoteAddress);
+  if (!isTrustedProxy(peer)) return peer;
+  const forwarded = String(req.headers['x-forwarded-for'] || '').split(',').map(plainIp).filter(Boolean);
+  return forwarded.reverse().find(ip => !isTrustedProxy(ip)) || plainIp(req.headers['x-real-ip']) || peer;
+};
 
 // CSV that opens cleanly in Excel (UTF-8 BOM) and neutralises formula injection.
 function toCsv(rows, columns) {
@@ -85,6 +99,6 @@ const pagination = (query, max = 100) => {
 };
 
 module.exports = {
-  HttpError, fail, handle, str, bool, int, normalizePhone, isEmail, safeUrl, slugify, escapeRegex,
+  HttpError, fail, handle, str, bool, int, normalizePhone, isEmail, safeUrl, scrub, slugify, escapeRegex,
   istDay, addDays, parseRange, clientIp, toCsv, sendCsv, rupees, pagination,
 };

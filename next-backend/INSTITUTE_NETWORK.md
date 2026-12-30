@@ -26,7 +26,7 @@ beside the existing store. The wallet is **off** by default.
 ### Problems found in existing code
 
 1. **Fixed (Dec 2026).** `models/user.js` pre-save hook re-hashed the password on every save. It calls `next()` but then carries on. Any save that does not change the password (for example "forgot password" saving a reset token) hashes the stored hash again, and the user can no longer log in until they reset the password. Fix: `if (!this.isModified('password')) return next();`.
-2. **Still open, but not reachable from the site:** checkout is switched off (the cart now sends a quote request and `/checkout` redirects to `/cart`). Fix this before re-enabling online payment. `POST /api/payment/create-order` uses the amount sent by the browser, and `/verify` marks whichever `dbOrderId` the browser sends as paid, without checking the amount or who owns the order. A customer could pay ₹1 and have a large order marked paid. The order total should be computed on the server and the order's owner checked.
+2. **Still open, but not reachable from the site:** online payment is switched off (`/checkout` now sends the cart as an enquiry, with no payment). Fix this before re-enabling online payment. `POST /api/payment/create-order` uses the amount sent by the browser, and `/verify` marks whichever `dbOrderId` the browser sends as paid, without checking the amount or who owns the order. A customer could pay ₹1 and have a large order marked paid. The order total should be computed on the server and the order's owner checked.
 3. `protect` passed requests through with `req.user = null` when the user no longer existed. This is now a 401.
 
 ---

@@ -1,17 +1,36 @@
 const express = require("express");
 const router = express.Router();
 const { protect, admin } = require("../middleware/authMiddleware");
-const { Resend } = require('resend');
 const Lead = require("../models/Lead");
 const mongoose = require("mongoose");
 const rateLimit = require("../network/services/rateLimit");
+const deliveries = require("../services/deliveries");
+const { scrub } = require("../network/services/util");
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// New enquiry email for the sales team.
+const salesText = (lead, items, closing = "Please follow up with the lead.") => `
+            New lead from the CoachingPromo website${lead.source ? ` (${lead.source})` : ""}:
 
+            Name: ${lead.name}
+            Email: ${lead.email || "-"}
+            Mobile: ${lead.mobile || "-"}
+            Interest: ${lead.productInterest || "General enquiry"}
+            ${lead.companyname ? `Institute: ${lead.companyname}` : ""}
+            ${lead.location ? `City: ${lead.location}` : ""}
+            ${items.length ? `Products:\n${items.map((item) => `  - ${item.qty} x ${item.name}${item.color && item.color !== "Default" ? `, ${item.color}` : ""}${item.size && item.size !== "Default" ? `, ${item.size}` : ""}`).join("\n")}` : ""}
+            ${lead.message ? `Notes: ${lead.message}` : ""}
+
+            ${closing}
+          `;
+const DESIGN_WAIT = 15 * 60 * 1000;
 
 // @desc    Create a new lead (enquiry)
 // @route   POST /api/leads
 // @access  Public
+// The lead is saved together with the messages it causes (sales email, CRM
+// copy), which are then sent and retried in the background. An Idempotency-Key
+// header makes a repeated request return the first lead.
+// `crm: "queued"` tells the page that it need not send the CRM copy itself.
 router.post("/", rateLimit({ key: "lead", windowMs: 10 * 60 * 1000, max: 10, message: "Too many enquiries. Please try again in a few minutes." }), async (req, res) => {
   try {
     const { name, email, mobile, productInterest } = req.body;
@@ -38,6 +57,13 @@ router.post("/", rateLimit({ key: "lead", windowMs: 10 * 60 * 1000, max: 10, mes
       size: text(item?.size, 30),
     })).filter((item) => item.name);
 
+    const requestKey = text(req.headers["idempotency-key"], 80);
+    if (requestKey && !/^[A-Za-z0-9_-]{8,70}$/.test(requestKey)) return res.status(400).json({ message: "Invalid idempotency key" });
+    const idempotencyKey = requestKey ? `lead:${requestKey}` : undefined;
+    const reply = (lead, status) => res.status(status).json({ success: true, lead: { _id: lead._id }, crm: "queued" });
+    const existing = idempotencyKey && await Lead.findOne({ idempotencyKey }).select("_id").lean();
+    if (existing) return reply(existing, 200);
+
     const lead = new Lead({
       name: text(name, 120),
       email: text(email, 160),
@@ -48,51 +74,42 @@ router.post("/", rateLimit({ key: "lead", windowMs: 10 * 60 * 1000, max: 10, mes
       location: text(req.body.location, 120),
       message: text(req.body.message, 3000),
       items,
+      idempotencyKey,
     });
 
-    const savedLead = await lead.save();
-
-    // 2. Send Email Notification
-    try {
-      // Callers that send their own email (e.g. with a design PDF) pass notify: false.
-      if (req.body.notify === false) {
-        // Lead saved; the caller emails the sales team itself.
-      } else if (process.env.RESEND_API_KEY) {
-        const emailRes = await resend.emails.send({
-          from: process.env.EMAIL_FROM,
-          to: process.env.EMAIL_TO,
-          ...(lead.email ? { reply_to: lead.email } : {}),
-          subject: items.length ? "New Quote Request - CoachingPromo" : `New Enquiry${lead.source ? ` (${lead.source})` : ""} - CoachingPromo`,
-          text: `
-            New lead from the CoachingPromo website${lead.source ? ` (${lead.source})` : ""}:
-
-            Name: ${lead.name}
-            Email: ${lead.email || "-"}
-            Mobile: ${lead.mobile || "-"}
-            Interest: ${lead.productInterest || "General enquiry"}
-            ${lead.companyname ? `Institute: ${lead.companyname}` : ""}
-            ${lead.location ? `City: ${lead.location}` : ""}
-            ${items.length ? `Products:\n${items.map((item) => `  - ${item.qty} x ${item.name}${item.color && item.color !== "Default" ? `, ${item.color}` : ""}${item.size && item.size !== "Default" ? `, ${item.size}` : ""}`).join("\n")}` : ""}
-            ${lead.message ? `Notes: ${lead.message}` : ""}
-            
-            Please follow up with the lead.
-          `,
-        });
-        // Resend reports failures in the result instead of throwing. The lead is saved either way.
-        if (emailRes?.error) console.error("Lead email failed:", emailRes.error.message || emailRes.error);
-      } else {
-        console.warn("RESEND_API_KEY missing, skipping email.");
-      }
-    } catch (emailErr) {
-      console.error("Email notification failed:", emailErr.message);
+    const contact = { replyTo: lead.email || undefined };
+    lead.outbox = [];
+    // Callers that send their own email (the design PDF) pass notify: false. If
+    // that email never arrives, sales still hear about the lead.
+    if (req.body.notify !== false) {
+      lead.outbox.push({ key: `lead-email:${lead._id}`, kind: "email", label: "Sales email", payload: { ...contact, subject: items.length ? "New Quote Request - CoachingPromo" : `New Enquiry${lead.source ? ` (${lead.source})` : ""} - CoachingPromo`, text: salesText(lead, items) } });
+    } else if (requestKey) {
+      lead.outbox.push({ key: `design-missing:${requestKey}`, kind: "email", label: "Sales email (design not received)", delay: DESIGN_WAIT, payload: { ...contact, subject: "New Enquiry (design not received) - CoachingPromo", text: salesText(lead, items, "The customer made a design, but the PDF did not reach us. Please ask them to send the PDF they downloaded.") } });
     }
+    // Stored even if the CRM settings are missing: it waits until they are set.
+    lead.outbox.push(deliveries.crmMessage({
+      name: lead.name, companyname: lead.companyname, email: lead.email, phone: lead.mobile, location: lead.location,
+      message: [lead.message, ...items.map((item) => `- ${item.qty} x ${item.name}`)].filter(Boolean).join("\n").slice(0, 5000),
+      productName: lead.productInterest, quantity: text(String(req.body.quantity ?? ""), 50) || undefined,
+      pageUrl: text(req.body.pageUrl, 1000) || undefined, formName: lead.source || "Website",
+      // The page uses the same id if it has to send the copy itself.
+      externalId: requestKey ? `web-${requestKey}` : `lead-${lead._id}`,
+    }));
 
+    try {
+      await lead.save();
+    } catch (error) {
+      // The same request arrived twice at once: the other one saved it.
+      const winner = error?.code === 11000 && idempotencyKey && await Lead.findOne({ idempotencyKey }).select("_id").lean();
+      if (winner) return reply(winner, 200);
+      throw error;
+    }
+    deliveries.sendOutbox(lead);
     // Only the id is echoed back to the (public) caller.
-    res.status(201).json({ success: true, lead: { _id: savedLead._id } });
-
-
+    return reply(lead, 201);
   } catch (err) {
-    res.status(500).json({ message: "Server error", error: err.message });
+    console.error("Lead not saved:", scrub(err.message));
+    res.status(500).json({ message: "Your enquiry could not be saved. Please try again." });
   }
 });
 

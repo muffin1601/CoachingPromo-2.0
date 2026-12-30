@@ -29,7 +29,7 @@ export default function DashboardApp() {
     try { setData(await instituteApi('/me')); setError(''); } catch (loadError) { setError(loadError.message); }
   }, []);
   useEffect(() => {
-    if (!getSession()?.token) { window.location.replace('/institutes/login?next=/institute-dashboard'); return; }
+    if (!getSession()?.token) { window.location.replace(`/institutes/login?next=${encodeURIComponent(window.location.pathname + window.location.search)}`); return; }
     const initial = new URLSearchParams(window.location.search).get('tab');
     if (TABS.some(([key]) => key === initial)) setTabState(initial);
     load();

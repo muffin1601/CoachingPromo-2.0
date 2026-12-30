@@ -1,7 +1,9 @@
 "use client";
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Download, Facebook, Linkedin, Mail, MessageCircle, QrCode, Send, Share2, X } from 'lucide-react';
 import { track } from '@/lib/network-client';
+import useFormReady from '@/react-source/utils/useFormReady';
+import FormStatus from '@/react-source/components/FormStatus';
 
 // Records one page view per browser session, attributed to ?ref=<source>.
 export function ViewTracker({ slug }) {
@@ -60,10 +62,14 @@ export function ShareBar({ slug, name, url }) {
 }
 
 export function EnquiryForm({ slug, name, offers = [] }) {
+  const ready = useFormReady();
+  const sending = useRef(false); // a quick double click can beat the disabled button
   const [state, setState] = useState('idle');
   const [error, setError] = useState('');
   const submit = async event => {
     event.preventDefault();
+    if (sending.current) return;
+    sending.current = true;
     const fields = Object.fromEntries(new FormData(event.currentTarget));
     const source = new URLSearchParams(window.location.search).get('ref') || 'direct';
     setState('sending'); setError('');
@@ -74,9 +80,9 @@ export function EnquiryForm({ slug, name, offers = [] }) {
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.message || 'Could not send your enquiry.');
-      // Best-effort copy to the central CRM, tagged with the institute it was sent to.
-      // Only for enquiries the backend stored (it returns no id for spam-trap hits).
-      if (data.id) {
+      // The backend normally sends the CRM copy; otherwise send it from here,
+      // tagged with the institute. Only for enquiries the backend stored (it returns no id for spam-trap hits).
+      if (data.id && data.crm !== 'queued') {
         const message = [`Institute: ${name} (${slug})`, fields.interest && `Interested in: ${fields.interest}`, `Referral source: ${source}`, fields.message && `Message: ${fields.message}`].filter(Boolean).join('\n');
         fetch('/api/crm', {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
@@ -85,10 +91,10 @@ export function EnquiryForm({ slug, name, offers = [] }) {
           .catch(err => console.error('CRM institute enquiry copy failed', err?.message));
       }
       setState('sent');
-    } catch (submitError) { setError(submitError.message); setState('idle'); }
+    } catch (submitError) { setError(submitError instanceof TypeError ? 'We could not send your enquiry. Please check your connection and try again.' : submitError.message); setState('idle'); } finally { sending.current = false; }
   };
   if (state === 'sent') return <div className="nw-enquiry nw-enquiry--done" role="status"><Check aria-hidden="true" /><h3>Enquiry sent</h3><p>{name} will contact you soon.</p></div>;
-  return <form className="nw-enquiry" onSubmit={submit} id="enquire">
+  return <form className="nw-enquiry" method="post" onSubmit={submit} id="enquire">
     <h2>Send an enquiry</h2>
     <p className="nw-muted">Your details go directly to {name}.</p>
     <label className="nw-field"><span>Your name</span><input name="name" required maxLength={100} autoComplete="name" /></label>
@@ -98,7 +104,8 @@ export function EnquiryForm({ slug, name, offers = [] }) {
     <label className="nw-field"><span>Message</span><textarea name="message" rows={3} maxLength={1500} placeholder="Course, batch timing, fees…" /></label>
     <input type="text" name="website_url" tabIndex={-1} autoComplete="off" className="nw-hp" aria-hidden="true" />
     {error && <p className="nw-error" role="alert">{error}</p>}
-    <button type="submit" className="ds-btn ds-btn--primary ds-btn--block" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send enquiry'}</button>
+    <button type="submit" className="ds-btn ds-btn--primary ds-btn--block" autoComplete="off" disabled={!ready || state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send enquiry'}</button>
+    <FormStatus ready={ready} />
   </form>;
 }
 

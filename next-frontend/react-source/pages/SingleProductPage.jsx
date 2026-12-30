@@ -2,6 +2,11 @@ import React, { useEffect, useState, lazy, Suspense } from "react";
 import { useNavigate, useParams } from "@/lib/react-router";
 import "../styles/SingleProductPage.css";
 import SubcategoryStaticContent from "../components/Category/SubcategoryStaticContent";
+// Not lazy: the form and what is above it must stay in place while the page loads.
+import RelatedProducts from "../components/RelatedProducts";
+import WhyChooseUsProduct from "../components/Category/WhyChooseUsProduct";
+import ProductFAQ from "../components/Category/ProductFAQ";
+import CatalogueCTA from "../components/CatalogueCTA";
 import { useCart } from "../context/CartContext";
 import { dashboardHref } from "../utils/enquiryApi";
 import { useFavorites } from "../context/FavoritesContext";
@@ -25,14 +30,6 @@ import {
 
 
 const EnquiryModal = lazy(() => import("../components/EnquiryModal"));
-const RelatedProducts = lazy(() => import("../components/RelatedProducts"));
-const CatalogueCTA = lazy(() => import("../components/CatalogueCTA"));
-const WhyChooseUsProduct = lazy(() =>
-  import("../components/Category/WhyChooseUsProduct")
-);
-const ProductFAQ = lazy(() =>
-  import("../components/Category/ProductFAQ")
-);
 const RecentlyViewedProducts = lazy(() => import("../components/RecentlyViewedProducts"));
 const CTASection = lazy(() => import("../components/CTASection"));
 
@@ -150,13 +147,17 @@ const {
     ...(additionalInfo || []).map((info) => [info.label, info.value]),
   ].filter((row) => row && row[0] && row[1]);
 
+  const photos = (items) => (items || []).filter((i) => i.url && i.type !== "video");
   const openCustomizer = () => {
-    if (subSlug === "polo-t-shirts") return (window.location.href = "/customize/polotshirt");
-    if (subSlug === "round-neck-t-shirts") return (window.location.href = "/customize/roundneck");
+    if (subSlug === "polo-t-shirts") return (window.location.href = `/customize/polotshirt?product=${encodeURIComponent(name)}`);
+    if (subSlug === "round-neck-t-shirts") return (window.location.href = `/customize/roundneck?product=${encodeURIComponent(name)}`);
     navigate("/customize/all", {
       state: {
-        productImages: subImages?.map((i) => i.url) ?? images.map((i) => i.url),
+        // An empty gallery falls back to the main image; videos cannot be designed on.
+        productImages: (photos(subImages).length ? photos(subImages) : photos(images)).map((i) => i.url),
         productName: name,
+        // 1 is the untouched default, not a requested quantity.
+        quantity: qty > 1 ? qty : 0,
         subcategory: subSlug,
       },
     });
@@ -336,29 +337,29 @@ const {
         <a className="ds-btn ds-btn--outline" href={`https://wa.me/918750708222?text=${encodeURIComponent(`Hi, I'd like a quote for ${name}`)}`} target="_blank" rel="noopener noreferrer" aria-label="Ask about this product on WhatsApp"><MessageCircle aria-hidden="true" /></a>
       </div>
 
+      <RelatedProducts 
+        categorySlug={categorySlug} 
+        subSlug={subSlug} 
+        currentProdSlug={prodSlug} 
+        onEnquiryClick={() => setIsEnquiryOpen(true)}
+        initialProducts={initialData?.relatedProducts || []}
+      />
+
+      <SubcategoryStaticContent subSlug={subSlug} productName={product?.name} />
+
+      <WhyChooseUsProduct
+        productName={name}
+        subcategoryName={subcategory?.name}
+        categoryName={category?.name}
+      />
+
+      <ProductFAQ productName={name} subcategoryName={subcategory?.name} />
+
+      <CatalogueCTA />
+
       {/* ========= Lazy Loaded Page Extras ========= */}
 
       <Suspense fallback={null}>
-        <RelatedProducts 
-          categorySlug={categorySlug} 
-          subSlug={subSlug} 
-          currentProdSlug={prodSlug} 
-          onEnquiryClick={() => setIsEnquiryOpen(true)}
-          initialProducts={initialData?.relatedProducts || []}
-        />
-
-        <SubcategoryStaticContent subSlug={subSlug} productName={product?.name} />
-
-        <WhyChooseUsProduct
-          productName={name}
-          subcategoryName={subcategory?.name}
-          categoryName={category?.name}
-        />
-
-        <ProductFAQ productName={name} subcategoryName={subcategory?.name} />
-
-        <CatalogueCTA />
-
         <RecentlyViewedProducts 
           currentProdSlug={prodSlug} 
           onEnquiryClick={() => setIsEnquiryOpen(true)}

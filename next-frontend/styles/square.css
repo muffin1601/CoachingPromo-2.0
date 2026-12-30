@@ -249,6 +249,8 @@
   content-visibility:auto;
   contain-intrinsic-size:auto 720px;
 }
+/* The form is always drawn: a guessed height would move it as it comes into view. */
+.cp-store.cp-square .product-detail-page > .catalogue-cta { content-visibility:visible; contain-intrinsic-size:none; }
 .cp-store.cp-square .product-detail-page > :is(
   .subcategory-html-wrapper,
   .catalogue-cta,

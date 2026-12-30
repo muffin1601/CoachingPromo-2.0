@@ -119,18 +119,23 @@ function adminEmail(lead) {
 }
 
 // Sends one message. Never throws: returns { status, error }.
-async function deliver(message) {
+async function deliver(message, idempotencyKey) {
   if (!message.to) return { status: "skipped", error: "No recipient address configured" };
   if (senderOverride) {
-    try { await senderOverride(message); return { status: "sent", error: "" }; } catch (error) { return { status: "failed", error: String(error?.message || error).slice(0, 500) }; }
+    try { await senderOverride(message, idempotencyKey); return { status: "sent", error: "" }; } catch (error) { return { status: "failed", error: String(error?.message || error).slice(0, 500) }; }
   }
   if (!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM) return { status: "skipped", error: "Email is not configured (RESEND_API_KEY / EMAIL_FROM)" };
   if (process.env.NODE_ENV === "test") return { status: "skipped", error: "Email disabled in tests" };
   try {
-    const result = await resend().emails.send({
+    // The provider ignores a repeat with the same key for 24 hours, so trying
+    // again after a timeout cannot send the email twice.
+    const request = resend().emails.send({
       from: process.env.EMAIL_FROM, to: message.to, subject: message.subject, html: message.html, text: message.text,
-      ...(message.replyTo ? { reply_to: message.replyTo } : {}),
-    });
+      ...(message.replyTo ? { replyTo: message.replyTo } : {}),
+    }, { idempotencyKey });
+    let timer;
+    const timeout = new Promise((resolve) => { timer = setTimeout(resolve, SEND_TIMEOUT, { error: { message: "No answer from the email provider" } }); });
+    const result = await Promise.race([request, timeout]).finally(() => clearTimeout(timer));
     // Resend reports failures in the result instead of throwing.
     if (result?.error) return { status: "failed", error: String(result.error.message || result.error).slice(0, 500) };
     return { status: "sent", error: "" };
@@ -139,16 +144,20 @@ async function deliver(message) {
   }
 }
 
+const SEND_TIMEOUT = 10 * 1000;
+const EMAIL_RETRY_DELAY = 2 * 60 * 1000;
+const EMAIL_RETRY_FOR = 23 * 60 * 60 * 1000; // while the provider remembers the keys
+
 const builders = { institute: instituteEmail, admin: adminEmail };
 
 // Sends the requested emails for a saved enquiry and records each outcome.
 // Emails already sent are not repeated.
-async function sendEnquiryEmails(lead, targets = ["institute", "admin"]) {
+async function sendEnquiryEmails(lead, targets = ["institute", "admin"], keySuffix = "") {
   const results = {};
   for (const target of targets) {
     const current = lead.emails?.[target];
     if (current?.status === "sent") { results[target] = current.status; continue; }
-    const outcome = await deliver(builders[target](lead));
+    const outcome = await deliver(builders[target](lead), `enquiry:${lead._id}:${target}${keySuffix}`);
     if (!lead.emails) lead.emails = {};
     lead.emails[target] = {
       status: outcome.status,
@@ -164,4 +173,23 @@ async function sendEnquiryEmails(lead, targets = ["institute", "admin"]) {
   return results;
 }
 
-module.exports = { sendEnquiryEmails, instituteEmail, adminEmail, setSender, escapeHtml };
+// Tries unsent emails of recent enquiries again. Claiming moves the next try
+// into the future in one step, so two server processes cannot take the same one.
+async function retryEnquiryEmails(now = new Date()) {
+  const Lead = require("../models/Lead");
+  for (let count = 0; count < 20; count += 1) {
+    const lead = await Lead.findOneAndUpdate({ emailRetryAt: { $lte: now } }, { $set: { emailRetryAt: new Date(now.getTime() + 10 * 60 * 1000) } });
+    if (!lead) return;
+    const unsent = ["institute", "admin"].filter((target) => ["pending", "failed"].includes(lead.emails?.[target]?.status));
+    const recent = now - lead.createdAt < EMAIL_RETRY_FOR;
+    if (!recent) {
+      // Too late to repeat safely: leave it to the team, visibly.
+      for (const target of unsent) Object.assign(lead.emails[target], { status: "failed", lastError: "Not confirmed. It may have arrived: check before sending it again." });
+      if (unsent.length) { lead.markModified("emails"); await lead.save(); }
+    }
+    const results = unsent.length && recent ? await sendEnquiryEmails(lead, unsent) : {};
+    if (!Object.values(results).includes("failed")) await Lead.updateOne({ _id: lead._id }, { $unset: { emailRetryAt: 1 } });
+  }
+}
+
+module.exports = { retryEnquiryEmails, EMAIL_RETRY_DELAY, sendEnquiryEmails, instituteEmail, adminEmail, setSender, escapeHtml };

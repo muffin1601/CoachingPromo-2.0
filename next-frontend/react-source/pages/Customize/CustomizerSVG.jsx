@@ -1,27 +1,6 @@
-// CustomizerSVG.js (FULLY OPTIMIZED VERSION)
-import React, {
-  useRef,
-  useState,
-  useEffect,
-  lazy,
-  Suspense,
-  useCallback,
-} from "react";
-import { useParams } from "@/lib/react-router";
-import { fabric } from "fabric";
-import "./styles/CustomizerSVG.css";
-
-/* ---------------- LAZY LOAD HEAVY COMPONENTS ---------------- */
-const CanvasToolbar = lazy(() => import("./components/CanvasToolbar"));
-const ThumbnailGallery = lazy(() => import("./components/ThumbnailGallery"));
-const ProductCustomizer = lazy(() => import("./components/ProductCustomizer"));
-const UploadControls = lazy(() => import("./components/UploadControls"));
-const TextControls = lazy(() => import("./components/TextControls"));
-const ColorPalette = lazy(() => import("./components/ColorPalette"));
-const NameNumberInput = lazy(() => import("./components/NameNumberInput"));
-const ExportButtons = lazy(() => import("./components/ExportButtons"));
-const VerticalToolbar = lazy(() => import("./components/VerticalToolbar"));
-const PreviewModal = lazy(() => import("./components/PreviewModal"));
+import React from "react";
+import { useParams, useSearchParams } from "@/lib/react-router";
+import Designer from "./components/Designer";
 
 /* ---------------- STATIC SVG CONFIG ---------------- */
 const svgMap = {
@@ -52,7 +31,12 @@ const labelMap = {
   },
 };
 
-/* ---------------- MOST HEAVY: PUT OUTSIDE TO PREVENT RE-CREATION ---------------- */
+const garmentNames = {
+  polotshirt: "Custom polo T-shirt",
+  roundneck: "Custom round-neck T-shirt",
+};
+
+/* ---------------- SVG SHAPES THAT MAKE UP EACH COLOURABLE PART ---------------- */
 const partMapSet = {
   polotshirt: {
     collar: [
@@ -141,300 +125,26 @@ const partMapSet = {
   },
 };
 
-/* ---------------- APPLY GLOBAL COLORS ---------------- */
-const applyGlobalColors = (canvas, colors) => {
-  if (!canvas) return;
-
-  const applyColor = (obj) => {
-    if (obj.customPart && colors[obj.customPart]) {
-      obj.set("fill", colors[obj.customPart]);
-      obj.setCoords();
-      obj.dirty = true;
-    }
-
-    if (obj._objects) obj._objects.forEach(applyColor);
-  };
-
-  if (canvas.mainGroup) applyColor(canvas.mainGroup);
-
-  canvas.getObjects().forEach((o) => {
-    if (!o.isUserObject) applyColor(o);
-  });
-
-  canvas.requestRenderAll();
-};
-
 const CustomizerSVG = () => {
-  const { productType } = useParams();
+  const params = useParams();
+  const [search] = useSearchParams();
+  const { productType } = params; // the route only accepts GARMENT_TYPES
+  // Set by the product page, so the enquiry names the product being viewed.
+  const product = (search.get("product") || "").trim().slice(0, 200);
 
-  const canvasRef = useRef(null);
-  const thumbnailCanvasRefs = useRef([
-    React.createRef(),
-    React.createRef(),
-    React.createRef(),
-    React.createRef(),
-  ]);
-
-  /* ---------------- ACTIVE STATE ---------------- */
-  const [viewStates, setViewStates] = useState([null, null, null, null]);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [activeTool, setActiveTool] = useState("color");
-  const [globalPartColors, setGlobalPartColors] = useState({});
-  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
-
-  /* ---------------- GET STATIC MAPS ONCE ---------------- */
-  const selectedSVGs = svgMap[productType] || svgMap.polotshirt;
-  const colorLabels = labelMap[productType] || labelMap.polotshirt;
-  const partMap = partMapSet[productType] || partMapSet.polotshirt;
-
-  /* ---------------- DEBOUNCED THUMBNAILS ---------------- */
-  const debounceRef = useRef(null);
-
-  const updateThumbnail = useCallback(
-    (index) => {
-      clearTimeout(debounceRef.current);
-      debounceRef.current = setTimeout(() => {
-        const canvas = canvasRef.current?.fabricCanvas;
-        const dst = thumbnailCanvasRefs.current[index]?.current;
-
-        if (!canvas || !dst) return;
-
-        const dataUrl = canvas.toDataURL({ format: "png" });
-        const thumbCanvas = new fabric.StaticCanvas(dst);
-
-        fabric.Image.fromURL(dataUrl, (img) => {
-          const scale = Math.min(
-            dst.width / img.width,
-            dst.height / img.height
-          );
-
-          img.scale(scale);
-          img.set({
-            left: (dst.width - img.width * scale) / 2,
-            top: (dst.height - img.height * scale) / 2,
-          });
-
-          thumbCanvas.clear();
-          thumbCanvas.add(img);
-          thumbCanvas.renderAll();
-        });
-      }, 120);
-    },
-    [thumbnailCanvasRefs]
-  );
-
-  const extractUserObjects = (canvas) =>
-    canvas.getObjects().filter((o) => o.isUserObject);
-
-  /* ---------------- SAVE CURRENT STATE ---------------- */
-  const saveCurrentViewState = useCallback(() => {
-    const canvas = canvasRef.current?.fabricCanvas;
-    if (!canvas) return;
-
-    const userObjects = extractUserObjects(canvas).map((o) =>
-      o.toObject([
-        "left",
-        "top",
-        "scaleX",
-        "scaleY",
-        "angle",
-        "text",
-        "src",
-        "fontFamily",
-        "fontSize",
-        "fill",
-        "fontWeight",
-        "customPart",
-      ])
-    );
-
-    const json = canvas.toJSON(["customPart"]);
-
-    setViewStates((prev) => {
-      const copy = [...prev];
-      copy[activeIndex] = {
-        ...json,
-        userObjects,
-        globalPartColors: { ...globalPartColors },
-      };
-      return copy;
-    });
-  }, [activeIndex, globalPartColors]);
-
-  /* ---------------- SWITCH THUMBNAIL VIEW ---------------- */
-  const handleThumbnailClick = (index) => {
-    saveCurrentViewState();
-    setActiveIndex(index);
-  };
-
-  /* ---------------- LOAD SAVED STATE ON SWITCH ---------------- */
-  useEffect(() => {
-    const canvas = canvasRef.current?.fabricCanvas;
-    if (!canvas) return;
-    const state = viewStates[activeIndex];
-    if (!state) return;
-
-    setGlobalPartColors(state.globalPartColors || {});
-
-    canvas.loadFromJSON(state, () => {
-      canvas.mainGroup = canvas.getObjects().find((o) => o.isPartOfGroup);
-      applyGlobalColors(canvas, state.globalPartColors);
-
-      if (state.userObjects) {
-        fabric.util.enlivenObjects(state.userObjects, (objs) => {
-          objs.forEach((o) => canvas.add(o));
-          canvas.renderAll();
-        });
-      }
-    });
-  }, [activeIndex]);
-
-  /* ---------------- GLOBAL COLOR CHANGE ---------------- */
-  const handleGlobalColorChange = (colors) => {
-    setGlobalPartColors(colors);
-    const canvas = canvasRef.current?.fabricCanvas;
-    if (canvas) applyGlobalColors(canvas, colors);
-
-    /* Update viewStates */
-    setViewStates((prev) =>
-      prev.map((view) =>
-        view
-          ? {
-              ...view,
-              globalPartColors: colors,
-            }
-          : null
-      )
-    );
-
-    updateThumbnail(activeIndex);
-  };
-
-  /* ---------------- PREVIEW ---------------- */
-  useEffect(() => {
-    if (activeTool === "preview") {
-      saveCurrentViewState();
-      setIsPreviewOpen(true);
-    }
-  }, [activeTool]);
+  // Each product keeps its own design, like the photo products.
+  const storageKey = `cp-design:${productType}:${product}`;
 
   return (
-    <div className="customizer-page">
-      {/* HEADER */}
-      <div className="customizer-header">
-        <h2>Create your design</h2>
-        <button
-          className="preview-btn-top"
-          onClick={() => setActiveTool("preview")}
-        >
-          Preview
-        </button>
-      </div>
-
-      {/* TOP TOOLBAR */}
-      <div className="top-tools-bar">
-        <Suspense fallback={<div />}>
-          <CanvasToolbar canvasRef={canvasRef} onUndo={() => {}} onRedo={() => {}} />
-        </Suspense>
-
-        <Suspense fallback={<div />}>
-          <ThumbnailGallery
-            thumbnailCanvasRefs={thumbnailCanvasRefs}
-            activeIndex={activeIndex}
-            initialSVGs={selectedSVGs}
-            onThumbnailClick={handleThumbnailClick}
-          />
-        </Suspense>
-      </div>
-
-      <div className="customizer-body">
-        {/* LEFT TOOLBAR */}
-        <aside className="left-toolbar">
-          <Suspense fallback={<div />}>
-            <VerticalToolbar
-              onSelectTool={setActiveTool}
-              flag={true}
-              productType={productType}
-            />
-          </Suspense>
-        </aside>
-
-        {/* RIGHT SIDEBAR TOOLS */}
-        <aside className="right-sidebar">
-          <Suspense fallback={<div />}>
-            {activeTool === "upload" && (
-              <UploadControls
-                canvasRef={canvasRef}
-                updateThumbnail={() => updateThumbnail(activeIndex)}
-                saveCurrentViewState={saveCurrentViewState}
-              />
-            )}
-
-            {activeTool === "text" && (
-              <TextControls
-                canvasRef={canvasRef}
-                updateThumbnail={() => updateThumbnail(activeIndex)}
-                saveCurrentViewState={saveCurrentViewState}
-              />
-            )}
-
-            {activeTool === "color" && (
-              <ColorPalette
-                labels={colorLabels}
-                globalPartColors={globalPartColors}
-                setGlobalPartColors={handleGlobalColorChange}
-              />
-            )}
-
-            {activeTool === "name" && (
-              <NameNumberInput
-                canvasRef={canvasRef}
-                updateThumbnail={() => updateThumbnail(activeIndex)}
-                saveCurrentViewState={saveCurrentViewState}
-              />
-            )}
-
-            {activeTool === "export" && (
-              <ExportButtons
-                canvasRef={canvasRef}
-                viewStates={viewStates}
-                thumbnailCanvasRefs={thumbnailCanvasRefs}
-                onOpenPreview={() => setActiveTool("preview")}
-              />
-            )}
-          </Suspense>
-        </aside>
-
-        {/* MAIN CANVAS */}
-        <div className="canvas-area">
-          <div className="canvas-container">
-            <Suspense fallback={<div className="loader" />}>
-              <ProductCustomizer
-                canvasRef={canvasRef}
-                mainImageUrl={selectedSVGs[activeIndex]}
-                partMap={partMap}
-                savedState={viewStates[activeIndex]}
-                globalPartColors={globalPartColors}
-              />
-            </Suspense>
-          </div>
-        </div>
-      </div>
-
-      {/* PREVIEW MODAL */}
-      <Suspense fallback={<div />}>
-        <PreviewModal
-          isOpen={isPreviewOpen}
-          onClose={() => {
-            setIsPreviewOpen(false);
-            setActiveTool("color");
-          }}
-          viewStates={viewStates}
-          originalSVGs={selectedSVGs}
-          globalPartColors={globalPartColors}
-        />
-      </Suspense>
-    </div>
+    <Designer
+      key={storageKey}
+      title="Create your design"
+      productName={product ? `${garmentNames[productType]} (${product})` : garmentNames[productType]}
+      sources={svgMap[productType]}
+      partMap={partMapSet[productType]}
+      colorLabels={labelMap[productType]}
+      storageKey={storageKey}
+    />
   );
 };
 

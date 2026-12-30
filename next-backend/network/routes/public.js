@@ -11,6 +11,7 @@ const tracking = require('../services/tracking');
 const { servingCampaigns, refreshCampaignStatuses } = require('../services/commerce');
 const { qrFor } = require('../services/media');
 const { notify } = require('../services/notify');
+const deliveries = require('../../services/deliveries');
 const { FEATURES } = require('../services/features');
 
 const router = express.Router();
@@ -147,11 +148,26 @@ router.post('/institutes/:slug/enquiries', rateLimit({ key: 'inst-enquiry', wind
   if (!phone) fail(400, 'Please enter a valid 10-digit mobile number');
   if (email && !isEmail(email)) fail(400, 'Please enter a valid email');
   const source = tracking.normalizeSource(req.body.source);
-  const enquiry = await InstituteEnquiry.create({ institute: institute._id, name, phone, email, message: str(req.body.message, 1500), interest: str(req.body.interest, 120), source });
+  const enquiry = new InstituteEnquiry({ institute: institute._id, name, phone, email, message: str(req.body.message, 1500), interest: str(req.body.interest, 120), source });
+  const title = 'New enquiry from your CoachingPromo page';
+  const summary = `${name} (${phone}) sent an enquiry${enquiry.interest ? ` about ${enquiry.interest}` : ''}.`;
+  const link = '/institute-dashboard?tab=enquiries';
+  const site = (process.env.PUBLIC_SITE_URL || process.env.FRONTEND_URL || 'https://www.coachingpromo.in').replace(/\/$/, '');
+  // Saved with the enquiry, then sent and retried in the background.
+  enquiry.outbox = [];
+  if (institute.email) enquiry.outbox.push({ key: `institute-enquiry-email:${enquiry._id}`, kind: 'email', label: 'Email to institute', payload: { to: institute.email, subject: `${title} | CoachingPromo`, text: `${summary}\n\n${site}${link}\n\n— CoachingPromo Institute Network` } });
+  enquiry.outbox.push(deliveries.crmMessage({
+    name, phone, email, productName: enquiry.interest || undefined, category: `Institute: ${institute.name}`.slice(0, 200), formName: 'Institute page enquiry',
+    message: [`Institute: ${institute.name} (${req.params.slug})`, enquiry.interest && `Interested in: ${enquiry.interest}`, `Referral source: ${source}`, enquiry.message && `Message: ${enquiry.message}`].filter(Boolean).join('\n'),
+    pageUrl: `${site}/institute/${req.params.slug}`, externalId: `institute-enquiry-${enquiry._id}`,
+  }));
+  await enquiry.save();
+  deliveries.sendOutbox(enquiry);
   await tracking.record(institute._id, 'enquiry', source);
-  await notify({ institute: institute._id, type: 'enquiry.new', title: 'New enquiry from your CoachingPromo page', body: `${name} (${phone}) sent an enquiry${enquiry.interest ? ` about ${enquiry.interest}` : ''}.`, link: '/institute-dashboard?tab=enquiries', emailTo: institute.email });
-  // The id lets the page copy this enquiry to the central CRM (honeypot hits above get none).
-  res.status(201).json({ success: true, id: enquiry._id });
+  await notify({ institute: institute._id, type: 'enquiry.new', title, body: summary, link });
+  // `crm: 'queued'`: the page need not copy this enquiry to the central CRM
+  // itself, as it does with an older API (honeypot hits above get no id).
+  res.status(201).json({ success: true, id: enquiry._id, crm: 'queued' });
 }));
 
 // Beacon endpoint for page views, shares, catalogue clicks and ad/homepage stats.

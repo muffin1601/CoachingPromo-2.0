@@ -713,6 +713,8 @@
 .cp-store.cp-square .ds-card-actions { display:flex; width:100%; }
 .cp-store.cp-square .ds-card-actions .ds-btn--dark { flex:1; }
 
+/* Tight gaps, so the last menu link stays inside the page at every desktop width */
+@media (min-width:1361px) { .cp-store.cp-square .cp-navigation { gap:3px; } }
 /* Mid-width desktops: keep the full nav on one line */
 @media (min-width:1101px) and (max-width:1360px) {
   .cp-store.cp-square .cp-navigation { gap:2px; }

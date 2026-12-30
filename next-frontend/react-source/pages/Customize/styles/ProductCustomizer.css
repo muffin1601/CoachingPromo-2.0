@@ -15,3 +15,56 @@
     height: 380px;
   }
 }
+
+/* The canvas is scaled to the width of this box (see utils/useDesign.js). */
+.design-stage-wrap {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.design-stage {
+  width: 100%;
+  min-height: 200px;
+}
+
+.design-stage > .canvas-container {
+  margin: 0 auto;
+}
+
+.design-status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  text-align: center;
+}
+
+.design-stage:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+
+/* Shown to sighted keyboard users only while the design has the focus. */
+.design-stage-help {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.design-stage:focus-visible + .design-stage-help {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 8px 0 0;
+  clip-path: none;
+  font-size: 13px;
+  text-align: center;
+}

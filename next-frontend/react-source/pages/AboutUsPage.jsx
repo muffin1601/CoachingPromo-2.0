@@ -1,13 +1,10 @@
-import React, { lazy, Suspense } from "react";
+import React from "react";
 import PageBanner from "../components/PageBanner";
 import PageMeta from "../components/PageMeta";
-
-const AboutUs = lazy(() => import("../components/AboutUs"));
-const Gallery = lazy(() => import("../components/Gallery"));
-const CatalogueCTA = lazy(() => import("../components/CatalogueCTA"));
-const CustomizationExperience = lazy(() =>
-  import("../components/CustomizationExperience")
-);
+import AboutUs from "../components/AboutUs";
+import Gallery from "../components/Gallery";
+import CatalogueCTA from "../components/CatalogueCTA";
+import CustomizationExperience from "../components/CustomizationExperience";
 
 const AboutUsPage = () => {
   return (
@@ -24,12 +21,10 @@ const AboutUsPage = () => {
         breadcrumb={[{ label: "About" }]}
       />
 
-      <Suspense fallback={null}>
-        <AboutUs />
-        <CustomizationExperience />
-        <Gallery />
-        <CatalogueCTA />
-      </Suspense>
+      <AboutUs />
+      <CustomizationExperience />
+      <Gallery />
+      <CatalogueCTA />
     </>
   );
 };

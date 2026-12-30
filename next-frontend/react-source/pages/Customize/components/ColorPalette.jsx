@@ -2,8 +2,6 @@ import React from "react";
 import "../styles/ColorPalette.css";
 
 const ColorPalette = ({
-  canvasRef,
-  updateThumbnail,
   labels = {},
   globalPartColors = {},
   setGlobalPartColors = () => {},
@@ -17,35 +15,6 @@ const ColorPalette = ({
     "#aaaaa8", "#2f4340", "#dad1bc", "#663698", "#5ca5f7", "#e06d8c",
   ];
 
-  const applyColorToCanvas = (canvas, part, color) => {
-    if (!canvas) return;
-
-    const applyColor = (obj) => {
-      if (obj.customPart === part) {
-        obj.set("fill", color);
-        obj.dirty = true;
-        obj.setCoords();
-      }
-      if (obj._objects) obj._objects.forEach(applyColor);
-    };
-
-    if (canvas.mainGroup) applyColor(canvas.mainGroup);
-
-    canvas.getObjects().forEach((obj) => {
-      if (obj !== canvas.mainGroup) applyColor(obj);
-    });
-
-    canvas.requestRenderAll();
-  };
-
-  const changePartColor = (part, color) => {
-    const newColors = { ...globalPartColors, [part]: color };
-    setGlobalPartColors(newColors);
-
-    applyColorToCanvas(canvasRef.current, part, color);
-    updateThumbnail();
-  };
-
   return (
     <div className="color-palette-container">
       {Object.entries(labels).map(([part, label]) => (
@@ -54,11 +23,14 @@ const ColorPalette = ({
 
           <div className="color-swatches">
             {colorSet.map((c) => (
-              <div
+              <button
+                type="button"
                 key={c}
                 className={`color-swatch ${globalPartColors[part] === c ? "selected" : ""}`}
                 style={{ backgroundColor: c }}
-                onClick={() => changePartColor(part, c)}
+                onClick={() => setGlobalPartColors({ ...globalPartColors, [part]: c })}
+                aria-label={`${label} colour ${c}`}
+                aria-pressed={globalPartColors[part] === c}
               />
             ))}
           </div>

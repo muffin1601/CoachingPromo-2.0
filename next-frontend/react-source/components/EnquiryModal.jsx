@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import "../styles/EnquiryModal.css";
 import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
 import { submitLead, leadErrorMessage } from "../utils/submitLead";
+import FormStatus from "./FormStatus";
+import useEscape from "../pages/Customize/utils/useEscape";
 import { toast } from "react-toastify";
 
 const initialForm = {
@@ -13,21 +15,21 @@ const EnquiryModal = ({ isOpen, onClose, image, productName = "", onSubmitted })
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({ ...initialForm, requirement: productName });
   const [submitting, setSubmitting] = useState(false);
-  const dialogRef = useRef(null);
+  const [error, setError] = useState("");
+  const busyRef = useRef(false); // a quick double click can beat the disabled button
+  const dialogRef = useEscape(onClose, isOpen);
 
   useEffect(() => {
     if (!isOpen) return undefined;
-    setFormData((current) => ({ ...current, requirement: current.requirement || productName }));
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const closeOnEscape = (event) => event.key === "Escape" && onClose();
-    document.addEventListener("keydown", closeOnEscape);
     window.setTimeout(() => dialogRef.current?.focus(), 0);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", closeOnEscape);
-    };
-  }, [isOpen, onClose, productName]);
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [isOpen, dialogRef]);
+
+  useEffect(() => {
+    if (isOpen) setFormData((current) => ({ ...current, requirement: current.requirement || productName }));
+  }, [isOpen, productName]);
 
   const handleChange = ({ target }) => {
     setFormData((current) => ({ ...current, [target.name]: target.value }));
@@ -57,6 +59,9 @@ const EnquiryModal = ({ isOpen, onClose, image, productName = "", onSubmitted })
       companyname: formData.companyname, location: formData.location, message,
     };
 
+    if (busyRef.current) return;
+    busyRef.current = true;
+    setError("");
     try {
       setSubmitting(true);
       await submitLead({ ...payload, productInterest: formData.requirement, source: "Quote form" });
@@ -68,8 +73,9 @@ const EnquiryModal = ({ isOpen, onClose, image, productName = "", onSubmitted })
       onClose();
     } catch (error) {
       console.error("Quote submission failed:", error);
-      toast.error(leadErrorMessage(error));
+      setError(leadErrorMessage(error));
     } finally {
+      busyRef.current = false;
       setSubmitting(false);
     }
   };
@@ -137,6 +143,7 @@ const EnquiryModal = ({ isOpen, onClose, image, productName = "", onSubmitted })
             </div>
           )}
 
+          <FormStatus ready error={step === 3 ? error : ""} />
           <div className="quote-actions">
             {step > 1 && <button type="button" className="quote-back" onClick={() => setStep((current) => current - 1)}><ArrowLeft size={16} /> Back</button>}
             <button type="submit" className="enquiry-submit-btn" disabled={submitting || (step < 3 && !canContinue)}>{submitting ? "Sending…" : step === 3 ? "Submit request" : "Continue"} {!submitting && <ArrowRight size={16} />}</button>

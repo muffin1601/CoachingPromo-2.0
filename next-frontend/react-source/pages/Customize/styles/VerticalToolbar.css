@@ -86,3 +86,8 @@
     font-size: 16px;
   }
 }
+
+.vt-btn.vt-active:hover {
+  background: var(--brand-blue);
+  color: #ffffff;
+}

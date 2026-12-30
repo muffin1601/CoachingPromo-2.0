@@ -9,23 +9,12 @@ import {
   Trash2
 } from "lucide-react";
 
-const CanvasToolbar = ({ canvasRef, onUndo, onRedo }) => {
-  const zoomIn = () =>
-    canvasRef.current.setZoom(canvasRef.current.getZoom() * 1.1);
-
-  const zoomOut = () =>
-    canvasRef.current.setZoom(canvasRef.current.getZoom() / 1.1);
-
-  const clearCanvas = () => {
-    const canvas = canvasRef.current;
-    canvas.clear();
-    canvas.requestRenderAll && canvas.requestRenderAll();
-  };
-
+const CanvasToolbar = ({ zoomIn, zoomOut, onUndo, onRedo, canUndo, canRedo, onClear }) => {
   return (
     <div className="canvas-toolbar">
 
       <button
+        type="button"
         className="toolbar-btn"
         onClick={zoomIn}
         aria-label="Zoom in canvas"
@@ -35,6 +24,7 @@ const CanvasToolbar = ({ canvasRef, onUndo, onRedo }) => {
       </button>
 
       <button
+        type="button"
         className="toolbar-btn"
         onClick={zoomOut}
         aria-label="Zoom out canvas"
@@ -44,8 +34,10 @@ const CanvasToolbar = ({ canvasRef, onUndo, onRedo }) => {
       </button>
 
       <button
+        type="button"
         className="toolbar-btn"
         onClick={onUndo}
+        disabled={!canUndo}
         aria-label="Undo last action"
       >
         <RotateCcw className="toolbar-icon" />
@@ -53,8 +45,10 @@ const CanvasToolbar = ({ canvasRef, onUndo, onRedo }) => {
       </button>
 
       <button
+        type="button"
         className="toolbar-btn"
         onClick={onRedo}
+        disabled={!canRedo}
         aria-label="Redo last action"
       >
         <RotateCw className="toolbar-icon" />
@@ -62,9 +56,10 @@ const CanvasToolbar = ({ canvasRef, onUndo, onRedo }) => {
       </button>
 
       <button
+        type="button"
         className="toolbar-btn danger"
-        onClick={clearCanvas}
-        aria-label="Clear entire canvas"
+        onClick={onClear}
+        aria-label="Clear all text and images from this view"
       >
         <Trash2 className="toolbar-icon" />
         <span>Clear All</span>

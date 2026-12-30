@@ -3,6 +3,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Loader2 } from 'lucide-react';
 import { instituteApi, setSession } from '@/lib/network-client';
+import useFormReady from '@/react-source/utils/useFormReady';
+import FormStatus from '@/react-source/components/FormStatus';
 
 const safeNext = () => {
   const next = new URLSearchParams(window.location.search).get('next') || '';
@@ -11,6 +13,8 @@ const safeNext = () => {
 };
 
 export default function LoginForm() {
+  // The form holds a password: it must never be sent by the browser itself.
+  const ready = useFormReady();
   const [mode, setMode] = useState('login');
   const [email, setEmail] = useState('');
   const [busy, setBusy] = useState(false);
@@ -38,13 +42,14 @@ export default function LoginForm() {
 
   return <div className="nw-card nw-auth__card">
     <p className="ds-eyebrow">Institute Partner</p>
-    {mode === 'login' && <form onSubmit={login}>
+    {mode === 'login' && <form method="post" onSubmit={login}>
       <h1>Sign in to your dashboard</h1>
-      <label className="nw-field"><span>Email</span><input name="email" type="email" required autoComplete="email" value={email} onChange={event => setEmail(event.target.value)} /></label>
+      <label className="nw-field"><span>Email</span><input name="email" type="email" required autoComplete="email" defaultValue={email} onChange={event => setEmail(event.target.value)} /></label>
       <label className="nw-field"><span>Password</span><input name="password" type="password" required autoComplete="current-password" /></label>
       {message.text && <p className={message.type === 'error' ? 'nw-error' : 'nw-ok'} role="alert">{message.text}</p>}
-      <button className="ds-btn ds-btn--primary ds-btn--block" disabled={busy}>{busy && <Loader2 className="nw-spin" aria-hidden="true" />} Sign in</button>
-      <p className="nw-muted nw-center"><button type="button" className="nw-link" onClick={() => setMode('forgot')}>Forgot password?</button></p>
+      <button className="ds-btn ds-btn--primary ds-btn--block" autoComplete="off" disabled={!ready || busy}>{busy && <Loader2 className="nw-spin" aria-hidden="true" />} Sign in</button>
+      <FormStatus ready={ready} />
+      <p className="nw-muted nw-center"><button type="button" className="nw-link" onClick={event => { setEmail(event.currentTarget.form.elements.email.value); setMode('forgot'); }}>Forgot password?</button></p>
     </form>}
     {mode === 'forgot' && <form onSubmit={forgot}>
       <h1>Reset your password</h1>

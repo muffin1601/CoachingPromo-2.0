@@ -1,6 +1,5 @@
-import React, { lazy, Suspense } from "react";
-
-const ContactUs = lazy(() => import("../components/ContactUs"));
+import React from "react";
+import ContactUs from "../components/ContactUs";
 import SEO from "../components/Category/SEO";
 
 const ContactPage = () => {
@@ -13,7 +12,6 @@ const ContactPage = () => {
         keywords="corporate gifting contact, custom merchandise support, bulk gifting enquiry"
         canonical={canonicalURL}
       />
-      <Suspense fallback={<div className="contact-page-loading" role="status">Loading contact options…</div>}>
         <div className="contact-page">
           <section className="contact-hero">
             <div className="contact-hero-copy">
@@ -42,7 +40,6 @@ const ContactPage = () => {
 
           <ContactUs />
         </div>
-      </Suspense>
     </>
   );
 };
